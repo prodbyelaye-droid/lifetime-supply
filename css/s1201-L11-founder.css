@@ -1,1 +1,72 @@
 /* s1201 L11 founder: this section's own rules only. every selector starts with #founder. */
+/* built one to one with figma LANDING L11 founder · 2 DEC (RAgznLOknO3WJhQgNVYNra, frames 2:2 at 1440, 2:70 at 390), drawn from ref 190 (valley). one 34 line, one grey voice at 17 on 23, name at 14; one rhythm: 48, a hairline, 48. */
+#founder.ls6{padding-bottom:var(--ls6-pad)}
+#founder .l11-letter{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--ls6-gutter);align-items:start}
+#founder .l11-words{grid-column:1 / span 6;grid-row:1;max-width:560px;padding-top:23px}
+#founder .l11-photo{grid-column:7 / span 6;grid-row:1;margin:0}
+#founder .l11-frame{margin:0;padding:22px;border:1px solid var(--ls6-hair);border-radius:0;background:var(--ls6-paper)}
+#founder .l11-frame > img{display:block;width:100%;height:auto;aspect-ratio:529 / 608;object-fit:cover;object-position:50% 28%;border-radius:0}
+#founder .l11-proof{margin:23px 0 0;padding:0}
+#founder .l11-fig{margin:0;display:flex;flex-direction:column}
+#founder .l11-fig b,#founder .l11-row b{font:500 17px/23px var(--ls6-font);letter-spacing:0;color:var(--ls6-ink);font-variant-numeric:tabular-nums}
+#founder .l11-fig span,#founder .l11-row span{font:400 14px/20px var(--ls6-font);color:var(--ls6-ink)}
+#founder .l11-source{margin:0;font:400 14px/20px var(--ls6-font);color:var(--ls6-meta)}
+#founder .l11-source a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+#founder .l11-source a:hover{color:var(--ls6-ink)}
+#founder .l11-source a:focus-visible{outline:2px solid var(--ls6-ink);outline-offset:2px;border-radius:2px}
+#founder .l11-h2{margin:0;font:500 34px/40px var(--ls6-font);letter-spacing:-.02em;color:var(--ls6-ink)}
+#founder .l11-lead{margin:46px 0 0;font:400 17px/23px var(--ls6-font);color:var(--ls6-meta)}
+#founder .l11-story{margin:23px 0 0}
+#founder .l11-story p{margin:0 0 23px;font:400 17px/23px var(--ls6-font);color:var(--ls6-meta)}
+#founder .l11-story p:last-child{margin-bottom:0}
+#founder .l11-story p{text-wrap:pretty}
+/* the two line breaks are the frame's, each only at the measure it was drawn for: 560 (1440 frame, from 1272 wide) and 342 (390 frame) */
+@media (max-width:1271px){
+  #founder .l11-br-wide{display:none}
+}
+@media (max-width:379px),(min-width:401px){
+  #founder .l11-br-narrow{display:none}
+}
+#founder .l11-sign{margin:46px 0 0;font:400 14px/20px var(--ls6-font);color:var(--ls6-meta)}
+#founder .l11-name{display:block}
+#founder .l11-plaques{margin:23px 0 0;font:400 14px/20px var(--ls6-font);color:var(--ls6-ink)}
+#founder .l11-figures,#founder .l11-heard{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--ls6-gutter);align-items:center;margin:48px 0 0;padding:48px 0 0;border-top:1px solid var(--ls6-hair)}
+#founder .l11-row{grid-column:1 / span 6;display:flex;gap:48px;margin:0;padding:0;list-style:none}
+#founder .l11-row li{display:flex;flex-direction:column;margin:0}
+/* covers: one row of eight 64 squares across the picture column (frame 2:2); under 1440 the squares give way before the 16 gap does */
+#founder .l11-figures .ls6-covers{grid-column:7 / span 6;display:grid;grid-template-columns:repeat(8,minmax(0,64px));column-gap:16px;justify-content:space-between;margin:0;padding:0;list-style:none}
+#founder .l11-figures .ls6-covers li{width:100%;height:auto;aspect-ratio:1 / 1;margin:0;border-radius:0;overflow:hidden}
+#founder .l11-figures .ls6-covers img{display:block;width:100%;height:100%;object-fit:cover}
+#founder .l11-h3{grid-column:1 / span 6;margin:0;font:500 17px/23px var(--ls6-font);color:var(--ls6-ink)}
+#founder .l11-heard .ls6-logos{grid-column:7 / span 6;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:0;min-height:0;height:auto;margin:0;padding:0;border:0;list-style:none}
+/* between the two frames: covers four to a row filling the column, 16 both ways; logos three to a row (the 390 frame's rows); edges flush with the picture column */
+@media (min-width:701px) and (max-width:1179px){
+  #founder .l11-figures .ls6-covers{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+}
+/* logos three to a row from 391 (flex space-between keeps the 390 frame's rows at 390 and below) */
+@media (min-width:391px) and (max-width:1359px){
+  #founder .l11-heard .ls6-logos{display:grid;grid-template-columns:repeat(3,max-content);justify-content:space-between;align-items:center;gap:32px 24px}
+  #founder .l11-heard .ls6-logos li:nth-child(3n+1){justify-self:start}
+  #founder .l11-heard .ls6-logos li:nth-child(3n+2){justify-self:center}
+  #founder .l11-heard .ls6-logos li:nth-child(3n){justify-self:end}
+}
+@media (min-width:701px) and (max-width:799px){
+  #founder .l11-row{gap:24px}
+  #founder .l11-heard .ls6-logos{grid-template-columns:repeat(2,max-content)}
+  #founder .l11-heard .ls6-logos li:nth-child(odd){justify-self:start}
+  #founder .l11-heard .ls6-logos li:nth-child(even){justify-self:end}
+}
+@media (max-width:700px){
+  #founder .l11-letter{display:block}
+  #founder .l11-words{max-width:none;padding-top:0}
+  #founder .l11-photo{margin:0 0 48px}
+  #founder .l11-frame{padding:16px}
+  #founder .l11-figures,#founder .l11-heard{display:block}
+  #founder .l11-row{gap:24px;flex-wrap:wrap}
+  #founder .l11-figures .ls6-covers{display:grid;grid-template-columns:repeat(4,minmax(0,64px));justify-content:space-between;gap:16px;margin-top:48px}
+  #founder .l11-heard .ls6-logos{flex-wrap:wrap;justify-content:space-between;gap:32px 40px;margin-top:23px}
+}
+/* past the 390 frame, the four covers fill the column with 16 both ways, as from 701 to 1179 */
+@media (min-width:391px) and (max-width:700px){
+  #founder .l11-figures .ls6-covers{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
