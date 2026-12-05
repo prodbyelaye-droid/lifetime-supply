@@ -1,4 +1,5 @@
-/* redesign 1112: the old #features evervault cards are gone; #inside, #stats and #features are one L3 section.
+/* 5 Dec merge: the L3 section (#inside, #stats, #features) is folded into #flow (PAGE.md section 4); this now checks that it is gone.
+ * Before: redesign 1112: the old #features evervault cards are gone; #inside, #stats and #features are one L3 section.
  * This checks that section: the three ids land inside it, the published areas are tabs with one open, the counter keeps
  * "3,500+ sounds." for readers, and nothing scrolls sideways at 1440, 390 and 320. Serves the worktree itself. */
 const assert = require('node:assert/strict');
@@ -27,28 +28,13 @@ const server = http.createServer((req, res) => {
       const page = await context.newPage(), errors = [];
       page.on('pageerror', (e) => errors.push(e.message));
       await page.goto(base, {waitUntil: 'load'});
-      const ids = await page.evaluate(() => ['stats', 'features'].map((id) => !!document.querySelector('section#inside #' + id) || document.getElementById(id)?.closest('section')?.id === 'inside'));
-      assert.deepEqual(ids, [true, true], '#stats and #features sit in the L3 section');
-      assert.equal((await page.locator('#stats-title').textContent()).trim(), '3,500+ sounds.');
-      assert.match(await page.locator('#stats .say').textContent(), /across the vault and four downloadable kits/);
-      assert.deepEqual(await page.locator('#inside [role="tab"]').evaluateAll(els => els.map(el => el.id)),
-        ['board', 'vault', 'kits', 'mentorship', 'day', 'room', 'drops'].map(name => 'l3-t-' + name));
-      // 23 Nov: the board tab and its picture ("closes nov 13", "161 live briefs") stay hidden until a new capture; the vault opens first
-      assert.equal(await page.locator('#l3-t-board').isVisible(), false, 'board tab hidden');
-      assert.equal(await page.locator('#l3-p-board').isVisible(), false, 'board picture hidden');
-      assert.equal(await page.locator('#l3-t-vault').getAttribute('aria-selected'), 'true', 'vault opens first');
-      assert.equal(await page.locator('#l3-p-vault').isVisible(), true, 'vault pane shows first');
-      const tabs = page.locator('#inside [role="tab"]:not([hidden])');
-      assert.equal(await tabs.count(), 6);
-      for (const tab of await tabs.all()) {
-        await tab.click();
-        const panel = page.locator('#' + await tab.getAttribute('aria-controls'));
-        assert.equal(await panel.isVisible(), true);
-        assert.equal(await page.locator('#inside [role="tab"][aria-selected="true"]').count(), 1);
-      }
+      // 5 Dec merge: PAGE.md section 4 (his yes, 2 Dec 17:31) folds "everything. day one." (#inside, #stats, #features) into #flow, so the block is gone and the nav lands on #flow
+      assert.equal(await page.locator('#inside, #stats, #features').count(), 0, 'the L3 block is folded into #flow');
+      assert.equal(await page.locator('#flow').count(), 1);
+      assert.equal(await page.locator('nav.nav a[href="#flow"]').count(), 1, 'what\'s inside lands on #flow');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, 'no sideways scroll at ' + width);
       assert.deepEqual(errors, []);
-      console.log(`PASS L3 ${width}`); await context.close();
+      console.log(`PASS L3 folded ${width}`); await context.close();
     }
   } finally { await browser.close(); server.close(); }
 })().catch((error) => { console.error(error); process.exit(1); });
