@@ -18,11 +18,13 @@
 #building .tb-col .l8-up-list{display:block;columns:auto}
 #building .tb-box{position:relative;display:block;container-type:inline-size;aspect-ratio:421.333/460;border-radius:20px;overflow:hidden;overflow:clip;background:#194bb1;isolation:isolate;--pad:1.8987cqw;--g-r:16px;--s-r:8px}
 #building .tb-box > span{position:absolute;display:block}
-#building .tb-sky{inset:0;background:url(../assets/r2-1112/L1/hero-sky-plate-4224x1188.webp) no-repeat var(--sky-x) var(--sky-y)/var(--sky-w) auto}
+#building .tb-sky{inset:0}
+#building .tb-sky img{position:absolute;left:var(--sky-x);top:var(--sky-y);display:block;width:var(--sky-w);max-width:none;height:auto}
 #building .tb-glass{left:var(--g-x);top:var(--g-y);width:var(--g-w);height:var(--g-h);padding:var(--pad);border-radius:var(--g-r);background:rgba(255,255,255,.22)}
 #building .tb-scr{position:relative;display:block;width:100%;height:100%;border-radius:var(--s-r);overflow:hidden;overflow:clip;background:#f7f7f8}
 #building .tb-scr img{position:absolute;left:0;top:0;display:block;width:var(--s-w);max-width:none;height:auto}
-#building .tb-front{left:var(--f-x);top:var(--f-y);width:var(--f-w);aspect-ratio:4224/1188;background:url(../assets/r2-1112/L1/hero-clouds-front-4224x1188.webp) no-repeat 0 0/100% 100%;pointer-events:none}
+#building .tb-front{left:var(--f-x);top:var(--f-y);width:var(--f-w);aspect-ratio:4224/1188;pointer-events:none}
+#building .tb-front img{display:block;width:100%;max-width:none;height:100%}
 #building .tb-box--6 .tb-front{transform:scaleX(-1)} /* mirrored: its own cloud shapes, not box 1's */
 #building .tb-box--1{--sky-w:1021.542cqw;--sky-x:-102.1542cqw;--sky-y:0cqw;--g-x:9.4937cqw;--g-y:15.1899cqw;--g-w:100cqw;--g-h:103.4811cqw;--s-w:88.5286cqw;--f-w:260.6584cqw;--f-x:-148.1014cqw;--f-y:42.9874cqw} /* outreach and sending */
 #building .tb-box--2{--sky-w:862.6355cqw;--sky-x:-258.7906cqw;--sky-y:-60.6541cqw;--g-x:11.3924cqw;--g-y:17.0886cqw;--g-w:98.1013cqw;--g-h:101.5824cqw;--s-w:110.364cqw;--f-w:250.6331cqw;--f-x:-17.8006cqw;--f-y:47.2311cqw} /* your channel and uploads */
