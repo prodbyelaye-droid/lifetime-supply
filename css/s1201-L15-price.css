@@ -1,0 +1,86 @@
+/* s1201 L15 price: this section's own rules only. every selector starts with #price. */
+
+/* the checkout gate (PAGE.md, line 40): every "get lifetime access" stays hidden until the $500 checkout is set and opened */
+#price [hidden] { display: none !important; }
+
+/* PAGE.md order: the price band opens the section, "everything included." under it, "in three steps." last */
+#price .l8-band { margin-top: 0; }
+
+/* the sale end and the full price sit right under the number, in readable type (PAGE.md: never fine print) */
+#price .l8-band__note { margin-top: 28px; }
+#price .l8-band__was { margin-top: 10px; max-width: 470px; font: var(--t-body); color: #fff; }
+/* the handle sits beside the dm button, on its centre line (PAGE.md: the small "@elxyee" right after the button) */
+#price .l8-band__ctas { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; row-gap: 12px; }
+#price .l8-band__ctas .l8-band__handle { margin: 0; font: var(--t-small, 400 15px/22px inherit); color: #fff; }
+#price .l8-band__ctas .l8-btn { flex-basis: 100%; max-width: max-content; }
+
+/* the heading now runs to three lines, so the sky sits 48 px lower and the band 48 px taller: the clouds still start under the words */
+@media (min-width: 701px) {
+  #price .l8-band { padding-bottom: calc(var(--section-pad) + 48px); background-position: 50% calc(min(0px, calc(620px - 50.847vw)) + 48px); }
+}
+@media (min-width: 1220px) {
+  #price .l8-band { background-position: 50% calc(min(0px, calc(361px - 30.78vw)) + 48px); }
+}
+@media (max-width: 700px) {
+  #price .l8-band { padding-bottom: calc(var(--section-pad) + 2 * var(--grid-margin) + 80px); background-position: 40% 280px; }
+}
+
+/* the small lines under the band: one column on the price's left edge */
+@media (min-width: 701px) {
+  #price .l8-fine__col, #price .l8-fine__col:first-child { grid-column: 2; grid-row: auto; }
+  #price .l8-fine p { max-width: 470px; }
+}
+
+/* in three steps: three plain lines, no badge and no title (PAGE.md section 9) */
+#price #steps { margin-top: 160px; }
+#price #steps .l8-step__copy { display: block; min-height: 0; }
+#price #steps .l8-step__p { margin-top: 0; max-width: 340px; font: var(--t-lead); letter-spacing: -0.005em; }
+#price #steps .l8-step__art a[data-checkout] { pointer-events: auto; cursor: pointer; }
+@media (max-width: 700px) {
+  #price #steps { margin-top: 72px; }
+}
+
+/* row 181: the heading row is one cell across all three columns; the column lines start at the step row */
+@media (min-width: 1200px) {
+  #price #steps::before { content: ""; position: absolute; top: 0; height: 1px; left: calc(-1 * var(--grid-margin)); right: calc(-1 * var(--grid-margin)); background: var(--ls-hair); }
+  #price #steps .l8-steps-cell { position: relative; padding: 48px 0 40px; border-left: 1px solid var(--ls-hair); border-right: 1px solid var(--ls-hair); }
+  #price #steps .l8-steps-cell::before, #price #steps .l8-steps-cell::after {
+    content: ""; position: absolute; z-index: 2; top: -3px; box-sizing: border-box; width: var(--l8-node); height: var(--l8-node);
+    border: 1px solid #C4C4C8; border-radius: 50%; background: #fff; pointer-events: none; }
+  #price #steps .l8-steps-cell::before { left: -4px; }
+  #price #steps .l8-steps-cell::after { right: -4px; }
+  #price #steps .l8-steps { margin-top: 0; }
+  #price #steps .l8-step { border-left: 1px solid var(--ls-hair); border-right: 1px solid var(--ls-hair); }
+  #price #steps .l8-step::before, #price #steps .l8-step__art::before { left: -4px; }
+  #price #steps .l8-step::after, #price #steps .l8-step__art::after { right: -4px; }
+}
+
+/* f2 (AI check f1, items 1 and 2): whole-pixel hairlines and room for the bottom ring nodes */
+#price .l8-price__n { line-height: round(0.84em, 1px); }
+#price #steps { padding-bottom: 8px; }
+@media (min-width: 1200px) {
+  #price #steps .l8-steps__in { grid-template-columns: round(down, calc((100% - 2 * var(--grid-gutter)) / 3), 1px) minmax(0, 1fr) round(down, calc((100% - 2 * var(--grid-gutter)) / 3), 1px); }
+}
+
+/* f2 (critic f1, fix 3): step 1's field holds one small real object, the dm itself: to @elxyee, the word IN sent. Its words are the step line's own. */
+#price #steps .l8-mini-dm { display: grid; row-gap: 14px; width: 264px; padding: 16px; }
+#price #steps .l8-mini-dm__to { padding-bottom: 12px; border-bottom: 1px solid #EDEDED; font: 500 15px/20px var(--font-brand); color: var(--ls-ink); }
+#price #steps .l8-mini-dm__msg { justify-self: end; display: inline-flex; align-items: center; height: 36px; padding: 0 18px; border-radius: 999px; background: var(--ls-ink); color: #fff; font: 500 15px/1 var(--font-brand); }
+@media (min-width: 1200px) { #price #steps .l8-mini-dm { width: 265px; } } /* whole-pixel centre in the 419 px field */
+
+/* f3 (AI check f2 notes): the sign-in card and the included grid on whole pixels too */
+#price #steps .l8-mini-login { min-height: 0; padding-top: 18px; padding-bottom: 17px; } /* a 157 px card, centred in the 195 field at 19: the card, its input and its button sit on whole rows */
+@media (min-width: 1200px) {
+  #price .l8-incl__list { grid-template-columns: round(down, calc((100% - 2 * var(--grid-gutter)) / 3), 1px) minmax(0, 1fr) round(down, calc((100% - 2 * var(--grid-gutter)) / 3), 1px); }
+}
+#price #steps .l8-mini-login .l8-lockup { height: 22px; } /* was 21.48 px: puts the input on whole rows */
+
+/* f3 (critic f2, fix 2): "IN" is a sent message, not a control: a light grey bubble with ink words and a tail corner, lower than the black "log in" button */
+#price #steps .l8-mini-dm__msg { height: 32px; padding: 0 14px; width: 44px; box-sizing: border-box; justify-content: center; border-radius: 16px 16px 4px 16px; background: #EFEFF1; color: var(--ls-ink); font: 400 15px/1 var(--font-brand); }
+#price #steps .l8-mini-dm__msg { line-height: 34px; align-items: flex-start; } /* fr1 AI item 5: the caps sit on the same rows as the frame (11 to 21 of 32) at both widths */
+
+/* 5 Dec merge fix: with the $500 checkout opened and checked, "get lifetime access" is on in the band (as on origin/main), so the band is taller on phones.
+   The sky goes back to the page's own phone rule (css/l8-1112.css line 179, "clouds under the button"): anchored to the band's foot, so no blue strip shows under the clouds. */
+@media (max-width: 700px) {
+  #price .l8-band { background-position: 40% 100%; }
+}

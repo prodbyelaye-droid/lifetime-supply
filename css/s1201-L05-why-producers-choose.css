@@ -1,0 +1,25 @@
+/* s1201 L05 why-producers-choose: this section's own rules only. every selector starts with #why-producers-choose. */
+/* one to one with the Figma frame "LANDING L05 why producers choose · 2 DEC" (S9Z1fJfhS4IHxiKBJzswMk, 1440 frame 2:2, 390 frame 2:35),
+   drawn to reference 173, Mintlify wall of love (BAR.md row 173): three columns of 310 px, cards of different heights placed shortest column
+   first ([1,6] [2,5] [3,4]), 15 px text on 23 px, a faint rim, no shadow, no avatars, no names. The lead is the member's own line as the heading;
+   its opening quote mark hangs left of the edge (0.413 em, its measured width) so the letters sit on the page's one left edge. */
+#why-producers-choose#why-producers-choose .ls7-h2{max-width:720px;text-indent:-0.413em}
+#why-producers-choose#why-producers-choose .ls7-lead{margin-top:24px;max-width:680px;font-size:15px;line-height:23px;color:#090909;text-wrap:balance}
+#why-producers-choose#why-producers-choose .ls7-quotes{display:flex;flex-direction:row;align-items:flex-start;gap:24px;width:978px;max-width:100%;columns:auto;grid-template-columns:none;grid-auto-rows:auto}
+#why-producers-choose#why-producers-choose .l05-col{display:flex;flex-direction:column;gap:24px;flex:0 0 310px;width:310px;min-width:0}
+#why-producers-choose#why-producers-choose .ls7-q{display:block;break-inside:avoid;height:auto;min-height:0;margin:0;padding:24px;border:1px solid #ebebed;border-radius:8px;background:#fff;box-shadow:none}
+#why-producers-choose#why-producers-choose .ls7-q blockquote{margin:0;padding:0}
+#why-producers-choose#why-producers-choose .ls7-q blockquote p{margin:0;font-size:15px;line-height:23px;color:#090909}
+#why-producers-choose#why-producers-choose .ls7-q blockquote p + p{margin-top:8px}
+#why-producers-choose#why-producers-choose .ls7-q figcaption{margin-top:12px;font-size:13px;line-height:18px;color:#6f6f6f}
+/* narrower than the three columns need (978 + the page's side padding): one column, in his order 1 to 6, as the 390 frame */
+@media (max-width: 1105px){
+  #why-producers-choose#why-producers-choose .ls7-quotes{flex-direction:column;align-items:stretch;gap:12px;width:auto;max-width:640px}
+  #why-producers-choose#why-producers-choose .l05-col{display:contents}
+  #why-producers-choose#why-producers-choose .ls7-q[data-testimonial-source="IMG_4295.jpg"]{order:1}
+  #why-producers-choose#why-producers-choose .ls7-q[data-testimonial-source="IMG_4066.jpg"]{order:2}
+  #why-producers-choose#why-producers-choose .ls7-q[data-testimonial-source="IMG_4043.jpg"]{order:3}
+  #why-producers-choose#why-producers-choose .ls7-q[data-testimonial-source="IMG_4783.jpg"]{order:4}
+  #why-producers-choose#why-producers-choose .ls7-q[data-testimonial-source="IMG_4766.jpg"]{order:5}
+  #why-producers-choose#why-producers-choose .ls7-q[data-testimonial-source="IMG_4775.jpg"]{order:6}
+}

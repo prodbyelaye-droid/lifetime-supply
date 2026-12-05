@@ -1,0 +1,9 @@
+/* Font 3, his pick (his words Sat 5 Dec 2026: "Font: 3"), from FONT-HEROES-1440.png and FONT-HEROES-390.png in LANDING-MERGE.
+   The hero only, as in the picture he picked: Switzer, paragraphs grey at 60% black (the $500 line stays black),
+   headline letter spacing -0.045em, one 28px step between the hero blocks, no orphan words. No words change.
+   Switzer comes from the Fontshare API (ITF Free Font License); the files are not kept in this public repo. */
+#top .copy, #top .copy *, #top .nav, #top .nav * { font-family: "Switzer", "Albert Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif !important; }
+#top .copy .foot p:not(.hero-price), #top .copy .hero-small { color: rgb(102,102,102) !important; }
+#top h1 { letter-spacing: -0.045em !important; text-wrap: balance; }
+#top .copy .hero-not, #top .copy .hero-who, #top .copy .hero-sale, #top .copy .hero-ctas { margin-top: 28px !important; }
+#top .copy p { text-wrap: pretty; }

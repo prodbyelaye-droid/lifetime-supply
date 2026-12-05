@@ -1,0 +1,60 @@
+/* s1201 L10 hear: this section's own rules only. every selector starts with #hear. */
+/* L10 hear the kits, Wed 2 Dec 2026. Built one to one from the Figma frames that passed the AI check and the critic:
+   file 6LqY3ODrPnInptkSM0uMNv, rest 2:2 (1440) and 2:46 (390), round fr3; playing state 4:2 (1440) and 4:57 (390), round fr7.
+   Refs 246 and 254: play beside a 48 cover, rows on a 64 pitch. Element el-E13 (SPEC lines 21, 22, 26, 28, 49) for the playing row.
+   Colours and type are the page's own: the components A ink disc, --t-h4 names, --t-small lines, --meta for the lock. No font family is set here.
+   The waveform and the length have no data in the repo (needs his audio), so nothing is drawn in their slots at rest.
+   While a kit plays, the waveform slot carries the live player's real progress line; the length slot stays empty until a frame draws the time. */
+
+/* one row: play 34 | cover 48 | name 315 | waveform 190 | length 80, then free space. 64 pitch, hairline under each row.
+   the name column shrinks below 859 wide so the row never overflows */
+#hear .l4-kit{position:relative;box-sizing:border-box;height:64px;padding:0;
+  grid-template-columns:34px 48px minmax(0,315px) 190px 80px;justify-content:start;column-gap:16px;align-items:center}
+#hear .l4-play,#hear .l4-lock{grid-column:1;grid-row:1}
+#hear .l4-cv{grid-column:2;grid-row:1;width:48px}
+#hear .l4-tx{grid-column:3;grid-row:1;min-width:0}
+#hear .l4-cap{grid-column:4 / 6;grid-row:1}
+
+/* the line under a name: the page's own small style, ink, no bold (one row grammar) */
+#hear .l4-line b{font-weight:inherit}
+#hear .l4-name{text-wrap:wrap}   /* the frame breaks row 3 as "octaves creator suite: / part two"; a balanced wrap split "suite:" from its name */
+
+/* play: the page's own ink disc (components A), at 34, beside its cover */
+#hear .l4-play{width:34px;height:34px}
+#hear .l4-play svg{width:12px;height:12px}
+
+/* the locked row: same slot, same disc size, a lock in place of play */
+#hear .l4-lock{display:grid;place-items:center;width:34px;height:34px;box-sizing:border-box;border:1px solid var(--hairline);border-radius:999px}
+#hear .l4-lock svg{width:14px;height:14px;fill:var(--meta,#6F6F6F);stroke:var(--meta,#6F6F6F)}
+/* members only cover: the kit's own sky file, cropped close on its clouds; no mark, no words baked on */
+#hear .l4-cv--sky img{transform:scale(2.2);transform-origin:0 100%}
+
+/* PAGE.md line 191, the small line under the previews */
+#hear .l4-small{max-width:calc((100% - 11 * var(--grid-gutter)) / 12 * 6 + 5 * var(--grid-gutter));margin:24px 0 0;font:var(--t-small)}
+
+/* lit row, playing or paused (frame fr7, el-E13 SPEC 28): white to #F1F8FF; its own rule and the rule above it turn #CFE5FA */
+#hear .l4-kit.is-playing{background:linear-gradient(90deg,#fff 0%,#F1F8FF 100%);border-bottom-color:#CFE5FA;box-shadow:0 -1px 0 #CFE5FA}
+
+/* the pause disc takes the play disc's place in the same material (components A); only the glyph changes */
+#hear .l4-cap{position:static;align-self:start;height:34px;width:auto;max-width:none;margin:15px 0 0;padding:0;column-gap:16px;border:0;border-radius:0;
+  background:none;box-shadow:none;color:var(--ink)}
+#hear .l4-cap .art{position:absolute;left:0;top:14.5px;box-sizing:border-box;width:34px;height:34px;border:1px solid #252628;background:var(--ls-pill-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(255,255,255,.04),0 1px 1px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.10)}
+#hear .l4-cap .art img,#hear .l4-cap .art::after{display:none}
+#hear .l4-cap .art svg{width:12px;height:12px;margin:-6px 0 0 -6px}
+#hear .l4-cap .art[aria-label="play"] svg{margin-left:-5px}   /* paused: the play glyph lands on the rest glyph's columns (the rest disc centres the svg with its 2 px margin, so 1 px right) */
+#hear .l4-cap .tt{display:none}
+/* the progress line in the waveform slot (SPEC 26, 49): 2 px, unplayed rgba(20,20,20,.30), played #141414, a 2 x 34 #6BB9EF playhead */
+#hear .l4-cap .trk{flex:none;width:190px;min-width:0;height:34px;margin:0}
+#hear .l4-cap .trk::before{background:rgba(20,20,20,.30)}
+#hear .l4-cap .trk i{background:#141414}
+#hear .l4-cap .tm{display:none}   /* no frame draws the time yet (critic fr6): the playhead carries it, as at 390 */
+
+@media (max-width:700px){
+  #hear .l4-kit{grid-template-columns:34px 48px minmax(0,1fr);column-gap:12px}
+  #hear .l4-small{max-width:none}
+  /* a lit row grows: its 63 band stays put (no content moves when a kit starts), then a 34 progress lane under the name, 8 below, then its rule */
+  #hear .l4-kit.is-playing{height:auto;grid-template-rows:63px 34px;row-gap:0;padding-bottom:8px}
+  #hear .l4-kit.is-playing .l4-cap{grid-column:3 / -1;grid-row:2;align-self:stretch;width:auto;margin:0}
+  #hear .l4-cap .trk{flex:1;width:auto;margin-right:20px}
+}
