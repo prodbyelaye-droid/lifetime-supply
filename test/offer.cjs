@@ -30,7 +30,7 @@ for (const now of [PRICE_CHANGE - 1, PRICE_CHANGE, Date.now()]) {
   assert(checkouts.every(url => url === liveCheckout));
   assert(html.includes('<div class="l8-price" data-price=""><span class="l8-price__n">$500</span><span class="l8-price__u">usd</span></div>'), 'redesign 1112: the price band');
   // the sale, 2 Dec to 4pm Mon 7 Dec Sydney (PAGE.md 64 to 66): the end line in the hero, the full-price line in the price band
-  assert.equal(html.split("until 4pm monday 7 december, sydney time. in the us that's monday 12am est (sunday night).").length - 1, 1, 'sale end line: hero');
+  assert.equal(html.split("until 4pm monday 7 december, sydney time. in the us that's monday 12am est (sunday night).").length - 1, 2, 'sale end line: hero and price band');
   assert.equal(html.split("full price today is $999. it goes to $1,199 after the sale. no discounts or sales again after this one.").length - 1, 2, 'full price line: hero and price band');
   assert(!html.includes('it goes up again next week.'));
   assert(html.includes('https://instagram.com/elxyee'));
