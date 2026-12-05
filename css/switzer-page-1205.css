@@ -1,0 +1,12 @@
+/* Switzer across the whole page (his word, Sat 5 Dec 2026: "Switzer goes across the whole page, not only the hero").
+   Every landing font token starts with Switzer; the old stack follows as the fallback while Switzer loads.
+   Unchanged: the system-face token (--font-ui: the portal interface text and the message bubbles) and the hero's own font 3 settings.
+   Switzer comes from the Fontshare API (ITF Free Font License); the files are not kept in this public repo. */
+:root {
+  --brand-font-text-wide: "Switzer", "Albert Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --brand-font-display-wide: "Switzer", "Albert Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, Roboto, sans-serif;
+  --brand-font-text: "Switzer", "Albert Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, Roboto, sans-serif;
+  --brand-font-display: "Switzer", "Albert Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --brand-font-text-short: "Switzer", "Albert Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-brand: "Switzer", "Albert Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+}
