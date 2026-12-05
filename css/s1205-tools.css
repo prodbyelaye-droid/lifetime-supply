@@ -37,12 +37,12 @@
 #building .tb-grid{row-gap:48px}
 #building .tb-col h3{margin-top:24px}
 #building .tb-box{aspect-ratio:342/400;border-radius:16px;--pad:1.7544cqw;--g-r:14px;--s-r:7px}
-#building .tb-box--4 .tb-front{transform:scaleX(-1)} /* mirrored on phones: apart from the board box */
-#building .tb-box--1{--sky-w:1094.3538cqw;--sky-x:-109.4354cqw;--sky-y:0cqw;--g-x:7.0175cqw;--g-y:14.0351cqw;--g-w:104.6784cqw;--g-h:114.6199cqw;--s-w:148.8458cqw;--f-w:284.0702cqw;--f-x:-161.4035cqw;--f-y:44.6667cqw}
-#building .tb-box--2{--sky-w:924.121cqw;--sky-x:-277.2363cqw;--sky-y:-64.9773cqw;--g-x:7.0175cqw;--g-y:14.0351cqw;--g-w:104.6784cqw;--g-h:114.6199cqw;--s-w:145.0292cqw;--f-w:259.3684cqw;--f-x:-3.6842cqw;--f-y:52.7836cqw}
-#building .tb-box--3{--sky-w:1188.1556cqw;--sky-x:-534.67cqw;--sky-y:-116.9591cqw;--g-x:7.0175cqw;--g-y:12.8655cqw;--g-w:104.6784cqw;--g-h:115.7895cqw;--s-w:132.4912cqw;--f-w:321.1228cqw;--f-x:-218.9474cqw;--f-y:35.4152cqw}
-#building .tb-box--4{--sky-w:693.0908cqw;--sky-x:0cqw;--sky-y:-77.9727cqw;--g-x:5.848cqw;--g-y:15.2047cqw;--g-w:105.848cqw;--g-h:113.4503cqw;--s-w:112.7149cqw;--f-w:358.1754cqw;--f-x:-12.269cqw;--f-y:16.2222cqw}
-#building .tb-box--5{--sky-w:831.7089cqw;--sky-x:-499.0253cqw;--sky-y:-35.0877cqw;--g-x:2.924cqw;--g-y:12.8655cqw;--g-w:108.7719cqw;--g-h:115.7895cqw;--s-w:104.9123cqw;--f-w:296.4211cqw;--f-x:-155.7895cqw;--f-y:40.0234cqw}
-#building .tb-box--6{--sky-w:415.8545cqw;--sky-x:-174.6589cqw;--sky-y:0cqw;--g-x:8.1871cqw;--g-y:14.0351cqw;--g-w:103.5088cqw;--g-h:114.6199cqw;--s-w:124.2186cqw;--f-w:296.4211cqw;--f-x:-166.9474cqw;--f-y:42.3626cqw}
+#building .tb-box--1 .tb-front,#building .tb-box--2 .tb-front,#building .tb-box--4 .tb-front{transform:scaleX(-1)}#building .tb-box--6 .tb-front{transform:none} /* phones: boxes 1, 2 and 4 mirrored, 3, 5 and 6 not. Boxes side by side at 701 to 831 share no stretch of the cloud picture; boxes that share one in a column, or one after the other at 390, face opposite ways */
+#building .tb-box--1{--sky-w:1094.3538cqw;--sky-x:-109.4354cqw;--sky-y:0cqw;--g-x:7.0175cqw;--g-y:14.0351cqw;--g-w:104.6784cqw;--g-h:114.6199cqw;--s-w:148.8458cqw;--f-w:284.0702cqw;--f-x:-36.3158cqw;--f-y:44.6667cqw}
+#building .tb-box--2{--sky-w:924.121cqw;--sky-x:-277.2363cqw;--sky-y:-64.9773cqw;--g-x:7.0175cqw;--g-y:14.0351cqw;--g-w:104.6784cqw;--g-h:114.6199cqw;--s-w:145.0292cqw;--f-w:259.3684cqw;--f-x:-130.1754cqw;--f-y:52.7836cqw}
+#building .tb-box--3{--sky-w:1188.1556cqw;--sky-x:-534.67cqw;--sky-y:-116.9591cqw;--g-x:7.0175cqw;--g-y:12.8655cqw;--g-w:104.6784cqw;--g-h:115.7895cqw;--s-w:132.4912cqw;--f-w:321.1228cqw;--f-x:-60.8187cqw;--f-y:35.4152cqw}
+#building .tb-box--4{--sky-w:693.0908cqw;--sky-x:0cqw;--sky-y:-77.9727cqw;--g-x:5.848cqw;--g-y:15.2047cqw;--g-w:105.848cqw;--g-h:113.4503cqw;--s-w:112.7149cqw;--f-w:358.1754cqw;--f-x:-71.2281cqw;--f-y:18.5614cqw}
+#building .tb-box--5{--sky-w:831.7089cqw;--sky-x:-499.0253cqw;--sky-y:-35.0877cqw;--g-x:2.924cqw;--g-y:12.8655cqw;--g-w:108.7719cqw;--g-h:115.7895cqw;--s-w:104.9123cqw;--f-w:296.4211cqw;--f-x:-190.8772cqw;--f-y:38.8538cqw}
+#building .tb-box--6{--sky-w:415.8545cqw;--sky-x:-174.6589cqw;--sky-y:0cqw;--g-x:8.1871cqw;--g-y:14.0351cqw;--g-w:103.5088cqw;--g-h:114.6199cqw;--s-w:124.2186cqw;--f-w:296.4211cqw;--f-x:-4.2105cqw;--f-y:49.3801cqw}
 }
 @media (max-width:700px){#building .tb-grid{display:grid;grid-template-columns:minmax(0,400px)}}
