@@ -78,3 +78,9 @@
 /* f3 (critic f2, fix 2): "IN" is a sent message, not a control: a light grey bubble with ink words and a tail corner, lower than the black "log in" button */
 #price #steps .l8-mini-dm__msg { height: 32px; padding: 0 14px; width: 44px; box-sizing: border-box; justify-content: center; border-radius: 16px 16px 4px 16px; background: #EFEFF1; color: var(--ls-ink); font: 400 15px/1 var(--font-brand); }
 #price #steps .l8-mini-dm__msg { line-height: 34px; align-items: flex-start; } /* fr1 AI item 5: the caps sit on the same rows as the frame (11 to 21 of 32) at both widths */
+
+/* 5 Dec merge fix: with the $500 checkout opened and checked, "get lifetime access" is on in the band (as on origin/main), so the band is taller on phones.
+   The sky goes back to the page's own phone rule (css/l8-1112.css line 179, "clouds under the button"): anchored to the band's foot, so no blue strip shows under the clouds. */
+@media (max-width: 700px) {
+  #price .l8-band { background-position: 40% 100%; }
+}
