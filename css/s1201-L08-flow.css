@@ -1,1 +1,36 @@
 /* s1201 L08 flow: this section's own rules only. every selector starts with #flow. */
+/* row 191: the list and the window sit in one ruled box and end on one line */
+#flow .wrap .ls-lead + .ls-lead{margin-top:12px}
+#flow .ls-step .b p{margin:0}
+#flow .ls-step .b .s{margin-top:10px;font:400 14px/20px var(--font-brand);color:rgba(255,255,255,.64)}
+#flow .ls-surf .l08-cap{position:absolute;left:0;top:0;max-width:none;height:auto;display:block}
+#flow .ls-surf.classes .l08-cap{width:1210px;top:-84px}   /* 1:1 like the other captures; from just under its breadcrumb bar, so the window starts in blank space and the field's bottom edge falls between two module lines */
+#flow .ls-surf.subs .l08-cap{width:822px;left:-2px;top:-81px}   /* the submissions screen at 1:1, from its header card (the top bar is out of view; 13 px over the first words), cut by the field's right and bottom edges in blank space */
+#flow .ls-surf.room .l08-cap{width:754px;top:-62px}   /* the room page as this window showed it, as a picture without its "i assign the member role manually" line (PAGE.md 224; DEAD-PHRASES line 27); from its heading, the bottom edge between two lines */
+#flow .ls-surf.app .l08-cap{width:800px}   /* the app block's own screen (assets/r2-1112/L7/portal-kits-current-1114.png, header padded), 1:1; it shows no kit counts (F8: the demo page's total and rows disagree) */
+#flow .ls-surf.app > .r2-surf{display:none;left:0;top:0;width:100%}
+@media (min-width:701px){#flow .ls-surf.vault > .r2-surf{left:0;top:-4px;width:100%}}   /* the vault lays out at the window's width, so its heading is whole; 4 px up, so the bottom edge falls between two lines */
+#flow .l08-out{padding-left:var(--edge);padding-right:var(--grid-margin);margin:64px 0 0;max-width:calc(866px + var(--edge))}
+#flow .l08-out .ls-lead{margin:0;color:var(--ink)}
+#flow .l08-out .ltw-out{justify-content:flex-start;margin:24px 0 0}
+@media (min-width:701px){
+  #flow .ls-dayg{grid-template-columns:min(533px,42%) minmax(0,1fr);column-gap:0;align-items:stretch;margin-left:var(--edge);margin-right:var(--edge);padding-left:0;padding-right:0;border:1px solid #D9D9D9}
+  #flow .ls-steps{border-top:0;border-right:1px solid #D9D9D9}
+  #flow .ls-step:last-child{border-bottom:0}
+  #flow .ls-field{height:auto;border-radius:0}   /* the field takes the list's height, so both end on the box's bottom rule */
+  #flow .ls-step button{padding-top:15px;padding-bottom:15px}   /* frame 2:40: 191's 57 px rows (56 + the rule) */
+  #flow .ls-step.is-open button{padding-bottom:8px}
+  #flow .ls-surf.board{border:1px solid #E1E4E8;border-radius:10px 0 0 0;background:#fff}   /* frame detail-1440-window: the window's 1 px edge */
+}
+@media (max-width:700px){
+  #flow .ls-h2{text-wrap:wrap}   /* frame 3:4 breaks the heading as plain wrap, not balance */
+  #flow .ls-field{margin-top:0;border-radius:0}
+  #flow .l08-out{margin-top:48px}
+  #flow .ls-field::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#D9D9D9;z-index:1}   /* frame 3:35: the window ends on one rule */
+  #flow .ls-surf.subs .l08-cap{width:350px;left:0;top:0}   /* the phone picture of the same screen */
+  #flow .ls-surf.classes .l08-cap{width:349px;top:-121px}   /* the class page's own phone layout (portal-demo/p7/p7-module.html), as a picture, from its cover down to the lesson's heading; the status block under the cover ("the video player is coming.") stays out (PAGE.md 230) */
+  #flow .ls-surf.vault > .r2-surf{top:-54px}   /* starts at the vault's heading; the bottom edge falls between two lines */
+  #flow .ls-surf.room .l08-cap{width:349px;top:-68px}   /* the room's phone layout as a picture, without the same line; from its heading, no button cut at either edge */
+  #flow .ls-surf.app > .r2-surf{display:block}
+  #flow .ls-surf.app .l08-cap{display:none}
+}
