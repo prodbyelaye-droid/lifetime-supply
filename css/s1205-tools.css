@@ -1,0 +1,38 @@
+/* tools section (#building) as six boxes · Sat 5 Dec 2026 · landing/tools-boxes-1205
+   From the Figma frames (file LZgX0eYOhX5oRZKjJCYbcQ, 1440 node 17:2 and 390 node 17:136, round 4, critic 8/10)
+   with the round-5 fixes: the channel box shows the portal's "finish your beats" screen, the 390 kits crop keeps
+   the window's left padding (scale 0.69), the 390 board shows two columns at about the page's phone-board scale.
+   Each box: the hero's sky plate, a glass frame (the hero .win) running off right and bottom, the screen, the hero's
+   front clouds over the foot. Every position is in cqw of the box, so the frame holds at every width.
+   overflow:clip (not only hidden) so nothing can scroll a box's contents (find-in-page, focus, scrollIntoView).
+   Words unchanged. 3 per row from 1200px, 2 from 701px, 1 on phones. */
+#building .tb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--grid-gutter);row-gap:80px}
+#building .tb-col{grid-column:auto;min-width:0}
+#building .tb-col + .tb-col{margin-top:0}
+#building .tb-col h3{margin-top:28px}
+#building .tb-col .l8-up-list{display:block;columns:auto}
+#building .tb-box{position:relative;display:block;container-type:inline-size;aspect-ratio:421.333/460;border-radius:20px;overflow:hidden;overflow:clip;background:#194bb1;isolation:isolate;--pad:1.8987cqw;--g-r:16px;--s-r:8px}
+#building .tb-box > span{position:absolute;display:block}
+#building .tb-sky{inset:0;background:url(../assets/r2-1112/L1/hero-sky-plate-4224x1188.webp) no-repeat var(--sky-x) var(--sky-y)/var(--sky-w) auto}
+#building .tb-glass{left:var(--g-x);top:var(--g-y);width:var(--g-w);height:var(--g-h);padding:var(--pad);border-radius:var(--g-r);background:rgba(255,255,255,.22)}
+#building .tb-scr{position:relative;display:block;width:100%;height:100%;border-radius:var(--s-r);overflow:hidden;overflow:clip;background:#f7f7f8}
+#building .tb-scr img{position:absolute;left:0;top:0;display:block;width:var(--s-w);max-width:none;height:auto}
+#building .tb-front{left:var(--f-x);top:var(--f-y);width:var(--f-w);aspect-ratio:4224/1188;background:url(../assets/r2-1112/L1/hero-clouds-front-4224x1188.webp) no-repeat 0 0/100% 100%;pointer-events:none}
+#building .tb-box--1{--sky-w:1021.542cqw;--sky-x:-102.1542cqw;--sky-y:0cqw;--g-x:9.4937cqw;--g-y:15.1899cqw;--g-w:100cqw;--g-h:103.4811cqw;--s-w:88.5286cqw;--f-w:260.6584cqw;--f-x:-148.1014cqw;--f-y:42.9874cqw} /* outreach and sending */
+#building .tb-box--2{--sky-w:646.9766cqw;--sky-x:-194.093cqw;--sky-y:-18.1962cqw;--g-x:11.3924cqw;--g-y:17.0886cqw;--g-w:98.1013cqw;--g-h:101.5824cqw;--s-w:110.364cqw;--f-w:230.5825cqw;--f-x:-120.368cqw;--f-y:53.8197cqw} /* your channel and uploads */
+#building .tb-box--3{--sky-w:1109.1027cqw;--sky-x:-499.0962cqw;--sky-y:-109.1773cqw;--g-x:9.4937cqw;--g-y:11.3924cqw;--g-w:100cqw;--g-h:107.2786cqw;--s-w:88.5286cqw;--f-w:300.7597cqw;--f-x:-4.2722cqw;--f-y:29.3355cqw} /* community and boards */
+#building .tb-box--4{--sky-w:646.9766cqw;--sky-x:0cqw;--sky-y:-72.7849cqw;--g-x:9.4937cqw;--g-y:13.2911cqw;--g-w:100cqw;--g-h:105.3798cqw;--s-w:88.5286cqw;--f-w:340.861cqw;--f-x:-234.0192cqw;--f-y:13.3101cqw} /* your day and business */
+#building .tb-box--5{--sky-w:776.3719cqw;--sky-x:-465.8232cqw;--sky-y:-32.7532cqw;--g-x:11.3924cqw;--g-y:12.3418cqw;--g-w:98.1013cqw;--g-h:106.3292cqw;--s-w:88.3284cqw;--f-w:240.6078cqw;--f-x:-128.1647cqw;--f-y:45.3038cqw} /* the vault and kits */
+#building .tb-box--6{--sky-w:388.186cqw;--sky-x:-163.0381cqw;--sky-y:0cqw;--g-x:12.3418cqw;--g-y:12.3418cqw;--g-w:97.1519cqw;--g-h:106.3292cqw;--s-w:93.7975cqw;--f-w:270.6838cqw;--f-x:-160.2058cqw;--f-y:39.6931cqw} /* the app */
+@media (min-width:701px) and (max-width:1199px){#building .tb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+#building .tb-grid{display:grid;grid-template-columns:minmax(0,1fr);row-gap:48px}
+#building .tb-col h3{margin-top:24px}
+#building .tb-box{aspect-ratio:342/400;border-radius:16px;--pad:1.7544cqw;--g-r:14px;--s-r:7px}
+#building .tb-box--1{--sky-w:1094.3538cqw;--sky-x:-109.4354cqw;--sky-y:0cqw;--g-x:7.0175cqw;--g-y:14.0351cqw;--g-w:104.6784cqw;--g-h:114.6199cqw;--s-w:148.8458cqw;--f-w:284.0702cqw;--f-x:-161.4035cqw;--f-y:44.6667cqw}
+#building .tb-box--2{--sky-w:693.0908cqw;--sky-x:-207.9272cqw;--sky-y:-19.4932cqw;--g-x:7.0175cqw;--g-y:14.0351cqw;--g-w:104.6784cqw;--g-h:114.6199cqw;--s-w:145.0292cqw;--f-w:234.6667cqw;--f-x:-122.5cqw;--f-y:66.1637cqw}
+#building .tb-box--3{--sky-w:1188.1556cqw;--sky-x:-534.67cqw;--sky-y:-116.9591cqw;--g-x:7.0175cqw;--g-y:12.8655cqw;--g-w:104.6784cqw;--g-h:115.7895cqw;--s-w:132.4912cqw;--f-w:271.7193cqw;--f-x:-141.5205cqw;--f-y:49.3099cqw}
+#building .tb-box--4{--sky-w:693.0908cqw;--sky-x:0cqw;--sky-y:-77.9727cqw;--g-x:5.848cqw;--g-y:15.2047cqw;--g-w:105.848cqw;--g-h:113.4503cqw;--s-w:112.7149cqw;--f-w:358.1754cqw;--f-x:-245.9064cqw;--f-y:16.2222cqw}
+#building .tb-box--5{--sky-w:831.7089cqw;--sky-x:-499.0253cqw;--sky-y:-35.0877cqw;--g-x:2.924cqw;--g-y:12.8655cqw;--g-w:108.7719cqw;--g-h:115.7895cqw;--s-w:104.9123cqw;--f-w:271.7193cqw;--f-x:-151.1696cqw;--f-y:46.9708cqw}
+#building .tb-box--6{--sky-w:415.8545cqw;--sky-x:-174.6589cqw;--sky-y:0cqw;--g-x:8.1871cqw;--g-y:14.0351cqw;--g-w:103.5088cqw;--g-h:114.6199cqw;--s-w:124.2186cqw;--f-w:296.4211cqw;--f-x:-175.4386cqw;--f-y:40.6082cqw}
+}
