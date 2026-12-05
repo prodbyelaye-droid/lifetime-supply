@@ -29,6 +29,8 @@
 }
 #founder .l11-sign{margin:46px 0 0;font:400 14px/20px var(--ls6-font);color:var(--ls6-meta)}
 #founder .l11-name{display:block}
+#founder .l11-signature{display:block}   /* his signature in place of the typed name (his word, Sat 5 Dec 2026), drawn from his old page: assets/s1205/elaye-signature.svg */
+#founder .l11-signature img{display:block;width:165px;height:43px}   /* BAR row 190: the signature about 165 wide */
 #founder .l11-plaques{margin:23px 0 0;font:400 14px/20px var(--ls6-font);color:var(--ls6-ink)}
 #founder .l11-figures,#founder .l11-heard{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--ls6-gutter);align-items:center;margin:48px 0 0;padding:48px 0 0;border-top:1px solid var(--ls6-hair)}
 #founder .l11-row{grid-column:1 / span 6;display:flex;gap:48px;margin:0;padding:0;list-style:none}

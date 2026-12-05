@@ -33,4 +33,6 @@
   #flow .ls-surf.room .l08-cap{width:349px;top:-68px}   /* the room's phone layout as a picture, without the same line; from its heading, no button cut at either edge */
   #flow .ls-surf.app > .r2-surf{display:block}
   #flow .ls-surf.app .l08-cap{display:none}
+  #flow .ls-surf.subs{background:#F9F9F9}   /* 391 to 700 wide the 350 px phone picture is narrower than the window: the rest is the picture's own ground, not a white strip */
+  #flow .ls-surf.classes,#flow .ls-surf.room{background:#F2F2F4}   /* same, the class and room pictures' ground */
 }
