@@ -158,3 +158,15 @@ html body #main #members-say.ms1106{padding-top:56px}
 /* row 12 · #download: the store pills sit just above the 50 px buy button instead of well over it; the app icon one step down */
 #download .l7-store{height:56px}
 @media (min-width:701px){#download .l7-dl__icon{width:96px;height:96px}}
+
+/* Wide screens (from 1441px): the update board, the tools section, the price section and giveaways sit on the same centred 1312px grid as the rest of the page.
+   Their .l8-g and .l7-g grids had max-width 1312px but no auto margins, so above 1440 they stayed on the 64px edge. Nothing changes at 1440 or below. */
+@media (min-width:1441px){
+  html body #main .l8-sec .l8-g,html body #main .l7-sec .l7-g,html body #main .l7-sec .l7-gb-foot{margin-left:auto;margin-right:auto}
+  html body #main .l7-sec .l7-gb-foot{max-width:1312px}
+  /* the price section's three steps: the framed row sits on the same grid; its full-width hairlines reach out by the grown edge instead of 64px */
+  html body #main #price #steps{max-width:1312px;margin-left:auto;margin-right:auto}
+  html body #main #price #steps::before,html body #main #price #steps .l8-frame::before{left:calc(-1 * var(--edge));right:calc(-1 * var(--edge))}
+  html body #main #price #steps .l8-steps{margin-left:calc(-1 * var(--edge));margin-right:calc(-1 * var(--edge))}
+  html body #main #price #steps .l8-steps__in{margin-left:var(--edge);margin-right:var(--edge)}
+}
