@@ -47,4 +47,6 @@
 }
 @media (max-width:700px){#building .tb-grid{display:grid;grid-template-columns:minmax(0,400px)}}
 /* 6 Dec, the new words: the features each tool holds, named under its line (every one of the 120 stays on the page) */
-#building .l8-up-list .tb-feat{display:block;margin-top:6px;color:var(--meta)}
+#building .l8-up-list .tb-feats{display:block;margin-top:8px;color:var(--meta)}
+#building .l8-up-list .tb-feat{display:block;padding-left:12px;text-indent:-12px;margin-top:2px}
+#building .l8-up-list .tb-feat::before{content:"·";display:inline-block;width:12px;text-indent:0}
