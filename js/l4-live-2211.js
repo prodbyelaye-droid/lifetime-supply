@@ -91,7 +91,8 @@
      Flip one value and the card, the menu line and the quiet "polishing" line all follow.
      Tonight's values are what EVERY MEMBER sees (the manager's STATE file, Sun 6 Dec 2026, 19:09, and the manager's
      19:35 word: his yes at 19:31 put the sending and pack tools on for every member, so pack check, sends & follow-ups
-     and follow-ups due are working here; pack link was not in that list and stays his card).
+     and follow-ups due are working here; pack link was not in that list and stays his card; and his 20:05 word: the
+     week's work is off for members, and with no concept it has no card, so it shows nowhere).
      Same ids, order, jobs and icons as the portal's own list (lib/tools-menu.ts).
      area: the tool's page is inside the tools (it has a line in the tools' own side menu).
      page: the demo page "open" goes to; with none, "open" shows a small page with the tool's name and line. */
@@ -111,7 +112,7 @@
     { id: 'pack-check', group: 'send', kind: 'does', concept: 'pack-check', on: true, area: true, icon: 'M3 7l9-4 9 4v10l-9 4-9-4Z M8.5 12l2.5 2.5 4.5-5' },
     { id: 'loop-messages', group: 'send', kind: 'steps', on: false, area: true, icon: 'M4 5h16v11H9.5L5 20v-4H4Z M8 9h8 M8 12h5' },
     { id: 'your-day', group: 'day', kind: 'does', concept: 'your-day', on: true, page: 'day', icon: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2' },
-    { id: 'week', group: 'day', kind: 'does', on: true, icon: 'M4 6h16v14H4Z M4 10h16 M8 3v4 M16 3v4' },
+    { id: 'week', group: 'day', kind: 'does', on: false, icon: 'M4 6h16v14H4Z M4 10h16 M8 3v4 M16 3v4' },
     { id: 'path', group: 'day', kind: 'does', on: true, icon: 'M5 21V4 M5 4.5h12l-2.5 4 2.5 4H5' },
     { id: 'month', group: 'day', kind: 'does', on: false, icon: 'M4 4h16v16H4Z M4 9.3h16 M4 14.6h16 M9.3 4v16 M14.6 4v16' },
     { id: 'app', group: 'day', kind: 'does', concept: 'the-app', on: true, page: 'app', icon: 'M3 5h18v11H3Z M8 20h8 M12 16v4' },

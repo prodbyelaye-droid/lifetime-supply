@@ -26,6 +26,7 @@ const MAIN = ['home', 'your day', 'the board', 'briefs', 'community boards', 'su
 const TOOLS_MENU = ['all pages', 'the tools', 'the right sound', 'loop renamer', 'ready to post', 'name & tag', 'send it properly', 'pack check', 'what to make', 'what should i work on?', 'your first session', 'set up today', 'templates', 'see one done', 'the business side', 'rights and money sheets', 'polishing'];
 // his card for members tonight: everything not on yet
 const MUST_BE_SOON = ['pack link', 'match to the brief', 'beat to video', 'upload scheduler', 'the weekly flip', 'the phone app'];
+const MUST_BE_NOWHERE = ['the week’s work']; /* off for members and it has no concept, so no card at all (the manager, 6 Dec 20:05) */
 const MUST_BE_OPEN = ['pack check', 'sends & follow-ups', 'follow-ups due', 'the vault', 'kits', 'loop renamer', 'name & tag', 'the board', 'community boards', 'your day', 'the app', 'the classes', 'business', 'the room', 'collabs & splits'];
 // recording-safe: every artist and member name in the portal pictures the builder opened, the artists on this page's own
 // trusted-by strip (test/landing.cjs), and no email at all
@@ -122,6 +123,7 @@ const server = http.createServer((req, res) => {
       }
       for (const name of MUST_BE_SOON) assert.equal(cells.find((x) => x.name === name).soon, true, name + ' should be his card for members tonight');
       for (const name of MUST_BE_OPEN) assert.equal(cells.find((x) => x.name === name).soon, false, name + ' should be a working tool');
+      for (const name of MUST_BE_NOWHERE) assert.equal(cells.some((x) => x.name === name), false, name + ' should show nowhere on the tools home');
       assert.deepEqual(soonLines, cells.filter((x) => x.soon).map((x) => x.name));
       assert.equal(await w.locator('.ltw-tm a').count(), 0);
       await keep();
