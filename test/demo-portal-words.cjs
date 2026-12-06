@@ -95,6 +95,42 @@ const more = {
       of: t(SP, '} of {row.data.people.length} accepted</p>', ['of', 'accepted']), notYet: t(SP, "'not accepted yet'", 'not accepted yet'), total: t(SP, 'Total: 100%'), publish: t(SP, 'Publish this version'), history: t(SP, 'See history'), role: t(SP, "role:'writer'", 'writer') },
     settings: { title: 'your business', line: q(PC, 'your details, set once. they head every invoice you send.'), chips: [t(ST, 'label: "details"', 'details'), t(ST, 'label: "ways to get paid"', 'ways to get paid')], heads: t(ST, 'how it heads every invoice.') },
   },
+  // a brief's send card as a member has it tonight: uploads on, zip off (the manager's 21:52 word, from the live settings)
+  brief: (() => {
+    const BP = 'app/(portal)/briefs/[id]/page.tsx', SF = 'app/(portal)/briefs/[id]/submission-form.tsx', VA = 'lib/validation.ts', WV = 'components/lifetime/wave/wave-submit.tsx';
+    const list = (name) => { const m = src(VA).match(new RegExp('export const ' + name + ' = \\[([\\s\\S]*?)\\] as const')); if (!m) { missing.push(VA + ' · ' + name); return []; } return [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]); };
+    const mx = src(VA).match(/export const MAX_SUBMISSION_FILES = (\d+);/); if (!mx) missing.push(VA + ' · MAX_SUBMISSION_FILES');
+    const max = mx ? +mx[1] : 0;
+    return {
+      title: t(BP, '<h2 className="t-item text-ink">submit for this brief</h2>', 'submit for this brief'),
+      line: t(BP, 'uploadsEnabled ? "send your file or a link. you’ll get a receipt by email."', 'send your file or a link. you’ll get a receipt by email.'),
+      ig: t(SF, 'hop("instagram handle")', 'instagram handle'), igPh: t(SF, 'placeholder="@yourhandle"', '@yourhandle'),
+      audio: t(SF, '<legend className="sr-only">send your audio</legend>', 'send your audio'),
+      sources: [t(SF, '["upload", "upload a file"]', 'upload a file'), t(SF, '["link", "paste a link"]', 'paste a link')],
+      drop: t(SF, ': "drop your mp3 here or tap to choose"}', 'drop your mp3 here or tap to choose'),
+      kinds: t(SF, ': "mp3 or wav"}, up to {MAX_SUBMISSION_FILES} files, 100 mb each.', 'mp3 or wav, up to ' + max + ' files, 100 mb each.'),
+      max,
+      wrongKind: t(SF, ': "choose an mp3 or wav file.";', 'choose an mp3 or wav file.'),
+      ready: t(SF, '</span> ready to submit</p>', 'ready to submit'),
+      another: t(SF, '>choose another file</button>', 'choose another file'),
+      link: t(SF, 'hop("beat / pack link")', 'beat / pack link'),
+      linkPh: t(SF, 'placeholder="https://drive.google.com/…  or dropbox, wetransfer…"', 'https://drive.google.com/…  or dropbox, wetransfer…'),
+      linkHelp: t(SF, 'make sure the link is set to “anyone with the link can view.”'),
+      // the portal writes these four labels with capitals and shows them in lower case; the demo shows them as the portal shows them
+      type: t(SF, 'hop("Type")', 'type'), bpm: t(SF, 'hop("BPM")', 'bpm'), bpmPh: t(SF, 'placeholder="140"', '140'), key: t(SF, 'hop("Key")', 'key'),
+      types: list('SUBMISSION_TYPES'), keys: list('SONG_KEYS'),
+      notes: t(SF, 'hop("Notes (optional)")', 'notes (optional)'),
+      notesPh: t(SF, 'placeholder="anything that helps place it: vibe, references, what’s flipped…"', 'anything that helps place it: vibe, references, what’s flipped…'),
+      mine: t(SF, '>made by me.{" "}<', 'made by me.'), mineSub: t(SF, '>any sample or co-producer is named below.</span>', 'any sample or co-producer is named below.'),
+      mineMissing: t(SF, 'tick that this is your own work to send it.'),
+      credits: t(SF, 'hop("samples or co-producers (optional)")', 'samples or co-producers (optional)'), creditsPh: t(SF, 'placeholder="who or what else is in it"', 'who or what else is in it'),
+      submit: t(WV, 'aria-hidden="true">submit for this brief</span>', 'submit for this brief'),
+      foot: t(SF, 'i listen to every submission myself. sending one opens the door, it’s') + ' ' + t(SF, 'never a guaranteed placement.'),
+      done: t(SF, '>submission #{done.submissionNo} is in</p>', 'submission #{n} is in'),
+      doneLine: t(SF, 'your submission is saved. you can track its status here.'),
+      track: t(SF, 'track it in my submissions'),
+    };
+  })(),
   guides: { title: q('app/(portal)/guides/page.tsx', 'the guides'), list: ['the 2026 producer guide', 'how to get placements as a music producer', 'the inner game of selling beats', 'artist selling guide', 'the shadow', 'the ladder', 'asleep', 'keep the valves open', 'the back end', 'the admin', 'presets', 'the retainer', 'the free kit', 'no mic', 'the plugin'].map(guide) },
 };
 if (missing.length) { console.error('NOT IN THE PORTAL, word for word:\n' + missing.join('\n')); process.exit(2); }

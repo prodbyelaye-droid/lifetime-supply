@@ -45,7 +45,9 @@ const banned = (text, where) => {
 };
 // the script cannot send anything or reach the portal: the only address it knows is the SoundCloud player it already used
 for (const word of ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'WebSocket', 'EventSource', 'portal.elaye', 'localStorage', 'document.cookie', 'gtag', 'analytics']) assert.ok(!source.includes(word), 'the demo script holds "' + word + '"');
-assert.deepEqual([...new Set(source.match(/https?:\/\/[a-z0-9.-]+/g))].sort(), ['https://api.soundcloud.com', 'https://w.soundcloud.com']);
+// (the portal's own placeholder in the link field reads "https://drive.google.com/…": words in an empty field, never opened; it is taken out before the count)
+assert.ok(source.includes(PORTAL.more.brief.linkPh) && source.split('drive.google.com').length === 2, 'drive.google.com is in the script outside the link field\'s placeholder');
+assert.deepEqual([...new Set(source.split(PORTAL.more.brief.linkPh).join('').match(/https?:\/\/[a-z0-9.-]+/g))].sort(), ['https://api.soundcloud.com', 'https://w.soundcloud.com']);
 banned(source.replace(block, ''), 'js/l4-live-2211.js');
 banned(JSON.stringify(PORTAL), 'the portal words block');
 banned(styles, 'css/l4-live-2211.css');
@@ -299,6 +301,89 @@ const server = http.createServer((req, res) => {
       await keep();
       await home();
 
+      // 3f. the briefs number the demo carries is his public line, 230+, on home and on the board's corner
+      assert.ok((await w.locator('.ltw-page').innerText()).includes('230+ live'), 'home does not say 230+ live');
+      await go('briefs'); await closeMenu();
+      assert.ok((await w.locator('.ltw-page').innerText()).includes('230+ live briefs'), 'the board does not say 230+ live briefs');
+      assert.ok(!source.includes('160+'), 'the old 160+ is still in the script');
+      await home();
+
+      // 3e. a brief's send card: the portal's own words with uploads on and zip off; a file, then a link, both to the end
+      {
+        const F = M.brief;
+        await go('briefs'); await closeMenu();
+        await w.locator('.ltw-bcard').first().click();
+        assert.equal(await pageId(), 'brief');
+        assert.deepEqual(await text('.ltw-send-h'), [F.title]);
+        assert.deepEqual(await text('.ltw-send-line'), [F.line]);
+        assert.deepEqual(await text('.ltw-send-src .ltw-chip'), F.sources);
+        assert.deepEqual(await text('.ltw-dropz > span, .ltw-dropz > small'), [F.drop, F.kinds]);
+        assert.equal(await w.locator('[data-file]').getAttribute('accept'), '.mp3,.wav,audio/mpeg,audio/wav');
+        assert.deepEqual(await text('.ltw-send .ltw-field > span'), [F.ig, F.type, F.bpm, F.key, F.notes, F.credits]);
+        assert.deepEqual(await w.locator('[data-sv="type"] option').allTextContents(), [''].concat(F.types));
+        assert.deepEqual(await w.locator('[data-sv="key"] option').allTextContents(), [''].concat(F.keys));
+        assert.equal(await w.locator('[data-sv="ig"]').inputValue(), '', 'the instagram handle is filled in for the visitor');
+        assert.equal(await w.locator('[data-sv="ig"]').getAttribute('placeholder'), F.igPh);
+        assert.equal(await w.locator('[data-sv="notes"]').getAttribute('placeholder'), F.notesPh);
+        assert.equal(await w.locator('[data-sv="credits"]').getAttribute('placeholder'), F.creditsPh);
+        assert.deepEqual(await text('.ltw-mine'), [F.mine + ' ' + F.mineSub]);
+        assert.deepEqual(await text('.ltw-submit'), [F.submit]);
+        assert.deepEqual(await text('.ltw-send-foot'), [F.foot]);
+        assert.ok(!/zip/i.test(await w.locator('.ltw-page').innerText()), 'a brief names zip, which members do not have tonight');
+        assert.ok(await w.locator('.ltw-submit').isDisabled());
+        await keep();
+        // a zip is turned away in the portal's words; an mp3 is taken, by its name only
+        await w.locator('[data-file]').setInputFiles({name: 'stems.zip', mimeType: 'application/zip', buffer: Buffer.from('x')});
+        assert.deepEqual(await text('.ltw-send-err'), [F.wrongKind]);
+        assert.ok(await w.locator('.ltw-submit').isDisabled());
+        await w.locator('[data-file]').setInputFiles({name: 'my beat <b>1</b>.mp3', mimeType: 'audio/mpeg', buffer: Buffer.from('x')});
+        assert.deepEqual(await text('.ltw-chosen b'), ['my beat <b>1</b>.mp3']);
+        assert.equal(await w.locator('.ltw-chosen b b').count(), 0);
+        assert.deepEqual(await text('.ltw-dropz > small'), [F.ready, F.another]);
+        assert.equal(await w.locator('.ltw-send-err').count(), 0);
+        // the tick is asked for before it sends
+        await w.locator('.ltw-submit').click();
+        assert.deepEqual(await text('[data-minemiss]'), [F.mineMissing]);
+        assert.equal(await w.locator('.ltw-receipt').count(), 0);
+        await w.locator('[data-mine]').check();
+        assert.equal(await w.locator('[data-minemiss]').count(), 0);
+        await w.locator('.ltw-submit').click();
+        await w.locator('.ltw-receipt').waitFor();
+        assert.deepEqual(await text('.ltw-receipt-h'), [F.done.replace('{n}', '3')]);
+        assert.deepEqual(await text('.ltw-receipt > .ltw-dim'), [F.doneLine]);
+        assert.deepEqual(await text('.ltw-receipt .ltw-pill'), [F.track]);
+        await keep();
+        await w.locator('.ltw-receipt .ltw-pill').click();
+        assert.equal(await pageId(), 'subs');
+        assert.ok((await text('.ltw-subdet > .ltw-dim'))[0].startsWith('#3,'), 'my submissions gives the send another number than its card did');
+        // the link side, on another brief; what was typed stays when the side is switched
+        await go('briefs'); await closeMenu();
+        await w.locator('.ltw-bcard').nth(1).click();
+        await w.locator('[data-sendsrc="link"]').click();
+        assert.deepEqual(await text('.ltw-send .ltw-field > span'), [F.ig, F.link, F.type, F.bpm, F.key, F.notes, F.credits]);
+        assert.equal(await w.locator('[data-link]').getAttribute('placeholder'), F.linkPh);
+        assert.deepEqual(await text('.ltw-send-help'), [F.linkHelp]);
+        assert.ok(await w.locator('.ltw-submit').isDisabled());
+        await w.locator('[data-sv="ig"]').fill('@a_visitor');
+        await w.locator('[data-sv="type"]').selectOption(F.types[1]);
+        await w.locator('[data-sv="bpm"]').fill('9o5');
+        assert.equal(await w.locator('[data-sv="bpm"]').inputValue(), '95');
+        await w.locator('[data-link]').fill('https://example.com/pack');
+        await w.locator('[data-mine]').check();
+        await keep();
+        await w.locator('[data-sendsrc="upload"]').click();
+        assert.ok(await w.locator('.ltw-submit').isDisabled());
+        await w.locator('[data-sendsrc="link"]').click();
+        assert.equal(await w.locator('[data-sv="ig"]').inputValue(), '@a_visitor');
+        assert.equal(await w.locator('[data-sv="type"]').inputValue(), F.types[1]);
+        assert.equal(await w.locator('[data-link]').inputValue(), 'https://example.com/pack');
+        assert.ok(await w.locator('[data-mine]').isChecked());
+        await w.locator('.ltw-submit').click();
+        await w.locator('.ltw-receipt').waitFor();
+        assert.deepEqual(await text('.ltw-receipt-h'), [F.done.replace('{n}', '4')]);
+        await home();
+      }
+
       // 4. dark mode keeps working
       await w.locator('.ltw-theme').click();
       assert.equal(await w.getAttribute('data-theme'), 'dark');
@@ -334,7 +419,7 @@ const server = http.createServer((req, res) => {
             if (changed) { await walk(steps); changed = false; }
             if (i >= await w.locator(scope + ' button').count()) break;
             const button = w.locator(scope + ' button').nth(i);
-            const info = await button.evaluate((el) => ({off: el.disabled || !el.getClientRects().length, current: el.getAttribute('aria-current') === 'page', what: (el.getAttribute('data-go') || el.getAttribute('data-act') || el.className) + ' "' + el.textContent.trim().slice(0, 30) + '"', submit: el.type === 'submit', play: el.hasAttribute('data-play'), go: el.getAttribute('data-go'), picked: el.matches('.ltw-chip.is-on:is([data-pick], [data-bzf], [data-bzt], [data-bzs])')}));
+            const info = await button.evaluate((el) => ({off: el.disabled || !el.getClientRects().length, current: el.getAttribute('aria-current') === 'page', what: (el.getAttribute('data-go') || el.getAttribute('data-act') || el.className) + ' "' + el.textContent.trim().slice(0, 30) + '"', submit: el.type === 'submit', play: el.hasAttribute('data-play'), go: el.getAttribute('data-go'), picked: el.matches('.ltw-chip.is-on:is([data-pick], [data-bzf], [data-bzt], [data-bzs], [data-sendsrc])')}));
             // a line for the page you are on, the choice already picked, a form's button with nothing typed and the audio buttons are not dead clicks
             if (info.off || info.current || info.picked || info.submit || info.play || info.go === id || (id === 'home' && info.go === 'home')) continue;
             const was = await sig();
@@ -351,7 +436,7 @@ const server = http.createServer((req, res) => {
       assert.deepEqual(errors, []);
       await context.close();
     }
-    console.log('demo: the side menus, the tools page (36 concepts), community boards, business, your day\'s sends, the room, guides, dark mode, every click, recording-safe: ok at 1440 and 390');
+    console.log('demo: the side menus, the tools page (36 concepts), community boards, business, your day\'s sends, the room, guides, a brief\'s send card, dark mode, every click, recording-safe: ok at 1440 and 390');
   } catch (error) {
     if (page && process.env.SHOTS_DIR) await page.screenshot({path: path.join(process.env.SHOTS_DIR, 'demo-failure.png')}).catch(() => {});
     throw error;
