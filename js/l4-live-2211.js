@@ -860,13 +860,17 @@
     live = mount.querySelector('[data-ltw-live]');
   }
   function say(t) { if (live) live.textContent = t; }
+  /* one line of history is the page and what was showing on it: which board and lane, which part of your day */
+  function entry() { var p = S.page; return p === 'brief' ? 'brief:' + S.brief : p === 'boards' ? 'boards@' + S.cbBy + '|' + S.cbLane : p === 'boards-artist' ? 'cbartist:' + S.cbArtist : p === 'day' ? 'day#' + S.daySub : p; }
+  function mark() { if (S.hist.length) S.hist[S.hi] = entry(); }
   function go(p, push) {
     if (p === 'business') p = 'bz-invoices';
     if (p === 'day') S.daySub = 0; /* your day opens on today; a phone has no inner menu to come back by */
     if (p === 'day:send') { S.daySub = 0; S.sendOpen = true; S.sendMsg = ''; p = 'day'; } else if (p === 'day:due') { S.daySub = 9; p = 'day'; }
     if (p !== 'brief') S.brief = null;
-    if (push !== false) { S.hist = S.hist.slice(0, S.hi + 1); S.hist.push(p === 'brief' ? 'brief:' + S.brief : p === 'boards' ? 'boards@' + S.cbBy : p); S.hi = S.hist.length - 1; }
-    S.page = p; S.drawer = false; closePops(); S.landed = null; S.cbMsg = S.cbMsgNext || ''; S.cbMsgNext = '';
+    S.page = p;
+    if (push !== false) { S.hist = S.hist.slice(0, S.hi + 1); S.hist.push(entry()); S.hi = S.hist.length - 1; }
+    S.drawer = false; closePops(); S.landed = null; S.cbMsg = S.cbMsgNext || ''; S.cbMsgNext = '';
     if (p !== 'boards-artist') S.cbArtist = null;
     if (p === 'vault') preload();
     paint(false); say(p === 'brief' ? W.briefsLabel : bzKey() ? M.bz.menu[bzKey()] : (W.nav[p] || p));
@@ -884,7 +888,8 @@
     var n = S.hi + d; if (n < 0 || n >= S.hist.length) return;
     S.hi = n; var e = S.hist[n];
     if (e.indexOf('brief:') === 0) { S.brief = e.slice(6); S.page = 'brief'; S.drawer = false; paint(false); }
-    else if (e.indexOf('boards@') === 0) { S.cbBy = e.slice(7); S.cbLane = 'all'; go('boards', false); }
+    else if (e.indexOf('boards@') === 0) { var bb = e.slice(7).split('|'); S.cbBy = bb[0]; S.cbLane = bb[1] || 'all'; go('boards', false); }
+    else if (e.indexOf('day#') === 0) { go('day', false); S.daySub = +e.slice(4) || 0; paint(false); }
     else if (e.indexOf('cbartist:') === 0) { S.cbArtist = e.slice(9); S.page = 'boards-artist'; S.drawer = false; S.cbMsg = ''; paint(false); } else go(e, false);
   }
 
@@ -896,7 +901,7 @@
     if (t.hasAttribute('data-go')) { if (t.getAttribute('data-go') === 'boards' && t.closest('.ltw-nav')) S.cbBy = 'all'; /* the side menu's line is everyone's board */ return go(t.getAttribute('data-go')); }
     if (t.hasAttribute('data-brief')) return openBrief(t.getAttribute('data-brief'));
     if (t.hasAttribute('data-card')) return landCard(t.getAttribute('data-card'));
-    if (t.hasAttribute('data-daysub')) { S.daySub = +t.getAttribute('data-daysub'); S.adding = false; return paint(false); }
+    if (t.hasAttribute('data-daysub')) { S.daySub = +t.getAttribute('data-daysub'); S.adding = false; mark(); return paint(false); }
     if (t.hasAttribute('data-cbopen')) return openArtist(t.getAttribute('data-cbopen'));
     if (t.hasAttribute('data-bzf')) { S.bz.filter = t.getAttribute('data-bzf'); return paint(); }
     if (t.hasAttribute('data-bzt')) { S.bz.tab = t.getAttribute('data-bzt'); return paint(); }
@@ -909,7 +914,7 @@
       var ps = t.parentNode.querySelectorAll('[data-pick]'); for (var pi = 0; pi < ps.length; pi++) { var pon = ps[pi] === t; ps[pi].className = 'ltw-chip' + (pon ? ' is-on' : ''); ps[pi].setAttribute('aria-pressed', String(pon)); }
       return;
     }
-    if (t.hasAttribute('data-cblane')) { var cl = t.getAttribute('data-cblane'); S.cbLane = S.cbLane === cl ? 'all' : cl; S.cbMsg = ''; return paint(); }
+    if (t.hasAttribute('data-cblane')) { var cl = t.getAttribute('data-cblane'); S.cbLane = S.cbLane === cl ? 'all' : cl; S.cbMsg = ''; mark(); return paint(); }
     if (t.hasAttribute('data-cbby')) { S.cbBy = t.getAttribute('data-cbby'); S.cbLane = 'all'; return go('boards'); }
     if (t.hasAttribute('data-cbnew')) { S.cbNew.lane = t.getAttribute('data-cbnew'); var sib = t.parentNode.querySelectorAll('[data-cbnew]'); for (var si = 0; si < sib.length; si++) { var onl = sib[si] === t; sib[si].className = 'ltw-chip' + (onl ? ' is-on ltw-chip-' + S.cbNew.lane : ''); sib[si].setAttribute('aria-pressed', String(onl)); } return; }
     if (t.hasAttribute('data-play')) return play(t.getAttribute('data-play'));
@@ -930,19 +935,19 @@
       case 'find': return openPalette();
       case 'help': return openHelp();
       case 'closepop': return closePops();
-      case 'addtask': S.adding = true; S.daySub = 0; paint(); var inp = mount.querySelector('.ltw-newtask input'); if (inp) inp.focus(); return;
+      case 'addtask': S.adding = true; S.daySub = 0; mark(); paint(); var inp = mount.querySelector('.ltw-newtask input'); if (inp) inp.focus(); return;
       case 'plan': S.planOpen = !S.planOpen; return paint();
       case 'saveplan': S.planSaved = true; return paint();
       case 'prev': return step(-1);
       case 'next': return step(1);
-      case 'cbby': S.cbBy = S.cbBy === 'all' ? 'me' : 'all'; S.cbLane = 'all'; S.cbMsg = ''; return paint();
+      case 'cbby': S.cbBy = S.cbBy === 'all' ? 'me' : 'all'; S.cbLane = 'all'; S.cbMsg = ''; mark(); return paint();
       case 'cal': return say(W.demoNote), flash(t, W.demoNote);
       case 'demo': return say(W.demoNote), flash(t, W.demoNote);
       case 'bzhide': S.bz.hidden = !S.bz.hidden; return paint();
       case 'bzdue': S.bz.due = !S.bz.due; return paint();
       case 'win': S.room.win = !S.room.win; return paint();
       case 'draftclose': S.room.open = null; S.room.edit = null; return paint();
-      case 'sendopen': S.sendOpen = !S.sendOpen; S.sendMsg = ''; S.daySub = 0; paint(); var sw = mount.querySelector('[data-sendwho]'); if (sw) sw.focus(); return;
+      case 'sendopen': S.sendOpen = !S.sendOpen; S.sendMsg = ''; S.daySub = 0; mark(); paint(); var sw = mount.querySelector('[data-sendwho]'); if (sw) sw.focus(); return;
     }
   });
   function names(fs) { var n = Math.min(fs.length, 10); return fs[0].name + (n > 1 ? ' + ' + (n - 1) + ' ' + W.more : ''); }

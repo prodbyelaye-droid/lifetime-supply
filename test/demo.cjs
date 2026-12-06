@@ -195,7 +195,27 @@ const server = http.createServer((req, res) => {
         assert.equal(await pageId(), 'boards');
         assert.ok(await w.locator('.ltw-cb-card').count() > mine, 'back shows the member\'s board, not everyone\'s');
         assert.ok(all >= 1);
+        // the board that was picked is where "back" from an artist returns to (Bugbot on #62)
+        const every = await w.locator('.ltw-cb-card').count();
+        await w.locator('[data-act="cbby"]').click();
+        const mineOnly = await w.locator('.ltw-cb-card').count();
+        assert.ok(mineOnly >= 1 && mineOnly < every);
+        await w.locator('.ltw-cb-card').first().click();
+        assert.equal(await pageId(), 'boards-artist');
+        await w.locator('.ltw-hist').first().click();
+        assert.equal(await pageId(), 'boards');
+        assert.equal(await w.locator('.ltw-cb-card').count(), mineOnly, 'back from an artist opens a different board');
+        await w.locator('[data-act="cbby"]').click();
+        assert.equal(await w.locator('.ltw-cb-card').count(), every);
       }
+      // and the side menu's "community boards" is everyone's board, also right after one member's board was open
+      if (await pageId() !== 'boards-room') await w.getByRole('button', {name: B.roomLink + ' ›', exact: true}).click();
+      await w.locator('[data-cbby]').first().click();
+      assert.equal(await pageId(), 'boards');
+      const oneBoard = await w.locator('.ltw-cb-card').count();
+      await go('boards');
+      assert.equal(await pageId(), 'boards');
+      assert.ok(await w.locator('.ltw-cb-card').count() > oneBoard, 'the side menu opens the member\'s board, not everyone\'s');
       await keep();
       await home();
 
@@ -244,6 +264,15 @@ const server = http.createServer((req, res) => {
       assert.equal(await w.locator('.ltw-due').count(), 2);
       assert.equal(await w.locator('.ltw-due > p:first-child .ltw-blur').count(), 3, 'a name on follow-ups due is not a blur bar');
       await keep();
+      if (!phone) {
+        // back from another page returns to follow-ups due, not to today (Bugbot on #62)
+        await go('guides');
+        assert.equal(await pageId(), 'guides');
+        await w.locator('.ltw-hist').first().click();
+        assert.equal(await pageId(), 'day');
+        assert.deepEqual(await text('.ltw-day .ltw-h3'), [M.day.due.title]);
+        assert.equal(await w.locator('.ltw-due').count(), 2);
+      }
       await w.locator('[data-due]').first().click();
       assert.equal(await w.locator('.ltw-due').count(), 1);
       await w.locator('.ltw-day .ltw-back').click();
