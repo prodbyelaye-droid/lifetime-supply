@@ -26,6 +26,7 @@ const MAIN = ['home', 'your day', 'the board', 'briefs', 'community boards', 'su
 const TOOLS_MENU = ['all pages', 'the tools', 'the right sound', 'loop renamer', 'ready to post', 'name & tag', 'send it properly', 'pack check', 'what to make', 'what should i work on?', 'your first session', 'set up today', 'templates', 'see one done', 'the business side', 'rights and money sheets', 'polishing'];
 // his card for members tonight: everything not on yet
 const MUST_BE_SOON = ['pack link', 'match to the brief', 'beat to video', 'upload scheduler', 'the weekly flip', 'the phone app'];
+const BZ_MENU = ['all pages', 'money', 'invoices', 'people', 'clients', 'contacts', 'songs', 'placements', 'splits', 'your business'];
 const MUST_BE_NOWHERE = ['the week’s work']; /* off for members and it has no concept, so no card at all (the manager, 6 Dec 20:05) */
 const MUST_BE_OPEN = ['pack check', 'sends & follow-ups', 'follow-ups due', 'the vault', 'kits', 'loop renamer', 'name & tag', 'the board', 'community boards', 'your day', 'the app', 'the classes', 'business', 'the room', 'collabs & splits'];
 // recording-safe: every artist and member name in the portal pictures the builder opened, the artists on this page's own
@@ -168,6 +169,9 @@ const server = http.createServer((req, res) => {
       assert.equal(await pageId(), 'boards');
       assert.equal(await w.locator('.ltw-cb-card').count(), before + 1);
       assert.deepEqual(await text('.ltw-cb-typed'), ['A Visitor <b>Types</b> This']);
+      // a long typed name keeps to its own row on the card (Bugbot on #61)
+      const fit = await w.locator('.ltw-cb-card .ltw-cb-typed').first().evaluate((el) => { const n = el.getBoundingClientRect(), via = el.closest('.ltw-cb-card').querySelector('.ltw-cb-via').getBoundingClientRect(); return n.bottom <= via.top + 1; });
+      assert.ok(fit, 'a typed name runs over the via line');
       assert.equal(await w.locator('.ltw-cb-typed b').count(), 0);
       assert.ok((await text('.ltw-cb-msg'))[0].startsWith(B.messages.added));
       await w.locator('.ltw-cb-card').first().click();
@@ -179,6 +183,90 @@ const server = http.createServer((req, res) => {
       await w.getByRole('button', {name: B.roomLink + ' ›', exact: true}).click();
       assert.equal((await text('.ltw-page .ltw-big'))[0], B.roomTitle);
       assert.deepEqual((await text('.ltw-cb-cardh h3')).map((t) => t.replace(/ \d+$/, '')), [B.overlapsHeading, B.boardsHeading, B.genresHeading]);
+      // back from a member's board to the room view and then to everyone's board shows everyone's again (Bugbot on #61)
+      if (!phone) {
+        const all = await w.locator('.ltw-cb-card2').count();
+        await w.locator('[data-cbby]').first().click();
+        assert.equal(await pageId(), 'boards');
+        const mine = await w.locator('.ltw-cb-card').count();
+        await w.locator('.ltw-hist').first().click();
+        assert.equal(await pageId(), 'boards-room');
+        await w.locator('.ltw-hist').first().click();
+        assert.equal(await pageId(), 'boards');
+        assert.ok(await w.locator('.ltw-cb-card').count() > mine, 'back shows the member\'s board, not everyone\'s');
+        assert.ok(all >= 1);
+      }
+      await keep();
+      await home();
+
+      // 3b. business: its own side menu, and each page's title and line as the portal has them; every name a blur bar
+      const M = PORTAL.more;
+      await go('business');
+      assert.equal(await pageId(), 'bz-invoices');
+      await openMenu();
+      assert.deepEqual(await text(menu + ' .ltw-nav > :is(button, p)'), BZ_MENU);
+      for (const k of ['invoices', 'clients', 'contacts', 'placements', 'splits', 'settings']) {
+        await go('bz-' + k);
+        assert.equal(await pageId(), 'bz-' + k);
+        assert.deepEqual(await text('.ltw-bz-head :is(h2, .ltw-sub)'), [M.bz[k].title + '.', M.bz[k].line]);
+        assert.ok(await w.locator('.ltw-page .ltw-blur').count() >= 1, k + ' shows no made-up row');
+        await keep();
+      }
+      await go('bz-invoices');
+      assert.equal(await w.locator('.ltw-bz-tr:not(.ltw-bz-th)').count(), 3);
+      assert.equal(await w.locator('.ltw-bz-tr:not(.ltw-bz-th) > :first-child .ltw-blur').count(), 3, 'a client name is not a blur bar');
+      await w.locator('[data-act="bzhide"]').click();
+      assert.equal(await w.locator('.ltw-bz-amt .ltw-blur').count(), 3);
+      assert.deepEqual(await text('[data-act="bzhide"]'), [M.bz.invoices.show]);
+      await w.locator('[data-act="bzhide"]').click();
+      await go('home');
+      assert.equal(await pageId(), 'home');
+
+      // 3c. your day: "open" on sends & follow-ups shows the send form, which saves in the page; follow-ups due has its own view
+      await go('tools'); await closeMenu();
+      await w.locator('.ltw-tm-go', {hasText: PORTAL.groups.flatMap((g) => g.concepts).find((c) => c.id === 'sends-follow-ups').name}).first().click();
+      assert.equal(await pageId(), 'day');
+      assert.equal(await w.locator('[data-form="logsend"]').count(), 1);
+      await w.locator('[data-sendwho]').fill('Someone <i>typed</i>');
+      await w.locator('[data-sendwhat]').fill('three loops');
+      await w.locator('[data-pick="where:1"]').click();
+      await w.getByRole('button', {name: M.day.save, exact: true}).click();
+      assert.equal(await w.locator('[data-form="logsend"]').count(), 0);
+      assert.ok((await text('.ltw-day .ltw-cb-msg'))[0].startsWith(M.day.saved.split('{who}')[0] + 'Someone <i>typed</i>'));
+      assert.equal(await w.locator('.ltw-day .ltw-cb-msg i').count(), 0);
+      assert.ok((await text('[data-act="sendopen"]'))[0].includes('1 ' + M.day.sentToday));
+      await keep();
+      await go('tools'); await closeMenu();
+      await w.locator('.ltw-tm-go', {hasText: PORTAL.tool['follow-ups'].name}).first().click();
+      assert.equal(await pageId(), 'day');
+      assert.deepEqual(await text('.ltw-day .ltw-h3'), [M.day.due.title]);
+      assert.deepEqual(await text('.ltw-due-intro'), [M.day.due.intro]);
+      assert.equal(await w.locator('.ltw-due').count(), 2);
+      assert.equal(await w.locator('.ltw-due > p:first-child .ltw-blur').count(), 3, 'a name on follow-ups due is not a blur bar');
+      await keep();
+      await w.locator('[data-due]').first().click();
+      assert.equal(await w.locator('.ltw-due').count(), 1);
+      await w.locator('.ltw-day .ltw-back').click();
+      assert.equal(await w.locator('.ltw-due').count(), 0);
+      await home();
+
+      // 3d. the room: the door, the six channels, share a win, the directory, a split draft that saves in the page
+      await go('room'); await closeMenu();
+      assert.deepEqual(await text('.ltw-page > :is(h2, .ltw-sub)'), [M.room.title, M.room.blurb]);
+      assert.deepEqual(await text('.ltw-rm-h'), [M.room.wins, M.room.share, M.room.dir, M.room.drafts]);
+      const winsBefore = await w.locator('.ltw-rm-card').nth(1).locator('.ltw-row').count();
+      await w.locator('[data-act="win"]').click();
+      assert.equal(await w.locator('.ltw-rm-card').nth(1).locator('.ltw-row').count(), winsBefore + 1);
+      assert.equal(await w.locator('.ltw-rm-row').count(), 4);
+      assert.equal(await w.locator('.ltw-rm-row .ltw-rm-who .ltw-blur').count(), 4, 'a member in the directory is not a blur bar');
+      await w.locator('[data-draft="0"]').click();
+      await w.locator('[data-drafttitle]').fill('A <b>Song</b>');
+      await w.getByRole('button', {name: M.room.save, exact: true}).click();
+      assert.deepEqual(await text('.ltw-rm-draft .ltw-cb-typed'), ['A <b>Song</b>']);
+      assert.equal(await w.locator('.ltw-rm-draft b').count(), 0);
+      await keep();
+      await go('guides'); await closeMenu();
+      assert.deepEqual(await text('.ltw-guide'), M.guides.list);
       await keep();
       await home();
 
@@ -190,7 +278,8 @@ const server = http.createServer((req, res) => {
 
       // 5. no dead click: on every page, every button changes what the window shows
       const routes = {
-        home: [], day: ['day'], briefs: ['briefs'], subs: ['subs'], vault: ['vault'], kits: ['kits'], mentor: ['mentor'], guides: ['guides'], room: ['room'], app: ['app'], business: ['business'],
+        home: [], day: ['day'], briefs: ['briefs'], subs: ['subs'], vault: ['vault'], kits: ['kits'], mentor: ['mentor'], guides: ['guides'], room: ['room'], app: ['app'],
+        'bz-invoices': ['business'], 'bz-clients': ['business', 'bz-clients'], 'bz-contacts': ['business', 'bz-contacts'], 'bz-placements': ['business', 'bz-placements'], 'bz-splits': ['business', 'bz-splits'], 'bz-settings': ['business', 'bz-settings'],
         tools: ['tools'], 'tool:session': ['tools', 'tool:session'], boards: ['boards'], 'boards-add': ['boards', '>boards-add'], 'boards-room': ['boards', '>boards-room'], brief: ['briefs', '>>.ltw-bcard'], 'boards-artist': ['boards', '>>.ltw-cb-card'],
       };
       const walk = async (steps) => {
@@ -216,9 +305,9 @@ const server = http.createServer((req, res) => {
             if (changed) { await walk(steps); changed = false; }
             if (i >= await w.locator(scope + ' button').count()) break;
             const button = w.locator(scope + ' button').nth(i);
-            const info = await button.evaluate((el) => ({off: el.disabled || !el.getClientRects().length, current: el.getAttribute('aria-current') === 'page', what: (el.getAttribute('data-go') || el.getAttribute('data-act') || el.className) + ' "' + el.textContent.trim().slice(0, 30) + '"', submit: el.type === 'submit', play: el.hasAttribute('data-play'), go: el.getAttribute('data-go')}));
-            // a line for the page you are on, a form's button with nothing typed and the audio buttons are not dead clicks
-            if (info.off || info.current || info.submit || info.play || info.go === id || (id === 'home' && info.go === 'home')) continue;
+            const info = await button.evaluate((el) => ({off: el.disabled || !el.getClientRects().length, current: el.getAttribute('aria-current') === 'page', what: (el.getAttribute('data-go') || el.getAttribute('data-act') || el.className) + ' "' + el.textContent.trim().slice(0, 30) + '"', submit: el.type === 'submit', play: el.hasAttribute('data-play'), go: el.getAttribute('data-go'), picked: el.matches('.ltw-chip.is-on:is([data-pick], [data-bzf], [data-bzt], [data-bzs])')}));
+            // a line for the page you are on, the choice already picked, a form's button with nothing typed and the audio buttons are not dead clicks
+            if (info.off || info.current || info.picked || info.submit || info.play || info.go === id || (id === 'home' && info.go === 'home')) continue;
             const was = await sig();
             try { await button.click({timeout: 2000}); } catch (e) { dead.push(id + ': COVERED ' + info.what); changed = true; continue; }
             if (await sig() === was) dead.push(id + ': ' + info.what); else changed = true;
@@ -233,7 +322,7 @@ const server = http.createServer((req, res) => {
       assert.deepEqual(errors, []);
       await context.close();
     }
-    console.log('demo: the side menus, the tools page (36 concepts), community boards, dark mode, every click, recording-safe: ok at 1440 and 390');
+    console.log('demo: the side menus, the tools page (36 concepts), community boards, business, your day\'s sends, the room, guides, dark mode, every click, recording-safe: ok at 1440 and 390');
   } catch (error) {
     if (page && process.env.SHOTS_DIR) await page.screenshot({path: path.join(process.env.SHOTS_DIR, 'demo-failure.png')}).catch(() => {});
     throw error;
