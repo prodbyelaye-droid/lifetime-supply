@@ -48,7 +48,9 @@ test('Raw HTML and search metadata carry no dated numeric brief claim', () => {
   // WORDS-PROPOSED (22 Nov): with the "and so much more." marquee cut, its two copies of the board chip go too.
   // JOB7 (22 Nov): the new update map adds two, on the board card's line and its first name.
   // COPYFIX (22 Nov, COPY-OUT fix 8): the first name goes back to plain words, so the count shows once on that card.
-  assert.equal((html.match(/data-open-briefs/g) || []).length,4);
+  // 6 Dec (the new words, W3/W4): the 120+ list's twelve cards go, and with them the board card's count label, so three remain
+  // (W3-WORDS D11: no brief count in the tools section).
+  assert.equal((html.match(/data-open-briefs/g) || []).length,3);
   assert.doesNotMatch(html.replace(/<[^>]+>/g,''),/\d+\+\s*live (?:artist )?briefs/);
   // 5 Dec merge: the "artist briefs" link to portal.elaye.store/briefs lived in #inside, which PAGE.md section 4 folds into #flow, so it is gone.
 });
