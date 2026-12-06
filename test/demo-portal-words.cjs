@@ -1,6 +1,7 @@
 /* The demo window's portal words (js/l4-live-2211.js, the block between PORTAL-WORDS:BEGIN and PORTAL-WORDS:END).
  * Copies, word for word, what the portal's own files hold, so nobody retypes a line:
- *   lib/tools-concepts.ts (the 36 concepts), lib/tools-words.ts (the tools menu and home), lib/community-boards-words.ts.
+ *   lib/tools-concepts.ts (the 36 concepts), lib/tools-words.ts (the tools menu and home), lib/community-boards-words.ts,
+ *   and, line by line, the words of business, your day's sends and follow-ups, the room, home and guides ("more" below).
  * Run:   node test/demo-portal-words.cjs /path/to/the/portal            writes the block
  *        node test/demo-portal-words.cjs /path/to/the/portal --check    exits 1 if the block differs from the portal's files
  * It only reads the portal's folder. This folder (test/) is not served (.vercelignore). */
@@ -35,7 +36,70 @@ cb.noun = cbAll.WORDS.noun;
 cb.messages = cbAll.MESSAGES;
 cb.samples = { chasing2: cbAll.WORDS.chasing(2), genre11: cbAll.WORDS.genreCount(1, 1), genre32: cbAll.WORDS.genreCount(3, 2), board1: cbAll.WORDS.boardCount(1), board4: cbAll.WORDS.boardCount(4), memberTitle: cbAll.WORDS.memberTitle('{name}'), onBoard: cbAll.WORDS.onBoard('{name}') };
 
-const data = { source: 'the portal at ' + (process.env.PORTAL_HEAD || 'tonight\'s main'), groups, tools: tw.TOOLS_WORDS, tool: tw.TOOL_WORDS, days: tw.DAY_WORDS, jobs: tw.JOB_WORDS, boards: cb };
+// ---- 6 Dec, the rest of the demo (business, your day's sends, the room, home, guides) ----
+// Each line below is looked up in the portal file named beside it and must be there word for word, or this script stops.
+const missing = [];
+const cache = {};
+const src = (f) => cache[f] || (cache[f] = read(f));
+const t = (f, text, keep) => { if (!src(f).includes(text)) missing.push(f + ' · ' + text); return keep === undefined ? text : keep; };
+const q = (f, text) => t(f, '"' + text + '"', text);
+const SH = 'components/assembly/shell.tsx', BZ = 'components/lifetime/business/', RM = 'components/room/member-tools.tsx', SD = 'components/room/split-drafts.tsx',
+  OC = 'lib/outreach-copy.ts', SL = 'lib/send-log.ts', CP = 'app/(portal)/community/page.tsx', CT = 'app/(portal)/contacts/page.tsx', BK = 'components/contacts/book.tsx',
+  LI = BZ + 'lists.tsx', PL = BZ + 'placements.tsx', SP = BZ + 'splits.tsx', ST = BZ + 'settings.tsx', PC = BZ + 'pieces.tsx';
+const nudgeSrc = plain(read('lib/nudge-queue-copy.ts'));
+const NQ = new Function(nudgeSrc + '; return NUDGE_COPY;')();
+const channels = [...read('components/community-channels.ts').matchAll(/\["([^"]+)", "(#[^"]+)"\]/g)].map((m) => [m[1], m[2]]);
+const guideFiles = ['lib/content.ts', 'data/guides/member-editions.json'];
+const guide = (title) => { if (!guideFiles.some((f) => src(f).toLowerCase().includes('"' + title + '"'))) missing.push('guides · ' + title); return title; };
+const more = {
+  home: { fresh: t('components/member-home.tsx', '<dt>new or updated this week</dt>', 'new or updated this week') },
+  day: {
+    open: q(OC, 'log a send'), sentToday: t(OC, '`· ${n} sent today`', 'sent today'), intro: q(OC, 'log it right after you send. your follow-up goes on the day you pick.'),
+    who: q(OC, 'who'), whoPh: q(OC, '@handle or name'), what: q(OC, 'what you sent'), whatPh: q(OC, 'pack 03, 5 loops'), where: q(OC, 'where'),
+    whereNote: q(OC, 'sends to a brief are already in your submissions.'), followUp: q(OC, 'follow up'),
+    followUps: [q(OC, 'in 3 days'), q(OC, 'in 5 days'), q(OC, 'in a week'), q(OC, 'no follow-up')], followDays: t(SL, 'FOLLOW_UP_DAYS = [3, 5, 7, null]', [3, 5, 7, 0]),
+    save: q(OC, 'save this send'), cancel: q(OC, 'cancel'), saved: t(OC, '`saved. your follow-up with ${who} is on ${day}.`', 'saved. your follow-up with {who} is on {day}.'), savedNone: q(OC, 'saved. no follow-up set.'),
+    sendWhere: t(SL, 'SEND_WHERE = ["dm", "email", "text", "in person", "other"]', ['dm', 'email', 'text', 'in person', 'other']),
+    task: t(SL, '`follow up with ${name} on ${part}${tail(w)}`', 'follow up with {who} on {what} ({where})'),
+    due: { title: NQ.title, intro: NQ.intro, allDone: NQ.allDone, copy: NQ.copy, copied: NQ.copied, done: NQ.done, count1: NQ.count(1), count2: NQ.count(2), count3: NQ.count(3), today: NQ.dueToday, overdue2: NQ.overdue(2) },
+  },
+  room: {
+    title: t(CP, '<h1 className="wr-h1">the room.</h1>', 'the room.'), blurb: q('lib/content.ts', 'producers in the same pipeline, sharing feedback, flips and wins. this is where the room talks.'),
+    door: t(CP, 'open the discord'), doorLine: t(CP, 'members only. start in #start-here. i assign the member role manually when i see you.'), channels,
+    wins: t('components/room/wins.tsx', '<h2>wins from the room</h2>', 'wins from the room'), winFirst: t('lib/room/model.ts', 'first_send: "first send"', 'first send'),
+    share: t(RM, '>share a win</h2>', 'share a win'), shareLine: t(RM, 'tick a milestone to share it in the room and on home. members see the milestone and date.'),
+    dir: t(RM, '>producer directory</h2>', 'producer directory'), find: t(RM, '<legend>find a collaborator</legend>', 'find a collaborator'),
+    listings: t(RM, '" listing":" listings"', ['listing', 'listings']), openTo: t(RM, '"open to"', 'open to'), you: t(RM, 'youWord="you"', 'you'),
+    start: t(RM, '>start a split draft with <span', 'start a split draft with'), drafts: t(RM, '>collab split drafts</h2>', 'collab split drafts'),
+    choose: t(RM, 'choose a producer in the directory to start a private draft.'), project: t(RM, '<label>project name<input', 'project name'),
+    withWord: t(RM, '<p>with <span', 'with'), priv: t(RM, 'your draft stays private until you share it yourself.'),
+    shares: t(RM, 'your {key==="song_bps"?"song":"master"} share (%)', ['your song share (%)', 'your master share (%)']),
+    save: t(RM, '>save split draft</button>', 'save split draft'), close: t(RM, '>close draft</button>', 'close draft'),
+    tag: t(SD, '>private draft</span>', 'private draft'), open: t(SD, '>open</button>', 'open'), kinds: t(SD, '[["song", sharePair(d.song_bps)], ["master", sharePair(d.master_bps)]]', ['song', 'master']),
+    hints: { role: t(RM, 'role:"producer, engineer"', 'producer, engineer'), genre: t(RM, 'genre:"r&b, afrobeats"', 'r&b, afrobeats'), openTo: t(RM, 'open_to:"vocal collaborators, co-writes"', 'vocal collaborators, co-writes') },
+  },
+  bz: {
+    back: q(SH, 'all pages'), groups: { money: t(SH, 'group("money"', 'money'), people: t(SH, 'group("people"', 'people'), songs: t(SH, 'group("songs"', 'songs') },
+    menu: { invoices: t(SH, 'label:"invoices"', 'invoices'), clients: t(SH, 'label:"clients"', 'clients'), contacts: t(CT, 'title="contacts"', 'contacts'), placements: t(SH, 'label:"placements"', 'placements'), splits: t(SH, 'label:"splits"', 'splits'), settings: t(SH, 'label:"your business"', 'your business') },
+    invoices: { title: 'invoices', line: q(PC, 'bill a client in a minute. they pay you straight, the way you already take money.'),
+      filters: t(LI, '["all", "draft", "unpaid", "late", "paid"]', ['all', 'draft', 'unpaid', 'late', 'paid']), hide: q(LI, 'hide amounts'), show: q(LI, 'show amounts'), add: t(LI, 'new invoice'),
+      none: t(LI, 'no {filter} invoices.'), cols: t(LI, '["Client", "For", "Amount", "Payments", "Number", "Status"]', ['Client', 'For', 'Amount', 'Payments', 'Number', 'Status']), onePay: t(LI, '"1 payment · "', '1 payment'), due: t(LI, '"was due" : "due"', ['due', 'was due']), paid: t(LI, '`paid ${', 'paid') },
+    clients: { title: 'clients', line: q(PC, 'everyone you bill, with their billing details saved once.'), add: q(LI, 'add a client'), recent: t(LI, '<span>recent first</span>', 'recent first'), count: t(LI, '"client" : "clients"', ['client', 'clients']), edit: t(LI, '>edit</Pill>', 'edit'), invoice: t(LI, 'new invoice') },
+    contacts: { title: t(CT, '<h1 className="vs-h1">contacts.</h1>', 'contacts'), line: t(CT, 'the people you send music to. only you see this list. nothing is sent from here: you do the sending.'),
+      add: q(BK, 'add someone'), bring: t(BK, '>import a list<', 'import a list'), list: q(BK, 'your list'), due: q(BK, 'due a nudge'), anyTag: t(BK, '>any tag<', 'any tag'), none: q(BK, 'no sends yet') },
+    placements: { title: t(PL, 'title="placements"', 'placements'), line: t(PL, 'lede="every song you\'re on, from pitched to paid."', "every song you're on, from pitched to paid."),
+      chips: t(PL, "[{key:'songs',label:'songs'},{key:'statements',label:'statements'}]", ['songs', 'statements']), addSong: t(PL, "'add a song'", 'add a song'), addStatement: t(PL, "'add a statement'", 'add a statement'),
+      edit: t(PL, '>edit song</TextButton>', 'edit song'), noStatements: t(PL, 'No statements yet.'), stages: t(PL, 'pitched, agreed, released, registered, paid', ['pitched', 'agreed', 'released', 'registered', 'paid']) },
+    splits: { title: t(SP, 'title="split sheets"', 'split sheets'), line: t(SP, 'lede="agree the writing shares for a song that lands."', 'agree the writing shares for a song that lands.'),
+      lead: t(SP, 'Writing shares, version by version.'), add: t(SP, 'New split sheet'), edit: t(SP, '>Edit</TextButton>', 'Edit'), version: t(SP, '>version {row.version} · ', 'version'), draft: t(SP, "published?'published':'draft'", 'draft'),
+      of: t(SP, '} of {row.data.people.length} accepted</p>', ['of', 'accepted']), notYet: t(SP, "'not accepted yet'", 'not accepted yet'), total: t(SP, 'Total: 100%'), publish: t(SP, 'Publish this version'), history: t(SP, 'See history'), role: t(SP, "role:'writer'", 'writer') },
+    settings: { title: 'your business', line: q(PC, 'your details, set once. they head every invoice you send.'), chips: [t(ST, 'label: "details"', 'details'), t(ST, 'label: "ways to get paid"', 'ways to get paid')], heads: t(ST, 'how it heads every invoice.') },
+  },
+  guides: { title: q('app/(portal)/guides/page.tsx', 'the guides'), list: ['the 2026 producer guide', 'how to get placements as a music producer', 'the inner game of selling beats', 'artist selling guide', 'the shadow', 'the ladder', 'asleep', 'keep the valves open', 'the back end', 'the admin', 'presets', 'the retainer', 'the free kit', 'no mic', 'the plugin'].map(guide) },
+};
+if (missing.length) { console.error('NOT IN THE PORTAL, word for word:\n' + missing.join('\n')); process.exit(2); }
+
+const data = { source: 'the portal at ' + (process.env.PORTAL_HEAD || 'tonight\'s main'), groups, tools: tw.TOOLS_WORDS, tool: tw.TOOL_WORDS, days: tw.DAY_WORDS, jobs: tw.JOB_WORDS, boards: cb, more };
 const block = '/* PORTAL-WORDS:BEGIN · generated by test/demo-portal-words.cjs from the portal\'s own files. Not typed by hand: run the script again to refresh. */\n  var PORTAL = ' + JSON.stringify(data) + ';\n  /* PORTAL-WORDS:END */';
 const file = path.join(__dirname, '..', 'js', 'l4-live-2211.js');
 const js = fs.readFileSync(file, 'utf8');
