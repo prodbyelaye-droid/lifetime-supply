@@ -332,6 +332,12 @@ const server = http.createServer((req, res) => {
         assert.ok(!/zip/i.test(await w.locator('.ltw-page').innerText()), 'a brief names zip, which members do not have tonight');
         assert.ok(await w.locator('.ltw-submit').isDisabled());
         await keep();
+        // a file dropped on the card while notes are being typed: it is taken, and the caret stays in notes with what was typed
+        await w.locator('[data-sv="notes"]').fill('warm keys');
+        await page.evaluate(() => { const dt = new DataTransfer(); dt.items.add(new File(['x'], 'dropped.wav', {type: 'audio/wav'})); document.querySelector('.ltw [data-drop]').dispatchEvent(new DragEvent('drop', {bubbles: true, cancelable: true, dataTransfer: dt})); });
+        assert.deepEqual(await text('.ltw-chosen b'), ['dropped.wav']);
+        assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-sv')), 'notes', 'a repaint takes the caret out of the field being typed in');
+        assert.equal(await w.locator('[data-sv="notes"]').inputValue(), 'warm keys');
         // a zip is turned away in the portal's words; an mp3 is taken, by its name only
         await w.locator('[data-file]').setInputFiles({name: 'stems.zip', mimeType: 'application/zip', buffer: Buffer.from('x')});
         assert.deepEqual(await text('.ltw-send-err'), [F.wrongKind]);
@@ -348,6 +354,9 @@ const server = http.createServer((req, res) => {
         await w.locator('[data-mine]').check();
         assert.equal(await w.locator('[data-minemiss]').count(), 0);
         await w.locator('.ltw-submit').click();
+        // while it sends the card holds still: the other side cannot be picked, and what goes in is the file that was sent
+        await w.locator('[data-sendsrc="link"]').click();
+        assert.deepEqual(await text('.ltw-send-src .ltw-chip.is-on'), [F.sources[0]]);
         await w.locator('.ltw-receipt').waitFor();
         assert.deepEqual(await text('.ltw-receipt-h'), [F.done.replace('{n}', '3')]);
         assert.deepEqual(await text('.ltw-receipt > .ltw-dim'), [F.doneLine]);
@@ -356,6 +365,7 @@ const server = http.createServer((req, res) => {
         await w.locator('.ltw-receipt .ltw-pill').click();
         assert.equal(await pageId(), 'subs');
         assert.ok((await text('.ltw-subdet > .ltw-dim'))[0].startsWith('#3,'), 'my submissions gives the send another number than its card did');
+        assert.ok((await w.locator('.ltw-subdet').innerText()).includes('my beat'), 'my submissions does not name the file that was sent');
         // the link side, on another brief; what was typed stays when the side is switched
         await go('briefs'); await closeMenu();
         await w.locator('.ltw-bcard').nth(1).click();

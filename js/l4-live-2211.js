@@ -465,6 +465,7 @@
   function sendHas() { var s = S.send; return !!(s.src === 'link' ? s.link.trim() : s.file); }
   function sendNo(id) { var i = 0; while (i < S.sent.length && S.sent[i].brief !== id) i++; return 2 + S.sent.length - Math.min(i, S.sent.length - 1); }
   function takeFiles(fs) {
+    if (S.send.stage !== 'idle') return;
     var ok = [], bad = false, i;
     for (i = 0; i < fs.length; i++) { if (/\.(mp3|wav)$/i.test(fs[i].name)) { if (ok.length < M.brief.max) ok.push(fs[i]); } else bad = true; }
     S.send.err = bad ? M.brief.wrongKind : '';
@@ -871,7 +872,7 @@
   var live, shellEl;
   function paint(keepScroll) {
     var sc = mount.querySelector('.ltw-scroll'), top = sc ? sc.scrollTop : 0, ae = document.activeElement, focusSel = null, caret = 0;
-    if (ae && mount.contains(ae)) { ['data-vq', 'data-tempo', 'data-link', 'data-note'].forEach(function (k) { if (ae.hasAttribute(k)) focusSel = '[' + k + ']'; }); caret = ae.selectionStart || 0; }
+    if (ae && mount.contains(ae)) { ['data-vq', 'data-tempo', 'data-link', 'data-mine'].forEach(function (k) { if (ae.hasAttribute(k)) focusSel = '[' + k + ']'; }); if (ae.hasAttribute('data-sv')) focusSel = '[data-sv="' + ae.getAttribute('data-sv') + '"]'; caret = ae.selectionStart || 0; }
     var side = mount.querySelector('.ltw-side'), sideTop = side ? side.scrollTop : 0, sideMode = side ? side.getAttribute('data-menu') : '';
     mount.setAttribute('data-theme', S.theme);
     shellEl.innerHTML = shell();
@@ -922,7 +923,7 @@
     if (t.hasAttribute('data-go')) { if (t.getAttribute('data-go') === 'boards' && t.closest('.ltw-nav')) S.cbBy = 'all'; /* the side menu's line is everyone's board */ return go(t.getAttribute('data-go')); }
     if (t.hasAttribute('data-brief')) return openBrief(t.getAttribute('data-brief'));
     if (t.hasAttribute('data-card')) return landCard(t.getAttribute('data-card'));
-    if (t.hasAttribute('data-sendsrc')) { S.send.src = t.getAttribute('data-sendsrc'); S.send.err = ''; paint(); var nf = mount.querySelector(S.send.src === 'link' ? '[data-link]' : '[data-sendsrc].is-on'); if (nf) nf.focus(); return; }
+    if (t.hasAttribute('data-sendsrc')) { if (S.send.stage === 'sending') return; S.send.src = t.getAttribute('data-sendsrc'); S.send.err = ''; paint(); var nf = mount.querySelector(S.send.src === 'link' ? '[data-link]' : '[data-sendsrc].is-on'); if (nf) nf.focus(); return; }
     if (t.hasAttribute('data-daysub')) { S.daySub = +t.getAttribute('data-daysub'); S.adding = false; mark(); return paint(false); }
     if (t.hasAttribute('data-cbopen')) return openArtist(t.getAttribute('data-cbopen'));
     if (t.hasAttribute('data-bzf')) { S.bz.filter = t.getAttribute('data-bzf'); return paint(); }
@@ -1011,11 +1012,12 @@
     if (f === 'send') {
       if (!sendHas() || S.send.stage === 'sending') return;
       if (!S.send.mine) { S.send.miss = true; paint(); var mt = mount.querySelector('[data-mine]'); if (mt) mt.focus(); return say(M.brief.mineMissing); }
-      S.send.stage = 'sending'; paint();
-      var b = findBrief(S.brief);
+      /* what goes in is what the card held when submit was pressed: the card holds still while it sends, and a brief opened meanwhile keeps its own card */
+      var snd = S.send, b = findBrief(S.brief), sentAs = snd.src === 'link' ? snd.link.trim().replace(/^https?:\/\//, '').slice(0, 32) : snd.file;
+      snd.stage = 'sending'; paint();
       setTimeout(function () {
-        S.sent.unshift({ brief: b.id, title: b.lane + ' · ' + b.genre + ' · ' + b.bpm.split('–')[0] + ' bpm', file: S.send.src === 'link' ? S.send.link.trim().replace(/^https?:\/\//, '').slice(0, 32) : S.send.file });
-        S.send.stage = 'done'; S.subOpen = 'n0'; paint(); say(M.brief.done.replace('{n}', sendNo(b.id)));
+        S.sent.unshift({ brief: b.id, title: b.lane + ' · ' + b.genre + ' · ' + b.bpm.split('–')[0] + ' bpm', file: sentAs });
+        snd.stage = 'done'; S.subOpen = 'n0'; paint(); if (S.send === snd) say(M.brief.done.replace('{n}', sendNo(b.id)));
       }, 1400);
     }
   });
@@ -1023,7 +1025,7 @@
     var t = e.target;
     if (t.hasAttribute('data-vq')) { S.q = t.value; var r = mount.querySelector('[data-ltw-rows]'); if (r) r.innerHTML = soundRows(); return; }
     if (t.hasAttribute('data-tempo')) { t.value = t.value.replace(/\D/g, ''); S.tempo = t.value; var r2 = mount.querySelector('[data-ltw-rows]'); if (r2) r2.innerHTML = soundRows(); return; }
-    if (t.hasAttribute('data-link')) { S.send.link = t.value; var sb = mount.querySelector('.ltw-submit'); if (sb) sb.disabled = !sendHas(); return; }
+    if (t.hasAttribute('data-link')) { if (S.send.stage === 'sending') { t.value = S.send.link; return; } S.send.link = t.value; var sb = mount.querySelector('.ltw-submit'); if (sb) sb.disabled = !sendHas(); return; }
     if (t.hasAttribute('data-sv')) { if (t.getAttribute('data-sv') === 'bpm') t.value = t.value.replace(/\D/g, ''); S.send.v[t.getAttribute('data-sv')] = t.value; return; }
     if (t.hasAttribute('data-pq')) { S.pq = t.value; var l = mount.querySelector('.ltw-pal-list'); if (l) l.innerHTML = palette(); return; }
   });
