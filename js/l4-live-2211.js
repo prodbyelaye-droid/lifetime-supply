@@ -99,7 +99,7 @@
     { id: 'loop-renamer', group: 'sound', kind: 'does', concept: 'loop-renamer', on: true, area: true, icon: 'M4 7h8 M4 12h5 M4 17h8 M17 5v14 M14.5 5h5 M14.5 19h5' },
     { id: 'name-tag', group: 'post', kind: 'does', concept: 'name-tag', on: true, area: true, icon: 'M3 12V4h8l10 10-8 8Z M7.5 8.5h.01' },
     { id: 'board', group: 'board', kind: 'does', concept: 'the-board', on: true, page: 'briefs', icon: 'M6 3h12v18H6Z M9 8h6 M9 12h6 M9 16h4' },
-    { id: 'match-brief', group: 'board', kind: 'does', concept: 'match-to-the-brief', on: false, icon: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M12 12h.01' },
+    { id: 'match-brief', group: 'board', kind: 'does', concept: 'match-to-the-brief', on: true, icon: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M12 12h.01' },
     { id: 'community-boards', group: 'board', kind: 'does', concept: 'community-boards', on: true, page: 'boards', icon: 'M4 5h7v6H4Z M13 5h7v6h-7Z M4 13h7v6H4Z M13 13h7v6h-7Z' },
     { id: 'send-credits', group: 'board', kind: 'does', on: true, page: 'briefs', icon: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M8 12l3 3 5-6' },
     { id: 'send-log', group: 'send', kind: 'does', concept: 'sends-follow-ups', on: true, page: 'day:send', icon: 'M21 3 10.5 13.5 M21 3l-6.5 18-4-7.5L3 9.5Z' },
