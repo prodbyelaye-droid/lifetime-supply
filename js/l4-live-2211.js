@@ -125,6 +125,7 @@
     { id: 'room-collabs', group: 'room', kind: 'does', concept: 'collabs-splits', on: true, page: 'room', icon: 'M8 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M16 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M2 21v-3q0-5 6-5t6 5v3 M16 13q6 0 6 5v3' },
     { id: 'room-wins', group: 'room', kind: 'does', on: true, page: 'room', icon: 'M7 4h10v5a5 5 0 0 1-10 0Z M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11 M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5 M12 14v4 M8.5 20h7' },
     { id: 'weekly-flip', group: 'room', kind: 'does', concept: 'the-weekly-flip', on: false, icon: 'M4 9a8 8 0 0 1 14-3l2 2 M20 4v4h-4 M20 15a8 8 0 0 1-14 3l-2-2 M4 20v-4h4' },
+    { id: 'vote-on-whats-next', group: 'room', kind: 'does', concept: 'vote-on-whats-next', on: true, icon: 'M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5 M9 18h6 M10 22h4' },
     { id: 'profile', group: 'room', kind: 'does', on: true, icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21q0-6 8-6t8 6' }
   ];
   var START_ROUTES_ON = true; /* the "start here" row in the step-by-steps */
