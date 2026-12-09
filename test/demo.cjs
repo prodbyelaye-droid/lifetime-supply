@@ -28,7 +28,7 @@ const TOOLS_MENU = ['all pages', 'the tools', 'the right sound', 'loop renamer',
 const MUST_BE_SOON = ['pack link', 'beat to video', 'upload scheduler', 'the weekly flip', 'the phone app'];
 const BZ_MENU = ['all pages', 'money', 'invoices', 'people', 'clients', 'contacts', 'songs', 'placements', 'splits', 'your business'];
 const MUST_BE_NOWHERE = ['the week’s work']; /* off for members and it has no concept, so no card at all (the manager, 6 Dec 20:05) */
-const MUST_BE_OPEN = ['pack check', 'sends & follow-ups', 'follow-ups due', 'the vault', 'kits', 'loop renamer', 'name & tag', 'the board', 'match to the brief', 'community boards', 'your day', 'the app', 'the classes', 'business', 'the room', 'collabs & splits'];
+const MUST_BE_OPEN = ['pack check', 'sends & follow-ups', 'follow-ups due', 'the vault', 'kits', 'loop renamer', 'name & tag', 'the board', 'match to the brief', 'community boards', 'your day', 'the app', 'the classes', 'business', 'the room', 'collabs & splits', 'vote on what\'s next'];
 // recording-safe: every artist and member name in the portal pictures the builder opened, the artists on this page's own
 // trusted-by strip (test/landing.cjs), and no email at all
 const SHOT_NAMES = ['test artist', 'check tester', 'ivy marlowe', 'arc & ember', 'juno vale', 'lumen', 'night drive', 'owner probe', 'sable ward', 'cold light', 'kofi', 'mara j', 'ic tester', 'check three', 'check owner'];
