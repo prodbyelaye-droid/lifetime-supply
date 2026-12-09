@@ -96,8 +96,10 @@
   var TOOLS = [
     { id: 'vault', group: 'sound', kind: 'does', concept: 'the-vault', on: true, page: 'vault', icon: 'M4 5h16v14H4Z M4 10h16 M9 10v9' },
     { id: 'kits', group: 'sound', kind: 'does', concept: 'kits', on: true, page: 'kits', icon: 'M5 9h14l-1.2 11H6.2Z M8.5 9V7a3.5 3.5 0 0 1 7 0v2' },
+    { id: 'hear-over-beat', group: 'sound', kind: 'does', concept: 'hear-it-over-your-beat', on: true, icon: 'M3 12h3l2-5 3 10 3-7 2 4h5' },
     { id: 'loop-renamer', group: 'sound', kind: 'does', concept: 'loop-renamer', on: true, area: true, icon: 'M4 7h8 M4 12h5 M4 17h8 M17 5v14 M14.5 5h5 M14.5 19h5' },
     { id: 'name-tag', group: 'post', kind: 'does', concept: 'name-tag', on: true, area: true, icon: 'M3 12V4h8l10 10-8 8Z M7.5 8.5h.01' },
+    { id: 'beat-to-video', group: 'post', kind: 'does', concept: 'beat-to-video', on: true, area: true, icon: 'M3 6h18v12H3Z M10 9.5v5l4.5-2.5Z' },
     { id: 'board', group: 'board', kind: 'does', concept: 'the-board', on: true, page: 'briefs', icon: 'M6 3h12v18H6Z M9 8h6 M9 12h6 M9 16h4' },
     { id: 'match-brief', group: 'board', kind: 'does', concept: 'match-to-the-brief', on: true, icon: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M12 12h.01' },
     { id: 'community-boards', group: 'board', kind: 'does', concept: 'community-boards', on: true, page: 'boards', icon: 'M4 5h7v6H4Z M13 5h7v6h-7Z M4 13h7v6H4Z M13 13h7v6h-7Z' },
@@ -108,6 +110,7 @@
     { id: 'pack-link', group: 'send', kind: 'does', concept: 'pack-link', on: false, icon: 'M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1' },
     { id: 'pack-check', group: 'send', kind: 'does', concept: 'pack-check', on: true, area: true, icon: 'M3 7l9-4 9 4v10l-9 4-9-4Z M8.5 12l2.5 2.5 4.5-5' },
     { id: 'loop-messages', group: 'send', kind: 'steps', on: false, area: true, icon: 'M4 5h16v11H9.5L5 20v-4H4Z M8 9h8 M8 12h5' },
+    { id: 'timestamped-notes', group: 'send', kind: 'does', concept: 'timestamped-notes', on: true, icon: 'M4 10v4 M8 7v10 M12 4v16 M16 8v8 M20 11v2' },
     { id: 'your-day', group: 'day', kind: 'does', concept: 'your-day', on: true, page: 'day', icon: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2' },
     { id: 'week', group: 'day', kind: 'does', on: false, icon: 'M4 6h16v14H4Z M4 10h16 M8 3v4 M16 3v4' },
     { id: 'path', group: 'day', kind: 'does', on: true, icon: 'M5 21V4 M5 4.5h12l-2.5 4 2.5 4H5' },
