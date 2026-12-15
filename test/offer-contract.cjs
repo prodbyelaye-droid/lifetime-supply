@@ -17,7 +17,7 @@ function pinned(html) {
   assert(html.includes('<a class="l8-btn" href="#price-band">get lifetime access'), 'redesign 1112: step 1 goes to the price band');
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
   assert.equal(schema.offers.url, LIVE);
-  assert.equal(Number(schema.offers.price), 500);
+  assert.equal(Number(schema.offers.price), 1199);
   assert.equal(schema.offers.priceCurrency, 'USD');
 }
 pinned(template);

@@ -59,7 +59,7 @@ const server = http.createServer((req, res) => {
         // price and closing buttons use the same checkout, opening in a new tab
         const checkouts = await page.locator('a[href*="buy.stripe.com"]').evaluateAll((as) => as.map((a) => [a.href, a.target, a.hasAttribute('data-checkout'), a.textContent.trim()]));
         assert.deepEqual(checkouts, Array(2).fill([LIVE, '_blank', true, 'get lifetime access']));
-        assert.equal((await page.locator('[data-price] .l8-price__n').textContent()).trim(), '$500');
+        assert.equal((await page.locator('[data-price] .l8-price__n').textContent()).trim(), '$1,199');
         // no video but the launch film; no blot clips, no blot images
         assert.equal(await page.locator('video.bv-video, .bv-box').count(), 0, 'no blot clips (his 14:39 call)');
         assert.equal(await page.locator('img[src*="blot"]').count(), 0, 'no blob anywhere');
