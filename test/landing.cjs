@@ -14,7 +14,7 @@ const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 process.chdir(path.join(__dirname, '..'));
 const {render} = require('../api/landing');
-const LIVE = 'https://buy.stripe.com/9B614ocN6dAEeuHfGq9AA0e';
+const LIVE = 'https://buy.stripe.com/fZubJ29AU2W0gCPbqa9AA0f';
 // the trusted-by strip (Elaye, 4 Nov 15:50-16:03, photos 17:17): his exact heading and his 33 artists in his order, each
 // with his photo. Never YSN Fab.
 const TRUSTED_HEADING = "artists i've produced for.";

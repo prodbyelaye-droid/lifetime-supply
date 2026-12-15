@@ -17,7 +17,7 @@ assert.equal(getOffer(PRICE_CHANGE, next).checkoutUrl, next);
 // above remain tested, but cannot replace the assembled template's live links.
 const fs = require('node:fs');
 const template = fs.readFileSync('index.html', 'utf8');
-const liveCheckout = 'https://buy.stripe.com/9B614ocN6dAEeuHfGq9AA0e';
+const liveCheckout = 'https://buy.stripe.com/fZubJ29AU2W0gCPbqa9AA0f';
 for (const now of [PRICE_CHANGE - 1, PRICE_CHANGE, Date.now()]) {
   const html = render(now, next);
   assert.equal(html, template, 'snapshot must survive historical transition logic');

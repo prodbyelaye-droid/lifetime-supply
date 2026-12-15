@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 process.chdir(path.join(__dirname, '..'));
-const LIVE = 'https://buy.stripe.com/9B614ocN6dAEeuHfGq9AA0e';
+const LIVE = 'https://buy.stripe.com/fZubJ29AU2W0gCPbqa9AA0f';
 const template = fs.readFileSync('index.html', 'utf8');
 function pinned(html) {
   const ctas = [...html.matchAll(/href="([^"]+)" data-checkout/g)].map((m) => m[1]);
