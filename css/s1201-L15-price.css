@@ -84,3 +84,10 @@
 @media (max-width: 700px) {
   #price .l8-band { background-position: 40% 100%; }
 }
+
+/* 15 Dec, the price is $1,199: six glyphs where $500 had four, so "$1,199 usd" ran past its column under 375 px,
+   from 701 to 880 px and from 901 to about 1045 px (sideways scroll at 320 and 701). The number shrinks with the
+   screen only there; wherever it fits it keeps its size (96 px phones, 104 px 701 to 900, 136 px from 901). */
+@media (max-width: 700px) { #price .l8-price__n { font-size: min(96px, calc(34vw - 33px)); } }
+@media (min-width: 701px) and (max-width: 900px) { #price .l8-price__n { font-size: min(104px, calc(17vw - 48px)); } }
+@media (min-width: 901px) and (max-width: 1199px) { #price .l8-price__n { font-size: min(136px, calc(17vw - 48px)); } }
