@@ -778,7 +778,33 @@ button.ltw-wk-row:hover{background:var(--ltw-hover)}
 .ltw-check{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:12.5px}
 .ltw-check input{margin-top:2px;accent-color:#111}
 .ltw .ltw-ink{color:var(--ltw-ink);font-size:13px}
+/* the weekly flip (the portal's /vault/flip): the title in the middle, then the week's sounds beside your flip, each under a line */
+.ltw-fl-head{text-align:center;max-width:520px;margin:4px auto 0}
+.ltw-fl-head .ltw-sub{margin-top:6px}
+.ltw-fl-close{margin-top:10px;font-size:14px;font-weight:600}
+.ltw-fl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;max-width:720px;margin:var(--ltw-step) auto 0}
+.ltw-fl-col{border-top:1px solid var(--ltw-line);padding-top:14px}
+.ltw-fl-col:first-child{text-align:center}
+.ltw-fl-col:last-child .ltw-fl-h{text-align:center}
+.ltw-fl-h{font-size:15px;font-weight:600;margin-bottom:6px}
+.ltw-fl-sounds{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ltw-fl-sounds li{display:flex;flex-direction:column;align-items:center;gap:3px}
+.ltw-fl-sounds b{font-size:12.5px;font-weight:500;letter-spacing:.01em}
+.ltw-fl-by{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;font-size:12px}
+.ltw .ltw-fl-where,.ltw .ltw-vflip{font-size:11.5px;text-decoration:underline;text-underline-offset:2px}
+.ltw-fl-form{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.ltw-fl-form .ltw-cb-hot{display:flex;flex-wrap:wrap;gap:6px}
+.ltw-fl-hint{font-size:11.5px;line-height:1.4;margin-top:-2px}
+.ltw-fl-file{position:relative;display:flex;align-items:center;justify-content:center;min-height:36px;border:1px solid var(--ltw-line);border-radius:10px;font-size:13px;font-weight:500;cursor:pointer}
+.ltw-fl-file:focus-within{outline:2px solid var(--ltw-sky);outline-offset:2px}
+.ltw-fl-face{display:flex;align-items:center;pointer-events:none}
+.ltw-fl-go{text-align:center;margin-top:2px}
+.ltw-fl-go .ltw-pill:disabled{opacity:.45;cursor:default}
+.ltw-fl-mine{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--ltw-line);border-bottom:1px solid var(--ltw-line);margin:8px 0 10px;font-size:13px}
+.ltw-vtempo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ltw-rm-flip{margin-top:12px;font-size:12px}
 @container ltw (max-width:600px){
+  .ltw-fl-cols{grid-template-columns:minmax(0,1fr)}
   .ltw-pk-cols{grid-template-columns:minmax(0,1fr)}
   .ltw-mine-acts{flex-wrap:wrap}
   .ltw-side{display:none} /* the one menu's flex box above would bring it back; a phone has the drawer */

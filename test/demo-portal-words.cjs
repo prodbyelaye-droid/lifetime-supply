@@ -223,7 +223,10 @@ more.flip = { title: t('app/(flip)/vault/flip/page.tsx', '<h1 className="vhub-h1
   name: t(FP, '<span className="wf-label">your name on it</span>', 'your name on it'), nameHint: t(FP, 'shown when the week closes. until then every flip is heard without a name.'),
   choose: t(FP, '{file ? file.name : "choose your flip"}', 'choose your flip'), kinds: t(FP, 'mp3 or wav, up to 100 mb.{again', 'mp3 or wav, up to 100 mb.'), send: t(FP, 'send your flip'),
   flips: t(FP, '>the flips</h2>', 'the flips'), flipN: t(FP, '<span className="wf-num">flip {entry.n}</span>', 'flip'), mine: t(FP, '<span className="wf-yours">yours</span>', 'yours'),
-  link: t('app/(portal)/community/page.tsx', '<a className="wr-link" href="/vault/flip">weekly flip</a>', 'weekly flip'), inDays: t(WF, 'return `in ${Math.round(ms / DAY)} days`;', ['in', 'days']) };
+  link: t('app/(portal)/community/page.tsx', '<a className="wr-link" href="/vault/flip">weekly flip</a>', 'weekly flip'),
+  vaultLink: t('components/vault/vault-browser.tsx', '<a className="vr-act" href="/vault/flip">weekly flip <span aria-hidden="true">›</span></a>', 'weekly flip'),
+  again: t(FP, 'onClick={() => setOpen(true)}>send a different one</button>', 'send a different one'), badKind: t(FP, 'setError("choose an mp3 or wav file.")', 'choose an mp3 or wav file.'),
+  noName: t(FP, 'setError("add the name you want on it, up to 40 characters.")', 'add the name you want on it, up to 40 characters.'), inDays: t(WF, 'return `in ${Math.round(ms / DAY)} days`;', ['in', 'days']) };
 // a class video's chapters (data/mentorship/chapters.json, his module headings at the times he starts on them) and its length (the
 // module's own captions file, its last line's end). The demo draws them; the caption lines themselves stay out (blur bars).
 const PB = JSON.parse(src('data/mentorship/producer-blueprint.json')), CH = JSON.parse(src('data/mentorship/chapters.json'));
