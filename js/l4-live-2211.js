@@ -236,7 +236,7 @@
     cb: CB_ROWS.slice(), cbLane: 'all', cbBy: 'all', cbArtist: null, cbMsg: '', cbNew: { lane: 'hot' }, cbNotes: {},
     bz: { filter: 'all', hidden: false, tab: 'songs', set: 0, due: false },
     room: { win: false, drafts: [], open: null, edit: null },
-    mt: { key: '', bpm: '', genre: '', tags: '', res: null, read: null },
+    mt: { key: '', bpm: '', genre: '', tags: '', res: null, read: null }, wk: { back: 0, yes: false },
     sends: 0, sendOpen: false, sendMsg: '', pick: { where: 0, follow: 0 },
     due: [{ w: 82, what: true, where: 0, late: true }, { w: 64, what: false, where: 1, late: false }]
   };
@@ -377,7 +377,7 @@
       case 'room': return pRoom();
       case 'business': return pBz();
       case 'app': return pSmall(concept('the-app').name, concept('the-app').line, null);
-      case 'week': return pSmall(lab('week'), PORTAL.tool.week.line, null);
+      case 'week': return pWeek();
       case 'matcher': return pMatcher();
       case 'mine': return pSmall(concept('your-own-board').name, concept('your-own-board').line, null);
       case 'contacts': return pSmall(lab('contacts'), PORTAL.tool.contacts.line, null);
@@ -419,7 +419,7 @@
   function pDay() {
     var cur = S.daySub || 0, Y = M.day;
     var sub = '<nav class="ltw-subnav" aria-label="your day"><button type="button" class="ltw-addtask" data-act="addtask">' + ic('plus') + esc(W.addTask) + '</button>' +
-      [0, 9, 1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { var s = i === 9 ? M.day.due.title : W.daySub[i], n = i === 0 ? todo() : i === 9 ? (S.due.length || '') : i === 2 ? habitsLeft() : i === 5 ? 1 : ''; return '<button type="button" class="ltw-subi' + (i === cur ? ' is-on' : '') + '" data-daysub="' + i + '"' + (i === cur ? ' aria-current="page"' : '') + '>' + esc(s) + '<span class="ltw-dim">' + n + '</span></button>'; }).join('') +
+      [0, 9, 1, 2, 3, 4, 5, 6, 7, 'week', 8].map(function (i) { if (i === 'week') return '<button type="button" class="ltw-subi" data-go="week">' + esc(lab('week')) + '</button>'; var s = i === 9 ? M.day.due.title : W.daySub[i], n = i === 0 ? todo() : i === 9 ? (S.due.length || '') : i === 2 ? habitsLeft() : i === 5 ? 1 : ''; return '<button type="button" class="ltw-subi' + (i === cur ? ' is-on' : '') + '" data-daysub="' + i + '"' + (i === cur ? ' aria-current="page"' : '') + '>' + esc(s) + '<span class="ltw-dim">' + n + '</span></button>'; }).join('') +
       '<button type="button" class="ltw-pill-ghost" data-act="help">' + esc(W.getHelp) + '</button><div class="ltw-cal"><span class="ltw-cal-ic">' + ic('cal') + '</span><button type="button" class="ltw-pill-ghost" data-act="cal">' + esc(W.addCal) + '</button></div></nav>';
     var tasks = S.tasks.map(function (t, i) { return '<li><button type="button" class="ltw-tick' + (t.done ? ' is-done' : '') + '" data-task="' + i + '" aria-pressed="' + t.done + '">' + ic('check') + '</button><span' + (t.done ? ' class="is-done"' : '') + '>' + esc(t.t) + '</span></li>'; }).join('');
     var b = BRIEFS[0];
@@ -481,6 +481,27 @@
       return '<div class="ltw-laneg"><h3>' + esc(l) + '</h3><div class="ltw-bgrid">' + items.map(briefCard).join('') + '</div></div>';
     }).join('');
     return '<div class="ltw-boardhead"><div><h2 class="ltw-big">' + esc(W.boardTitle) + '</h2><p>' + esc(W.boardSub) + '</p><button type="button" class="ltw-bmx-in" data-go="matcher"><b>' + esc(M.matcher.fromBoard) + '</b><span aria-hidden="true"> →</span></button></div><div class="ltw-boardstat"><p><b><span data-ltw-count>' + esc(briefCount) + '</span> ' + esc(W.liveBriefs) + '</b></p><p class="ltw-dim">' + esc(W.allLanes) + '</p></div></div>' + lanesBar() + '<p class="ltw-examples">' + esc(W.examples) + '</p>' + groups;
+  }
+  /* ---------- the week's work (the portal's app/(portal)/week, words lib/week-copy.ts): what you did this week, counted from
+     your day, submissions, business and mentorship, and the one check-in tap. Last week shows its own numbers. ---------- */
+  function pWeek() {
+    var K = M.week, back = S.wk.back, m0 = -((new Date().getDay() + 6) % 7), mon = m0 - 7 * back;
+    var n = back ? { sends: 5, briefs: 3, invoices: 0, steps: 4 } : { sends: 2 + S.sends, briefs: 1 + S.sent.length, invoices: 0, steps: 2 };
+    var keys = ['sends', 'briefs', 'invoices', 'steps'], go = { sends: 'day', briefs: 'subs', invoices: 'business', steps: 'mentor' };
+    function noun(k, c) { return (c === 1 ? K.figures[k].one : K.figures[k].label).split(' ')[0]; }
+    var rows = '<ul class="ltw-wk-rows">' + keys.map(function (k) { var F = K.figures[k]; return '<li><button type="button" class="ltw-wk-row" data-go="' + go[k] + '"><b>' + n[k] + '</b><span>' + esc(n[k] === 1 ? F.one : F.label) + '</span><span class="ltw-dim">' + esc(F.from) + '</span></button></li>'; }).join('') + '</ul>';
+    var parts = [];
+    if (n.sends) parts.push(K.logged + ' ' + n.sends + ' ' + noun('sends', n.sends));
+    if (n.briefs) parts.push(K.submittedTo + ' ' + n.briefs + ' ' + noun('briefs', n.briefs));
+    if (n.steps) parts.push(K.finished + ' ' + n.steps + ' ' + noun('steps', n.steps));
+    var said = K.you + ' ' + (parts.length > 1 ? parts.slice(0, -1).join(', ') + ' ' + K.and + ' ' + parts[parts.length - 1] : parts[0]) + K.right;
+    function numbers(x) { return keys.filter(function (k) { return x[k] > 0; }).map(function (k) { return x[k] + ' ' + (x[k] === 1 ? K.figures[k].one : K.figures[k].label); }).join(', '); }
+    var check = back ? '' : '<div class="ltw-wk-check"><h3 class="ltw-wk-ask">' + esc(said) + '</h3>' + (S.wk.yes ? '<p class="ltw-dim">' + esc(K.confirmed.replace('{date}', shortDate(day(0)))) + '</p>' : '<button type="button" class="ltw-pill" data-act="wkyes">' + esc(K.yes) + '</button>') + '</div>';
+    var done = S.wk.yes ? '<div class="ltw-wk-done"><h3 class="ltw-wk-h2">' + esc(K.confirmedTitle) + '</h3><p class="ltw-wk-row ltw-wk-week"><span>' + esc(shortDate(day(m0)) + ' ' + K.to + ' ' + shortDate(day(m0 + 6))) + '</span><span class="ltw-dim">' + esc(numbers({ sends: 2 + S.sends, briefs: 1 + S.sent.length, invoices: 0, steps: 2 })) + '</span></p></div>' : '';
+    return '<div class="ltw-wk"><h2 class="ltw-big">' + esc(K.title) + '</h2><p class="ltw-wk-range">' + esc(shortDate(day(mon)) + ' ' + K.to + ' ' + shortDate(day(mon + 6))) + '</p>' +
+      '<div class="ltw-wk-bar"><span class="ltw-wk-switch" role="group"><button type="button" class="is-on" aria-current="page" data-act="wkthis">' + esc(K.screens[0]) + '</button><button type="button" data-go="tool:path">' + esc(K.screens[1]) + '</button></span>' +
+      '<span class="ltw-wk-nav"><button type="button" class="ltw-wk-link" data-act="wkback">' + esc(K.last) + '</button>' + (back ? '<button type="button" class="ltw-wk-link" data-act="wknext">' + esc(K.next) + '</button>' : '') + '</span></div>' +
+      rows + check + done + '</div>';
   }
   /* ---------- match to the brief (the portal's components/briefs/brief-matcher.tsx): drop a beat (only its name is read) or type
      what it is, and see which of the open example briefs ask for it, and why. Nothing is uploaded or sent. ---------- */
@@ -951,6 +972,7 @@
   function go(p, push) {
     if (p === 'business') p = 'bz-invoices';
     if (p === 'day') S.daySub = 0; /* your day opens on today; a phone has no inner menu to come back by */
+    if (p === 'week') S.wk.back = 0;
     if (p === 'day:send') { S.daySub = 0; S.sendOpen = true; S.sendMsg = ''; p = 'day'; } else if (p === 'day:due') { S.daySub = 9; p = 'day'; }
     if (p !== 'brief') S.brief = null;
     S.page = p;
@@ -1028,6 +1050,10 @@
       case 'cbby': S.cbBy = S.cbBy === 'all' ? 'me' : 'all'; S.cbLane = 'all'; S.cbMsg = ''; mark(); return paint();
       case 'cal': return say(W.demoNote), flash(t, W.demoNote);
       case 'demo': return say(W.demoNote), flash(t, W.demoNote);
+      case 'wkyes': S.wk.yes = true; paint(); return say(M.week.confirmed.replace('{date}', shortDate(day(0))));
+      case 'wkback': S.wk.back += 1; return paint();
+      case 'wknext': S.wk.back = Math.max(0, S.wk.back - 1); return paint();
+      case 'wkthis': S.wk.back = 0; return paint();
       case 'bzhide': S.bz.hidden = !S.bz.hidden; return paint();
       case 'bzdue': S.bz.due = !S.bz.due; return paint();
       case 'win': S.room.win = !S.room.win; return paint();
