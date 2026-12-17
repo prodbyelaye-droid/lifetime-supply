@@ -715,7 +715,7 @@
   }
   function ownPart() {
     var O = M.own, o = S.own, ed = o.edit !== null ? o.rows[o.edit] : null;
-    var h = '<div class="ltw-card ltw-own" data-own><h3 class="ltw-own-h">' + esc(O.heading) + '</h3>' + (o.rows.length ? '<ol class="ltw-own-list">' + o.rows.map(function (r, i) {
+    var h = '<div class="ltw-card ltw-own' + (o.jumped ? ' is-jumped' : '') + '" data-own><h3 class="ltw-own-h">' + esc(O.heading) + '</h3>' + (o.rows.length ? '<ol class="ltw-own-list">' + o.rows.map(function (r, i) {
       var d = r.date ? new Date(r.date + 'T12:00:00') : null, when = d && !isNaN(d) ? shortDate(d) : '';
       return '<li><div><p><span class="ltw-cb-typed">' + esc(r.name) + '</span></p><p class="ltw-dim">' + esc(when + (r.with ? (when ? ', ' : '') + O.with + ' ' + r.with : '')) + '</p>' +
         (r.link ? '<p class="ltw-dim ltw-own-link">' + esc(r.link.replace(/^https?:\/\//, '').slice(0, 40)) + ' ›</p>' : '') + '</div><button type="button" class="ltw-link" data-ownedit="' + i + '">' + esc(O.edit) + '</button></li>';
@@ -1195,7 +1195,7 @@
     if (p === 'week') S.wk.back = 0;
     if (p === 'packs') S.pk.msg = '';
     if (p === 'flip') { S.fl.err = ''; S.fl.noSound = false; }
-    if (p === 'subs') { S.sw = { at: null, src: 'upload', file: '', zip: '', link: '', err: '' }; S.own.open = false; S.own.err = ''; }
+    if (p === 'subs') { S.sw = { at: null, src: 'upload', file: '', zip: '', link: '', err: '' }; S.own.open = false; S.own.err = ''; S.own.jumped = false; }
     if (p === 'mine') { S.mine.msg = ''; S.mine.adding = false; }
     if (p === 'day:send') { S.daySub = 0; S.sendOpen = true; S.sendMsg = ''; p = 'day'; } else if (p === 'day:due') { S.daySub = 9; p = 'day'; }
     if (p !== 'brief') S.brief = null;
@@ -1306,7 +1306,7 @@
         else { if (!sw.file && !sw.zip) return; if (sw.file) { sx.file = sw.file; sx.replaced = true; } if (sw.zip) sx.stems = true; }
         S.sw.at = null; paint(); return say(sx.replaced ? M.swap.replaced + ', ' + M.swap.kept : M.swap.stems);
       case 'sendv2': openBrief(EX.brief); S.send = newSend(); S.send.rev = 2; return paint();
-      case 'ownjump': var oc = mount.querySelector('[data-own]'), osc = mount.querySelector('.ltw-scroll'); if (oc && osc) osc.scrollTop = Math.max(0, oc.getBoundingClientRect().top - osc.getBoundingClientRect().top + osc.scrollTop - 12); return;
+      case 'ownjump': S.own.jumped = true; paint(); var oc = mount.querySelector('[data-own]'), osc = mount.querySelector('.ltw-scroll'); if (oc && osc) osc.scrollTop = Math.max(0, oc.getBoundingClientRect().top - osc.getBoundingClientRect().top + osc.scrollTop - 12); return;
       case 'ownadd': S.own.open = true; S.own.edit = null; S.own.err = ''; paint(); var on = mount.querySelector('[data-ownname]'); if (on) on.focus(); return;
       case 'ownclose': S.own.open = false; S.own.edit = null; S.own.err = ''; return paint();
       case 'flagain': S.fl.again = true; S.fl.file = ''; S.fl.err = ''; return paint();

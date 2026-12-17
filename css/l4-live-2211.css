@@ -853,6 +853,9 @@ button.ltw-wk-row:hover{background:var(--ltw-hover)}
 .ltw-after{margin-top:12px;font-size:12.5px}
 .ltw .ltw-after .ltw-link{text-decoration:underline;text-underline-offset:3px}
 .ltw-own{margin-top:14px;padding:14px 16px}
+.ltw-own.is-jumped{animation:ltw-own-in 1.6s ease-out 1}
+@keyframes ltw-own-in{0%{box-shadow:0 0 0 2px var(--ltw-sky)}100%{box-shadow:0 0 0 2px transparent}}
+@media (prefers-reduced-motion:reduce){.ltw-own.is-jumped{animation:none}}
 .ltw-own-h{font-size:15px;font-weight:600;margin-bottom:8px}
 .ltw-own-list{list-style:none;margin:0;padding:0}
 .ltw-own-list li{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--ltw-line)}
