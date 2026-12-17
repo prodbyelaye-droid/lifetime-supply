@@ -757,7 +757,15 @@ button.ltw-wk-row:hover{background:var(--ltw-hover)}
 .ltw-wk-done{margin-top:18px}
 .ltw-wk-h2{font-size:13px;font-weight:600;margin-bottom:6px}
 .ltw-wk-week{grid-template-columns:minmax(0,1fr) auto;border-top:1px solid var(--ltw-line)}
+/* 17 Dec 2026: my board (the portal's /briefs/mine): the board's own lanes, the add sheet as a card */
+.ltw-mine-acts{margin-top:0;flex-wrap:nowrap}
+.ltw-mine-form{max-width:440px;padding:14px}
+.ltw-mine-h{font-size:14px;font-weight:600}
+.ltw-mine-empty{max-width:520px;margin-top:var(--ltw-step);padding:18px 20px}
+.ltw-mine-card{cursor:default}
+.ltw-boardhead+.ltw-cb-msg{margin-top:12px}
 @container ltw (max-width:600px){
+  .ltw-mine-acts{flex-wrap:wrap}
   .ltw-side{display:none} /* the one menu's flex box above would bring it back; a phone has the drawer */
   .ltw-bmx-fields{grid-template-columns:1fr}
   .ltw-bmx-row{flex-direction:column;align-items:flex-start;gap:6px}

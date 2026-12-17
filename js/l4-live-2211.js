@@ -236,7 +236,7 @@
     cb: CB_ROWS.slice(), cbLane: 'all', cbBy: 'all', cbArtist: null, cbMsg: '', cbNew: { lane: 'hot' }, cbNotes: {},
     bz: { filter: 'all', hidden: false, tab: 'songs', set: 0, due: false },
     room: { win: false, drafts: [], open: null, edit: null },
-    mt: { key: '', bpm: '', genre: '', tags: '', res: null, read: null }, wk: { back: 0, yes: false },
+    mt: { key: '', bpm: '', genre: '', tags: '', res: null, read: null }, wk: { back: 0, yes: false }, mine: { rows: [], adding: false, msg: '', lane: 'hot' },
     sends: 0, sendOpen: false, sendMsg: '', pick: { where: 0, follow: 0 },
     due: [{ w: 82, what: true, where: 0, late: true }, { w: 64, what: false, where: 1, late: false }]
   };
@@ -379,7 +379,7 @@
       case 'app': return pSmall(concept('the-app').name, concept('the-app').line, null);
       case 'week': return pWeek();
       case 'matcher': return pMatcher();
-      case 'mine': return pSmall(concept('your-own-board').name, concept('your-own-board').line, null);
+      case 'mine': return pMine();
       case 'contacts': return pSmall(lab('contacts'), PORTAL.tool.contacts.line, null);
       case 'packs': return pSmall(concept('pack-link').name, concept('pack-link').line, null);
       case 'flip': return pSmall(concept('the-weekly-flip').name, concept('the-weekly-flip').line, null);
@@ -481,6 +481,25 @@
       return '<div class="ltw-laneg"><h3>' + esc(l) + '</h3><div class="ltw-bgrid">' + items.map(briefCard).join('') + '</div></div>';
     }).join('');
     return '<div class="ltw-boardhead"><div><h2 class="ltw-big">' + esc(W.boardTitle) + '</h2><p>' + esc(W.boardSub) + '</p><button type="button" class="ltw-bmx-in" data-go="matcher"><b>' + esc(M.matcher.fromBoard) + '</b><span aria-hidden="true"> →</span></button></div><div class="ltw-boardstat"><p><b><span data-ltw-count>' + esc(briefCount) + '</span> ' + esc(W.liveBriefs) + '</b></p><p class="ltw-dim">' + esc(W.allLanes) + '</p></div></div>' + lanesBar() + '<p class="ltw-examples">' + esc(W.examples) + '</p>' + groups;
+  }
+  /* ---------- my board (the portal's /briefs/mine, words lib/member-board-words.ts): your own briefs laid out in the board's
+     lanes, only for you. A new visitor's board starts empty; add a row puts it on the board in the page. ---------- */
+  function pMine() {
+    var Y = M.mine, rows = S.mine.rows, lanes = W.lanes.filter(function (l) { return rows.some(function (r) { return r.lane === l; }); });
+    var head = '<div class="ltw-boardhead"><div><h2 class="ltw-big">' + esc(Y.title) + '</h2><p>' + esc(Y.dek) + '</p></div><div class="ltw-btns ltw-mine-acts">' +
+      '<button type="button" class="ltw-pill" data-act="mineadd" aria-expanded="' + S.mine.adding + '">' + esc(Y.add) + '</button><button type="button" class="ltw-pill-ghost" data-act="demo">' + esc(Y.import) + '</button><span class="ltw-dim">' + rows.length + ' ' + esc(Y.rows) + '</span></div></div>';
+    var form = S.mine.adding ? '<form class="ltw-send ltw-card ltw-cb-form ltw-mine-form" data-form="mineadd"><h3 class="ltw-mine-h">' + esc(Y.add) + '</h3><label class="ltw-field"><span>' + esc(Y.label.artist) + '</span><input type="text" maxlength="100" autocomplete="off" data-minartist></label>' +
+      '<label class="ltw-field"><span>' + esc(Y.label.genre) + '</span><input type="text" maxlength="64" autocomplete="off" data-mingenre></label>' +
+      '<div class="ltw-field"><span>' + esc(Y.label.status) + '</span><span class="ltw-cb-hot" role="group" aria-label="' + esc(Y.label.status) + '">' + W.lanes.map(function (l) { var on = S.mine.lane === l; return '<button type="button" class="ltw-chip' + (on ? ' is-on ltw-chip-' + l : '') + '" data-minelane="' + l + '" aria-pressed="' + on + '">' + esc(Y.status[l.charAt(0).toUpperCase() + l.slice(1)]) + '</button>'; }).join('') + '</span></div>' +
+      '<label class="ltw-field"><span>' + esc(Y.label.notes) + '</span><textarea maxlength="300" rows="2" data-minnotes></textarea></label>' +
+      '<p class="ltw-btns"><button type="submit" class="ltw-pill">' + esc(Y.addSave) + '</button><button type="button" class="ltw-pill-ghost" data-act="mineclose">' + esc(Y.close) + '</button><span class="ltw-demo">' + esc(W.demoNote) + '</span></p></form>' : '';
+    var msg = S.mine.msg ? '<p class="ltw-cb-msg" role="status">' + ic('check') + '<span>' + esc(S.mine.msg) + '</span></p>' : '';
+    var body = rows.length ? lanes.map(function (l) {
+      return '<div class="ltw-laneg"><h3>' + esc(Y.status[l.charAt(0).toUpperCase() + l.slice(1)]) + '</h3><div class="ltw-bgrid">' + rows.filter(function (r) { return r.lane === l; }).map(function (r) {
+        return '<div class="ltw-bcard ltw-mine-card"><span class="ltw-bcard-t"><span>' + esc(r.genre) + '</span><span class="ltw-dim">' + esc(Y.addedAgo + ' ' + W.justNow) + '</span></span><span class="ltw-bname ltw-cb-typed">' + esc(r.artist) + '</span>' + (r.notes ? '<span class="ltw-dim ltw-bclose">' + esc(r.notes) + '</span>' : '') + '<span class="ltw-btags">' + laneTag(l) + '</span></div>';
+      }).join('') + '</div></div>';
+    }).join('') : (S.mine.adding ? '' : '<div class="ltw-card ltw-mine-empty"><p><b>' + esc(Y.emptyTitle) + '</b> <span class="ltw-dim">' + esc(Y.emptyLine) + '</span></p><p class="ltw-btns"><button type="button" class="ltw-pill" data-go="briefs">' + esc(Y.emptyGo) + '</button></p></div>');
+    return head + msg + form + body;
   }
   /* ---------- the week's work (the portal's app/(portal)/week, words lib/week-copy.ts): what you did this week, counted from
      your day, submissions, business and mentorship, and the one check-in tap. Last week shows its own numbers. ---------- */
@@ -973,6 +992,7 @@
     if (p === 'business') p = 'bz-invoices';
     if (p === 'day') S.daySub = 0; /* your day opens on today; a phone has no inner menu to come back by */
     if (p === 'week') S.wk.back = 0;
+    if (p === 'mine') { S.mine.msg = ''; S.mine.adding = false; }
     if (p === 'day:send') { S.daySub = 0; S.sendOpen = true; S.sendMsg = ''; p = 'day'; } else if (p === 'day:due') { S.daySub = 9; p = 'day'; }
     if (p !== 'brief') S.brief = null;
     S.page = p;
@@ -1023,6 +1043,7 @@
     }
     if (t.hasAttribute('data-cblane')) { var cl = t.getAttribute('data-cblane'); S.cbLane = S.cbLane === cl ? 'all' : cl; S.cbMsg = ''; mark(); return paint(); }
     if (t.hasAttribute('data-cbby')) { S.cbBy = t.getAttribute('data-cbby'); S.cbLane = 'all'; return go('boards'); }
+    if (t.hasAttribute('data-minelane')) { S.mine.lane = t.getAttribute('data-minelane'); var ml = t.parentNode.querySelectorAll('[data-minelane]'); for (var mi = 0; mi < ml.length; mi++) { var mon = ml[mi] === t; ml[mi].className = 'ltw-chip' + (mon ? ' is-on ltw-chip-' + S.mine.lane : ''); ml[mi].setAttribute('aria-pressed', String(mon)); } return; }
     if (t.hasAttribute('data-cbnew')) { S.cbNew.lane = t.getAttribute('data-cbnew'); var sib = t.parentNode.querySelectorAll('[data-cbnew]'); for (var si = 0; si < sib.length; si++) { var onl = sib[si] === t; sib[si].className = 'ltw-chip' + (onl ? ' is-on ltw-chip-' + S.cbNew.lane : ''); sib[si].setAttribute('aria-pressed', String(onl)); } return; }
     if (t.hasAttribute('data-play')) return play(t.getAttribute('data-play'));
     if (t.hasAttribute('data-lane')) { S.lane = t.getAttribute('data-lane'); return paint(); }
@@ -1050,6 +1071,8 @@
       case 'cbby': S.cbBy = S.cbBy === 'all' ? 'me' : 'all'; S.cbLane = 'all'; S.cbMsg = ''; mark(); return paint();
       case 'cal': return say(W.demoNote), flash(t, W.demoNote);
       case 'demo': return say(W.demoNote), flash(t, W.demoNote);
+      case 'mineadd': S.mine.adding = true; S.mine.msg = ''; paint(); var ma = mount.querySelector('[data-minartist]'); if (ma) ma.focus(); return;
+      case 'mineclose': S.mine.adding = false; return paint();
       case 'wkyes': S.wk.yes = true; paint(); return say(M.week.confirmed.replace('{date}', shortDate(day(0))));
       case 'wkback': S.wk.back += 1; return paint();
       case 'wknext': S.wk.back = Math.max(0, S.wk.back - 1); return paint();
@@ -1068,6 +1091,12 @@
   }
   mount.addEventListener('submit', function (e) {
     var f = e.target.getAttribute('data-form'); if (!f) return; e.preventDefault();
+    if (f === 'mineadd') {
+      var mar = e.target.querySelector('[data-minartist]'), mname = mar.value.trim();
+      if (!mname) { mar.focus(); return; }
+      S.mine.rows.push({ artist: mname.slice(0, 100), genre: e.target.querySelector('[data-mingenre]').value.trim().toLowerCase().slice(0, 64), lane: S.mine.lane, notes: e.target.querySelector('[data-minnotes]').value.trim().slice(0, 300) });
+      S.mine.adding = false; S.mine.msg = M.mine.added; S.mine.lane = 'hot'; paint(); return say(M.mine.added);
+    }
     if (f === 'match') {
       if (!(S.mt.key.trim() || S.mt.bpm || S.mt.genre.trim() || S.mt.tags.trim())) { var mk = e.target.querySelector('[data-mt]'); if (mk) mk.focus(); return; }
       S.mt.res = matchBriefs(S.mt); paint(); var hd = mount.querySelector('.ltw-bmx-count, .ltw-bmx-none'); return say(hd ? hd.textContent : '');
