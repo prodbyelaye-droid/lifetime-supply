@@ -789,7 +789,8 @@ button.ltw-wk-row:hover{background:var(--ltw-hover)}
 .ltw-ct-name{display:flex;align-items:center}
 .ltw-ct-chips{display:flex;gap:5px}
 .ltw-ct-when{margin-left:auto;font-size:12px}
-.ltw-ct-st.is-closed{background:var(--ltw-ink);color:var(--ltw-panel)}
+.ltw-ct-row .ltw-tag,.ltw-ix-st{height:21px;padding:0 8px;border-radius:99px;border-color:var(--ltw-line);color:var(--ltw-ink2)}
+.ltw-ct-row .ltw-ct-st.is-closed{background:var(--ltw-ink);border-color:var(--ltw-ink);color:var(--ltw-panel)}
 .ltw-ct-none{padding:12px 0}
 .ltw-ct-acts{margin-top:12px}
 .ltw-ix-form{margin-top:var(--ltw-step);padding:14px 16px;max-width:600px}
