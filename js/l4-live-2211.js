@@ -87,7 +87,7 @@
      Flip one value and the card, the menu line and the quiet "polishing" line all follow.
      Tonight's values are what EVERY MEMBER sees on the live portal, Thu 17 Dec 2026 (main 47ff9bb0 with production's
      switches): pack link and the member page are on (#163, 14:51), the week's work is on (#161), and the community tab
-     has no tool of its own any more, so its concept is his card, as on the live tools page.
+     is the room's pick (#171), on since 02:55, so it opens community boards.
      Same ids, order, jobs and icons as the portal's own list (lib/tools-menu.ts).
      page: the demo page "open" goes to; with none, "open" shows a small page with the tool's name and line. */
   var TOOLS = [
@@ -101,6 +101,7 @@
     { id: 'match-brief', group: 'board', kind: 'does', concept: 'match-to-the-brief', on: true, page: 'matcher', icon: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M12 12h.01' },
     { id: 'your-own-board', group: 'board', kind: 'does', concept: 'your-own-board', on: true, page: 'mine', icon: 'M4 4h16v16H4Z M8 8h8 M8 12h8 M8 16h5' },
     { id: 'community-boards', group: 'board', kind: 'does', concept: 'community-boards', on: true, page: 'boards', icon: 'M4 5h7v6H4Z M13 5h7v6h-7Z M4 13h7v6H4Z M13 13h7v6h-7Z' },
+    { id: 'the-community-tab', group: 'board', kind: 'does', concept: 'the-community-tab', on: true, page: 'boards', icon: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z' },
     { id: 'send-credits', group: 'board', kind: 'does', on: true, page: 'briefs', icon: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M8 12l3 3 5-6' },
     { id: 'send-log', group: 'send', kind: 'does', concept: 'sends-follow-ups', on: true, page: 'day:send', icon: 'M21 3 10.5 13.5 M21 3l-6.5 18-4-7.5L3 9.5Z' },
     { id: 'follow-ups', group: 'send', kind: 'does', on: true, page: 'day:due', icon: 'M4 12a8 8 0 1 0 2.6-5.9 M4 4v4h4 M12 8v4.5l3 1.8' },
