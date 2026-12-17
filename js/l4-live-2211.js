@@ -1458,6 +1458,14 @@
     if (e.key === 'Enter' && e.target.hasAttribute && e.target.hasAttribute('data-pq')) { var first = mount.querySelector('.ltw-pal-i'); if (first) first.click(); }
   });
   document.addEventListener('click', function (e) { if (!mount.contains(e.target)) closePops(); });
+  /* 17 Dec · a phone: the window fills most of the screen, and a thumb scrolling down the page was caught in it (the page stood
+     still while the window scrolled). On a touch screen the window now rests: a swipe over it moves the page. A tap anywhere in it
+     wakes it, and it scrolls inside as before; it rests again once it has left the screen. Mouse and trackpad: as before. */
+  if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    mount.classList.add('ltw-rest');
+    mount.addEventListener('click', function () { mount.classList.remove('ltw-rest'); }, true);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (!es[es.length - 1].isIntersecting) mount.classList.add('ltw-rest'); }).observe(mount);
+  }
 
   /* ---------- boot ---------- */
   shellEl = document.createElement('div'); shellEl.className = 'ltw-shell';

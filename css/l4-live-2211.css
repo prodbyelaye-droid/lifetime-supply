@@ -919,3 +919,5 @@ button.ltw-wk-row:hover{background:var(--ltw-hover)}
 .ltw-psy{margin-top:14px}
 .ltw-psy .ltw-row:hover>span:first-child{text-decoration:none}
 .ltw-psy-n{display:inline-block;min-width:28px;font-variant-numeric:tabular-nums}
+/* 17 Dec · touch screens: a resting window lets a swipe move the page; a tap wakes it (the script's last block) */
+.ltw-rest .ltw-scroll{overflow-y:hidden}
