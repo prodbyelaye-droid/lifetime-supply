@@ -216,6 +216,19 @@ more.page = { title: t(DK, '<h2 className="text-sm font-bold">my page</h2>', 'my
   what: t(DK, '<span className="pk-label">one line: what you make</span>', 'one line: what you make'), pinned: t(DK, '<span className="pk-label">pinned beats</span>', 'pinned beats'),
   since: t(DK, 'show “member since {since || "…"}”', 'show “member since {since}”'), pub: t(DK, 'public: anyone with the address can open it'),
   save: t(DK, 'save my page'), look: t(DK, 'look at my page') };
+// contacts (/contacts, components/contacts/book.tsx) and ideas (/ideas, lib/ideas-copy.ts): the two pages' own words
+const CTB = 'components/contacts/book.tsx', PPL = 'lib/business/people.ts';
+more.contacts = { title: t('app/(portal)/contacts/page.tsx', '<h1 className="vs-h1">contacts.</h1>', 'contacts.'),
+  lead: t('app/(portal)/contacts/page.tsx', 'the people you send music to. only you see this list. nothing is sent from here: you do the sending.'),
+  everyone: t(CTB, 'label: "everyone"', 'everyone'), due: t(CTB, 'label: "due a nudge"', 'due a nudge'),
+  stages: t(PPL, 'to_contact: "to contact", reached_out: "reached out", in_conversation: "in conversation", closed: "closed"', ['to contact', 'reached out', 'in conversation', 'closed']),
+  tag: t(CTB, '<span>tag</span><b>{tag || "any"}</b>', ['tag', 'any']), anyTag: t(CTB, '<option value="">any tag</option>', 'any tag'),
+  lastSent: t(CTB, '`last sent ${rowDay(sent.happened_at)}`', 'last sent'), noSends: t(CTB, ': "no sends yet"}', 'no sends yet'),
+  add: t(CTB, 'setOpen("new"))}>add someone</button>', 'add someone'), import: t(CTB, 'setImportOpen(true))}>import a list</button>', 'import a list'),
+  nobody: t(CTB, '"nobody here."', 'nobody here.'), nobodyDue: t(CTB, "\"nobody's due a nudge.\"", "nobody's due a nudge.") };
+const IDC = 'lib/ideas-copy.ts', idc = lit(IDC, 'IDEAS_COPY');
+more.ideas = { title: idc.title + '.', dek: idc.dek, cats: Object.values(idc.categories), idea: idc.form.title, post: idc.form.submit, all: idc.filterAll, own: idc.own,
+  vote: idc.vote, voted: idc.voted, votes: t(IDC, '(n === 1 ? "1 vote" : `${n} votes`)', ['vote', 'votes']), status: idc.status };
 const FP = 'components/weekly-flip/flip-room.tsx', WF = 'lib/weekly-flip.ts';
 more.flip = { title: t('app/(flip)/vault/flip/page.tsx', '<h1 className="vhub-h1">the flip.</h1>', 'the flip.'), line: q('app/(flip)/vault/flip/page.tsx', 'a few sounds from the vault each week. flip any one and send it in.'),
   closes: t(WF, "`entries close ${flipIn(week.entries_close_at, now)}.`", 'entries close'), sounds: t(FP, '>this week’s sounds</h2>', 'this week’s sounds'), any: t(FP, '>flip any one of them.</p>', 'flip any one of them.'),

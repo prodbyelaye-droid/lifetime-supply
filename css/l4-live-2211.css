@@ -778,6 +778,30 @@ button.ltw-wk-row:hover{background:var(--ltw-hover)}
 .ltw-check{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:12.5px}
 .ltw-check input{margin-top:2px;accent-color:#111}
 .ltw .ltw-ink{color:var(--ltw-ink);font-size:13px}
+/* contacts and ideas (the portal's /contacts and /ideas) */
+.ltw-ct,.ltw-ix{margin-top:var(--ltw-step);padding:14px 16px}
+.ltw-ct .ltw-cb-hot,.ltw-ix .ltw-cb-hot{display:flex;flex-wrap:wrap;gap:6px}
+.ltw-ct .ltw-chip i,.ltw-ix .ltw-chip i{font-style:normal;font-size:11.5px;opacity:.6}
+.ltw-ct-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--ltw-line)}
+.ltw-ct-tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px}
+.ltw-ct-tag select{height:28px;border:1px solid var(--ltw-line);border-radius:99px;padding:0 10px;background:var(--ltw-panel);color:var(--ltw-ink);font:inherit}
+.ltw-ct-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--ltw-line);font-size:13px}
+.ltw-ct-name{display:flex;align-items:center}
+.ltw-ct-chips{display:flex;gap:5px}
+.ltw-ct-when{margin-left:auto;font-size:12px}
+.ltw-ct-st.is-closed{background:var(--ltw-ink);color:var(--ltw-panel)}
+.ltw-ct-none{padding:12px 0}
+.ltw-ct-acts{margin-top:12px}
+.ltw-ix-form{margin-top:var(--ltw-step);padding:14px 16px;max-width:600px}
+.ltw-ix-row{display:flex;gap:8px;align-items:center}
+.ltw-ix-row input{flex:1;min-width:0}
+.ltw-ix{max-width:600px}
+.ltw-ix-list{list-style:none;margin:10px 0 0;padding:0}
+.ltw-ix-list li{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--ltw-line)}
+.ltw-ix-list li>div{min-width:0}
+.ltw-ix-t{font-size:13.5px;font-weight:600}
+.ltw-ix-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:4px;font-size:11.5px}
+.ltw .ltw-ix-vote{flex:none;min-width:76px}
 /* the rest of your day: left from earlier (folded), plan tomorrow, weekly aims, my day type */
 .ltw-left{margin-top:14px}
 .ltw .ltw-left-fold{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:inherit}
