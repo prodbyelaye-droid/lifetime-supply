@@ -255,6 +255,14 @@ more.cls = { title: mod2.headline + '.', chapters: (CH['producer-blueprint'] && 
   length: ends.length ? ends[ends.length - 1] : 0, tabs: [t(MP, '["chapters"] as const', 'chapters'), t(MP, '["transcript"] as const', 'transcript')], captions: t(MP, 'aria-label="captions"', 'captions'),
   search: t('components/mentorship/caption-transcript.tsx', 'placeholder="search this module’s transcript"', 'search this module’s transcript') };
 if (!more.cls.chapters.length || !more.cls.length) missing.push('data/mentorship · chapters or captions for producer-blueprint 2');
+// class two, as the mentorship page lists it (app/(portal)/mentorship/page.tsx): its eyebrow, its title with the page's full stop, and
+// its 16 module names from the syllabus in lib/content.ts, in the page's lower case (lib/mentorship.ts moduleName: none is an acronym)
+const MPG = 'app/(portal)/mentorship/page.tsx', CTS = src('lib/content.ts'), psyAt = CTS.indexOf('title: "the psychology of the close"'),
+  psySyl = psyAt < 0 ? -1 : CTS.indexOf('syllabus: [', psyAt);
+more.psy = { kicker: t(MPG, 'class {c.index === 0 ? "one" : "two"}, {c.modules.length} modules', ['class two,', 'modules']),
+  title: t('lib/content.ts', 'title: "the psychology of the close"', 'the psychology of the close') + t(MPG, '{c.title.toLowerCase()}.</h2>', '.'),
+  modules: psySyl < 0 ? [] : [...CTS.slice(psySyl, CTS.indexOf(']', psySyl)).matchAll(/"([^"]+)"/g)].map((m) => m[1].toLowerCase()) };
+if (more.psy.modules.length !== 16) missing.push('lib/content.ts · the 16 modules of the psychology of the close');
 // the rest of your day: what the blocks, tomorrow and planning switches add to today
 const YD = 'components/lifetime/your-day/';
 more.rest = { left: t(YD + 'day-leftovers.tsx', '>left from earlier <span', 'left from earlier'), toToday: t(YD + 'day-leftovers.tsx', '}>move to today</button>', 'move to today'),

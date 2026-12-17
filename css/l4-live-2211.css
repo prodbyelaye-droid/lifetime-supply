@@ -915,3 +915,7 @@ button.ltw-wk-row:hover{background:var(--ltw-hover)}
   .ltw-send-src .ltw-chip{height:34px}
   .ltw-field select{height:40px;background-position:calc(100% - 13px) 18px,calc(100% - 9px) 18px}
 }
+/* 17 Dec · class two's 16 modules (its row on mentorship opened nothing): a list to read, numbered the portal's way */
+.ltw-psy{margin-top:14px}
+.ltw-psy .ltw-row:hover>span:first-child{text-decoration:none}
+.ltw-psy-n{display:inline-block;min-width:28px;font-variant-numeric:tabular-nums}
