@@ -57,6 +57,13 @@
         if (dur) tm.textContent = fmt(e.currentPosition) + ' / ' + fmt(dur);
       });
     });
+    booted = true;
+    // a kit pressed before the players were ready (see the end of this file): play it now, or as soon as its player says it is ready
+    if (pending && widgets.get(pending)) {
+      var pk = pending, pw = widgets.get(pk); pending = null;
+      widgets.forEach(function (other, row) { if (row !== pk) other.pause(); });
+      pw.bind(SC.Widget.Events.READY, function () { pw.play(); }); pw.play();
+    }
   }
   var PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6c0 .4.4.6.7.4l7.4-4.8c.3-.2.3-.6 0-.8L5.7 2.8c-.3-.2-.7 0-.7.4z"/></svg>';
   var PAUSE = '<svg viewBox="0 0 18 18" aria-hidden="true"><rect x="4" y="3" width="3.5" height="12" rx="1"/><rect x="10.5" y="3" width="3.5" height="12" rx="1"/></svg>';
@@ -73,6 +80,13 @@
   }
   // soundcloud's script already on the page: nothing to wait for, so the players start now, as before.
   if (window.SC) { started = true; frames.forEach(source); rest(); return; }
+  // a play (or a cover) pressed before the players are ready is kept: it fetches them at once and that kit plays when they are.
+  var pending = null, booted = false;
+  kits.forEach(function (k) {
+    [k.querySelector('.l4-play'), k.querySelector('.l4-cap .art')].forEach(function (b) {
+      if (b) b.addEventListener('click', function () { if (booted) return; pending = k; k.classList.add('is-playing'); started = true; frames.forEach(source); rest(); });
+    });
+  });
   var hear = document.getElementById('hear');
   if (hear && 'IntersectionObserver' in window) { var near = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { near.disconnect(); start(); } }, {rootMargin: '150% 0px'}); near.observe(hear); }
   if (document.readyState === 'complete') setTimeout(start, 2500); else window.addEventListener('load', function () { setTimeout(start, 2500); }, {once: true});
