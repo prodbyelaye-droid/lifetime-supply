@@ -196,16 +196,16 @@
 
   /* ---------- demo data ---------- */
   var BRIEFS = [
-    { id: 'b1', lane: 'urgent', genre: 'r&b', bpm: '90–100 bpm', ago: 1, close: 2, tags: ['tagSound'], blur: [64, 38] },
+    { id: 'b1', lane: 'urgent', genre: 'r&b', bpm: '90–100 bpm', key: 'a min', ago: 1, close: 2, tags: ['tagSound'], blur: [64, 38] },
     { id: 'b4', lane: 'urgent', genre: 'afro', bpm: '100–108 bpm', ago: 2, close: 1, tags: [], blur: [48, 50] },
     { id: 'b9', lane: 'urgent', genre: 'pop', bpm: '118–124 bpm', ago: 4, close: 2, tags: ['tagDirect'], blur: [57, 42] },
-    { id: 'b2', lane: 'hot', genre: 'pop', bpm: '120–128 bpm', ago: 3, close: 3, tags: ['tagDirect'], blur: [52, 44] },
-    { id: 'b3', lane: 'hot', genre: 'hip-hop', bpm: '140–150 bpm', ago: 5, close: 4, tags: ['tagPlaced'], blur: [70, 30] },
-    { id: 'b10', lane: 'hot', genre: 'r&b', bpm: '85–95 bpm', ago: 7, close: 5, tags: ['tagSound'], blur: [46, 36] },
-    { id: 'b5', lane: 'warm', genre: 'r&b', bpm: '80–90 bpm', ago: 9, close: 6, tags: ['tagSound'], blur: [58, 34] },
+    { id: 'b2', lane: 'hot', genre: 'pop', bpm: '120–128 bpm', key: 'c maj', ago: 3, close: 3, tags: ['tagDirect'], blur: [52, 44] },
+    { id: 'b3', lane: 'hot', genre: 'hip-hop', bpm: '140–150 bpm', key: 'c# min', ago: 5, close: 4, tags: ['tagPlaced'], blur: [70, 30] },
+    { id: 'b10', lane: 'hot', genre: 'r&b', bpm: '85–95 bpm', key: 'd min', ago: 7, close: 5, tags: ['tagSound'], blur: [46, 36] },
+    { id: 'b5', lane: 'warm', genre: 'r&b', bpm: '80–90 bpm', key: 'e min', ago: 9, close: 6, tags: ['tagSound'], blur: [58, 34] },
     { id: 'b6', lane: 'warm', genre: 'pop', bpm: '100–110 bpm', ago: 12, close: 8, tags: [], blur: [66, 40] },
     { id: 'b11', lane: 'warm', genre: 'afro', bpm: '105–112 bpm', ago: 15, close: 9, tags: [], blur: [50, 46] },
-    { id: 'b7', lane: 'cold', genre: 'drill', bpm: '140–145 bpm', ago: 20, close: 11, tags: [], blur: [44, 52] },
+    { id: 'b7', lane: 'cold', genre: 'drill', bpm: '140–145 bpm', key: 'f# min', ago: 20, close: 11, tags: [], blur: [44, 52] },
     { id: 'b8', lane: 'cold', genre: 'hip-hop', bpm: '85–95 bpm', ago: 26, close: 13, tags: [], blur: [60, 36] },
     { id: 'b12', lane: 'cold', genre: 'pop', bpm: '96–104 bpm', ago: 31, close: 14, tags: [], blur: [54, 40] }
   ];
@@ -236,6 +236,7 @@
     cb: CB_ROWS.slice(), cbLane: 'all', cbBy: 'all', cbArtist: null, cbMsg: '', cbNew: { lane: 'hot' }, cbNotes: {},
     bz: { filter: 'all', hidden: false, tab: 'songs', set: 0, due: false },
     room: { win: false, drafts: [], open: null, edit: null },
+    mt: { key: '', bpm: '', genre: '', tags: '', res: null, read: null },
     sends: 0, sendOpen: false, sendMsg: '', pick: { where: 0, follow: 0 },
     due: [{ w: 82, what: true, where: 0, late: true }, { w: 64, what: false, where: 1, late: false }]
   };
@@ -267,6 +268,7 @@
     next: '<path class="ltw-fill" d="M4 3.6v8.8c0 .4.4.6.7.4l5.7-4.4c.3-.2.3-.6 0-.8L4.7 3.2c-.3-.2-.7 0-.7.4Z"/><rect class="ltw-fill" x="11" y="3.4" width="1.6" height="9.2" rx=".6"/>',
     heart: '<path d="M8 13s-5.2-3-5.2-6.6A2.8 2.8 0 0 1 8 4.8a2.8 2.8 0 0 1 5.2 1.6C13.2 10 8 13 8 13Z"/>',
     down: '<path d="M8 2.8v7.4M4.8 7.2 8 10.4l3.2-3.2M3.4 13.2h9.2"/>',
+    up: '<path d="M8 10.4V3M4.8 6.2 8 3l3.2 3.2M3.4 13.2h9.2"/>',
     menu: '<path d="M2.8 4.6h10.4M2.8 8h10.4M2.8 11.4h10.4"/>', close: '<path d="M4 4l8 8M12 4l-8 8"/>',
     wave: '<path d="M3 8h1M5 6v4M7 4.5v7M9 6v4M11 5v6M13 7.5v1"/>', midi: '<rect x="2.5" y="4" width="11" height="8" rx="1"/><path d="M5.5 4v4.5M8 4v4.5M10.5 4v4.5"/>',
     file: '<path d="M4 2.5h5l3 3v8H4Z"/><path d="M9 2.5v3h3"/>', link: '<path d="M7 9a2.6 2.6 0 0 0 3.7 0l2-2a2.6 2.6 0 0 0-3.7-3.7l-.6.6M9 7a2.6 2.6 0 0 0-3.7 0l-2 2a2.6 2.6 0 0 0 3.7 3.7l.6-.6"/>',
@@ -376,7 +378,7 @@
       case 'business': return pBz();
       case 'app': return pSmall(concept('the-app').name, concept('the-app').line, null);
       case 'week': return pSmall(lab('week'), PORTAL.tool.week.line, null);
-      case 'matcher': return pSmall(concept('match-to-the-brief').name, concept('match-to-the-brief').line, null);
+      case 'matcher': return pMatcher();
       case 'mine': return pSmall(concept('your-own-board').name, concept('your-own-board').line, null);
       case 'contacts': return pSmall(lab('contacts'), PORTAL.tool.contacts.line, null);
       case 'packs': return pSmall(concept('pack-link').name, concept('pack-link').line, null);
@@ -478,7 +480,55 @@
       if (!items.length) return '';
       return '<div class="ltw-laneg"><h3>' + esc(l) + '</h3><div class="ltw-bgrid">' + items.map(briefCard).join('') + '</div></div>';
     }).join('');
-    return '<div class="ltw-boardhead"><div><h2 class="ltw-big">' + esc(W.boardTitle) + '</h2><p>' + esc(W.boardSub) + '</p></div><div class="ltw-boardstat"><p><b><span data-ltw-count>' + esc(briefCount) + '</span> ' + esc(W.liveBriefs) + '</b></p><p class="ltw-dim">' + esc(W.allLanes) + '</p></div></div>' + lanesBar() + '<p class="ltw-examples">' + esc(W.examples) + '</p>' + groups;
+    return '<div class="ltw-boardhead"><div><h2 class="ltw-big">' + esc(W.boardTitle) + '</h2><p>' + esc(W.boardSub) + '</p><button type="button" class="ltw-bmx-in" data-go="matcher"><b>' + esc(M.matcher.fromBoard) + '</b><span aria-hidden="true"> →</span></button></div><div class="ltw-boardstat"><p><b><span data-ltw-count>' + esc(briefCount) + '</span> ' + esc(W.liveBriefs) + '</b></p><p class="ltw-dim">' + esc(W.allLanes) + '</p></div></div>' + lanesBar() + '<p class="ltw-examples">' + esc(W.examples) + '</p>' + groups;
+  }
+  /* ---------- match to the brief (the portal's components/briefs/brief-matcher.tsx): drop a beat (only its name is read) or type
+     what it is, and see which of the open example briefs ask for it, and why. Nothing is uploaded or sent. ---------- */
+  function keyOf(k) { return String(k || '').toLowerCase().replace(/\s+/g, '').replace(/minor$/, 'min').replace(/major$/, 'maj').replace(/m$/, 'min').replace(/(min|maj)$/, ' $1'); }
+  function beatFromName(name) {
+    var n = name.replace(/\.[a-z0-9]+$/i, ''), bpm = /(?:^|[^0-9])(\d{2,3})\s*bpm/i.exec(n) || /(?:^|[^0-9a-z#])(\d{2,3})(?=$|[^0-9a-z])/i.exec(n);
+    var key = /(?:^|[^a-z])([a-g](?:#|b)?)\s*(maj(?:or)?|min(?:or)?|m)(?=$|[^a-z])/i.exec(n);
+    var b = bpm ? +bpm[1] : null;
+    return { bpm: b && b >= 40 && b <= 240 ? b : null, key: key ? keyOf(key[1] + key[2]) : null };
+  }
+  function matchBriefs(q) {
+    var tags = q.tags.toLowerCase().split(',').map(function (x) { return x.trim(); }).filter(Boolean), bpm = q.bpm ? +q.bpm : null, genre = q.genre.trim().toLowerCase(), key = q.key.trim() ? keyOf(q.key) : '';
+    return BRIEFS.map(function (b) {
+      var r = b.bpm.match(/\d+/g).map(Number), words = (b.genre + ' ' + (AFTER[b.id] || '')).toLowerCase().split(/[^a-z0-9&#]+/), hit = [], got = [];
+      if (key && b.key && keyOf(b.key) === key) hit.push(['key', b.key]);
+      if (bpm && bpm >= r[0] && bpm <= r[1]) hit.push(['bpm', r[0] + '–' + r[1]]);
+      if (genre && (b.genre.indexOf(genre) > -1 || genre.indexOf(b.genre) > -1)) hit.push(['genre', b.genre]);
+      tags.forEach(function (t) { if (words.indexOf(t) > -1 && got.length < 3) got.push(t); });
+      if (got.length) hit.push(['tags', got.join(', ')]);
+      return { b: b, hit: hit };
+    }).filter(function (x) { return x.hit.length; }).sort(function (x, y) { return y.hit.length - x.hit.length || x.b.close - y.b.close; });
+  }
+  function pMatcher() {
+    var X = M.matcher, q = S.mt, read = q.read;
+    function and(xs) { return xs.length > 1 ? xs.slice(0, -1).join(', ') + ' ' + X.bpm[1] + ' ' + xs[xs.length - 1] : xs[0]; }
+    var fields = X.fields.map(function (f) { return '<label class="ltw-field"><span>' + esc(f[0]) + '</span><input type="text" maxlength="' + (f[0] === 'bpm' ? 3 : f[0] === 'tags' ? 120 : 40) + '"' + (f[0] === 'bpm' ? ' inputmode="numeric"' : '') + ' autocomplete="off" placeholder="' + esc(f[1]) + '" value="' + esc(q[f[0]]) + '" data-mt="' + f[0] + '"></label>'; }).join('');
+    var res = '';
+    if (q.res) {
+      res = q.res.length ? '<h3 class="ltw-bmx-count">' + q.res.length + ' ' + esc(X.of) + ' ' + BRIEFS.length + ' ' + esc(X.open[0]) + ' ' + esc(q.res.length === 1 ? X.open[1] : X.open[2]) + '.</h3><ul class="ltw-bmx-list">' + q.res.map(function (x) {
+        var b = x.b, ks = x.hit.map(function (h) { return h[0]; });
+        var rest = [closesLine(b.close)].concat(ks.indexOf('genre') < 0 ? [b.genre] : [], ks.indexOf('bpm') < 0 ? [b.bpm] : []).join(' · ');
+        return '<li class="ltw-bmx-row"><span class="ltw-bmx-main"><span class="ltw-bmx-artist">' + blurPx(70 + b.blur[0], W.nameHidden) + '</span><span class="ltw-bmx-why">' + esc(X.why + ' ' + and(ks) + '.') + '</span><span class="ltw-bmx-line"><span class="ltw-dim">' + esc(rest) + '</span>' +
+          x.hit.map(function (h) { return '<span class="ltw-bmx-chip"><i>' + esc(h[0]) + '</i><b>' + esc(h[1]) + '</b></span>'; }).join('') + '</span></span><button type="button" class="ltw-bmx-open" data-brief="' + b.id + '">' + esc(X.see) + '</button></li>';
+      }).join('') + '</ul>' : '<p class="ltw-bmx-none" role="status">' + esc(X.none) + '</p>';
+    }
+    return '<h2 class="ltw-big">' + esc(X.title) + '</h2><p class="ltw-sub ltw-small-line">' + esc(X.line) + '</p>' +
+      '<form class="ltw-send ltw-card ltw-bmx-form" data-form="match"><label class="ltw-dropz ltw-bmx-drop" data-drop="match"><input type="file" accept=".mp3,.wav,.aif,.aiff,.flac,audio/*" class="ltw-file" data-mfile>' +
+      '<span>' + ic('up') + esc(X.drop) + '</span><small>' + esc(X.dropLine) + '</small></label>' +
+      (read ? '<p class="ltw-bmx-read" role="status">' + esc(X.read) + ' <b>' + esc(read.bpm !== null && read.key ? read.bpm + ' ' + X.bpm[0] + ' ' + X.bpm[1] + ' ' + read.key : read.bpm !== null ? read.bpm + ' ' + X.bpm[0] : read.key || '') + '</b> ' + esc(X.from) + ' <span class="ltw-cb-typed">' + esc(read.name) + '</span>.</p>' : '') +
+      '<div class="ltw-bmx-fields">' + fields + '</div><p class="ltw-btns"><button type="submit" class="ltw-pill">' + esc(X.find) + '</button></p></form>' +
+      '<div class="ltw-bmx-res" aria-live="polite">' + res + '</div><p class="ltw-examples">' + esc(W.examples) + '</p>';
+  }
+  function takeBeat(file) {
+    var r = beatFromName(file.name);
+    S.mt.read = { name: file.name.slice(0, 80), bpm: r.bpm, key: r.key };
+    S.mt.key = r.key || ''; S.mt.bpm = r.bpm === null ? '' : String(r.bpm);
+    S.mt.res = r.bpm === null && !r.key ? null : matchBriefs(S.mt);
+    paint(); say(S.mt.res ? S.mt.res.length + ' ' + M.matcher.of + ' ' + BRIEFS.length : M.matcher.read);
   }
   function findBrief(id) { for (var i = 0; i < BRIEFS.length; i++) if (BRIEFS[i].id === id) return BRIEFS[i]; return BRIEFS[0]; }
   /* a brief's send card: the portal's own, with uploads on and zip off. Nothing is read from a chosen file but its name, and nothing is sent. */
@@ -992,6 +1042,10 @@
   }
   mount.addEventListener('submit', function (e) {
     var f = e.target.getAttribute('data-form'); if (!f) return; e.preventDefault();
+    if (f === 'match') {
+      if (!(S.mt.key.trim() || S.mt.bpm || S.mt.genre.trim() || S.mt.tags.trim())) { var mk = e.target.querySelector('[data-mt]'); if (mk) mk.focus(); return; }
+      S.mt.res = matchBriefs(S.mt); paint(); var hd = mount.querySelector('.ltw-bmx-count, .ltw-bmx-none'); return say(hd ? hd.textContent : '');
+    }
     if (f === 'task') { var v = e.target.querySelector('input').value.trim(); if (v) S.tasks.push({ t: v, done: false }); S.adding = false; return paint(); }
     if (f === 'cbadd') {
       var an = e.target.querySelector('[data-cbartist]'), ag = e.target.querySelector('[data-cbgenre]'), nm = an.value.trim();
@@ -1039,12 +1093,14 @@
     if (t.hasAttribute('data-tempo')) { t.value = t.value.replace(/\D/g, ''); S.tempo = t.value; var r2 = mount.querySelector('[data-ltw-rows]'); if (r2) r2.innerHTML = soundRows(); return; }
     if (t.hasAttribute('data-link')) { if (S.send.stage === 'sending') { t.value = S.send.link; return; } S.send.link = t.value; var sb = mount.querySelector('.ltw-submit'); if (sb) sb.disabled = !sendHas(); return; }
     if (t.hasAttribute('data-sv')) { if (t.getAttribute('data-sv') === 'bpm') t.value = t.value.replace(/\D/g, ''); S.send.v[t.getAttribute('data-sv')] = t.value; return; }
+    if (t.hasAttribute('data-mt')) { if (t.getAttribute('data-mt') === 'bpm') t.value = t.value.replace(/\D/g, ''); S.mt[t.getAttribute('data-mt')] = t.value; return; }
     if (t.hasAttribute('data-pq')) { S.pq = t.value; var l = mount.querySelector('.ltw-pal-list'); if (l) l.innerHTML = palette(); return; }
   });
   mount.addEventListener('change', function (e) {
     var t = e.target;
     if (t.hasAttribute('data-sv')) { S.send.v[t.getAttribute('data-sv')] = t.value; return; }
     if (t.hasAttribute('data-mine')) { S.send.mine = t.checked; if (t.checked && S.send.miss) { S.send.miss = false; t.removeAttribute('aria-invalid'); var mm = mount.querySelector('[data-minemiss]'); if (mm) mm.parentNode.removeChild(mm); } return; }
+    if (t.hasAttribute('data-mfile')) { var bf = t.files && t.files[0]; t.value = ''; if (bf) takeBeat(bf); return; }
     if (!t.hasAttribute('data-file')) return;
     var fs = t.files; if (fs && fs.length) { var picked = [].slice.call(fs); t.value = ''; takeFiles(picked); }
   });
@@ -1052,7 +1108,7 @@
   mount.addEventListener('dragleave', function (e) { var z = e.target.closest && e.target.closest('[data-drop]'); if (z) z.classList.remove('is-over'); });
   mount.addEventListener('drop', function (e) {
     var z = e.target.closest && e.target.closest('[data-drop]'); if (!z) return; e.preventDefault();
-    var fs = e.dataTransfer && e.dataTransfer.files; if (fs && fs.length) takeFiles(fs);
+    var fs = e.dataTransfer && e.dataTransfer.files; if (fs && fs.length) { if (z.getAttribute('data-drop') === 'match') takeBeat(fs[0]); else takeFiles(fs); }
   });
   mount.addEventListener('keydown', function (e) {
     if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); openPalette(); return; }
