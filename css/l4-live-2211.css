@@ -830,8 +830,9 @@ button.ltw-wk-row:hover{background:var(--ltw-hover)}
 .ltw-cls-fill{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#fff}
 .ltw-cls-scrub i{position:absolute;top:-1px;width:2px;height:6px;background:rgba(12,13,16,.9)}
 .ltw-cls-time{font-variant-numeric:tabular-nums;white-space:nowrap}
-.ltw .ltw-cls-cc{padding:2px 6px;border-radius:4px;border:1px solid rgba(255,255,255,.4);color:#eef0f3;font-size:10.5px;font-weight:600;text-transform:uppercase}
-.ltw .ltw-cls-cc.is-on{background:#eef0f3;color:#111}
+.ltw .ltw-cls-cc{display:grid;place-items:center;width:30px;height:26px;border-radius:5px;color:#eef0f3;opacity:.7}
+.ltw .ltw-cls-cc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.ltw .ltw-cls-cc.is-on{opacity:1;background:rgba(255,255,255,.16)}
 .ltw-cls-tabs{display:flex;gap:6px;margin-top:14px}
 .ltw-cls-ch{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),auto);column-gap:18px;max-width:720px}
 .ltw .ltw-cls-row{display:flex;gap:10px;width:100%;padding:7px 8px;border-radius:8px;text-align:left;font-size:12.5px}

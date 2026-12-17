@@ -238,6 +238,7 @@ more.flip = { title: t('app/(flip)/vault/flip/page.tsx', '<h1 className="vhub-h1
   choose: t(FP, '{file ? file.name : "choose your flip"}', 'choose your flip'), kinds: t(FP, 'mp3 or wav, up to 100 mb.{again', 'mp3 or wav, up to 100 mb.'), send: t(FP, 'send your flip'),
   flips: t(FP, '>the flips</h2>', 'the flips'), flipN: t(FP, '<span className="wf-num">flip {entry.n}</span>', 'flip'), mine: t(FP, '<span className="wf-yours">yours</span>', 'yours'),
   link: t('app/(portal)/community/page.tsx', '<a className="wr-link" href="/vault/flip">weekly flip</a>', 'weekly flip'),
+  moodHeld: t('components/vault/vault-browser.tsx', 'vft-held">mood <span className="chip b-closing polishing-tag">polishing</span></span>', ['mood', 'polishing']),
   vaultLink: t('components/vault/vault-browser.tsx', '<a className="vr-act" href="/vault/flip">weekly flip <span aria-hidden="true">›</span></a>', 'weekly flip'),
   again: t(FP, 'onClick={() => setOpen(true)}>send a different one</button>', 'send a different one'), badKind: t(FP, 'setError("choose an mp3 or wav file.")', 'choose an mp3 or wav file.'),
   noName: t(FP, 'setError("add the name you want on it, up to 40 characters.")', 'add the name you want on it, up to 40 characters.'), inDays: t(WF, 'return `in ${Math.round(ms / DAY)} days`;', ['in', 'days']) };
@@ -257,6 +258,7 @@ more.rest = { left: t(YD + 'day-leftovers.tsx', '>left from earlier <span', 'lef
   done: t(YD + 'day-leftovers.tsx', 'onClick={() => onDone(t)}>done</button>', 'done'), drop: t(YD + 'day-leftovers.tsx', 'onClick={() => onDrop(t)}>drop</button>', 'drop'),
   tomorrow: t(YD + 'planner.tsx', '<Icon name="week" /></span>\n      plan tomorrow\n', 'plan tomorrow'), plan: t(YD + 'day-planner.tsx', 'title={`plan ${longDay(day)}`}', 'plan'),
   aims: t(YD + 'planning/tools.tsx', 'title="weekly aims"', 'weekly aims'), addAim: t(YD + 'planning/tools.tsx', '<AddRow text="add an aim"', 'add an aim'),
+  min: t(YD + 'planning/tools.tsx', '<span className="ydb-mt">{r.minutes} min</span>', 'min'),
   weekOf: t(YD + 'planning/tools.tsx', 'yd-pt-week">week of {', 'week of'), addBlock: t(YD + 'planning/tools.tsx', 'text="add a block"', 'add a block'),
   dayType: t(YD + 'planning/tools.tsx', '<Head title="my day type" />', 'my day type'), dayTypeLine: t(YD + 'planning/tools.tsx', 'the blocks your usual day runs in.') };
 if (missing.length) { console.error('NOT IN THE PORTAL, word for word:\n' + missing.join('\n')); process.exit(2); }
