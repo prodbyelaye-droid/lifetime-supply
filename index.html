@@ -109,6 +109,11 @@
 <link rel="stylesheet" href="css/s1201-L20-contact.css">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,501&amp;display=swap"><link rel="stylesheet" href="css/font3-hero-1205.css"><link rel="stylesheet" href="css/switzer-page-1205.css">
 <link rel="stylesheet" href="css/s1205-tools.css">
+<link rel="stylesheet" href="css/phone-1217.css">
+<script>/* 17 Dec · phones: the price band and closing skies wait for the page to load, or for a visitor to come near (css/phone-1217.css) */
+(function(){var h=document.documentElement;h.classList.add('sky-wait');function go(){h.classList.remove('sky-wait')}
+addEventListener('load',function(){setTimeout(go,2500)});
+document.addEventListener('DOMContentLoaded',function(){if(!('IntersectionObserver' in window))return go();var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)if(es[i].isIntersecting){io.disconnect();go();return}},{rootMargin:'200% 0px'});[].forEach.call(document.querySelectorAll('.l8-band,#close .lsc-sky'),function(e){io.observe(e)})});})();</script>
 </head><body>
 <a class="skip" href="#main">skip to content</a>
 <div id="opener" hidden aria-label="introduction"><div class="intro-white"></div><div class="intro-flood"></div><button class="button glass intro-skip" type="button">skip</button></div>
