@@ -108,7 +108,8 @@ const more = {
       audio: t(SF, '<legend className="sr-only">send your audio</legend>', 'send your audio'),
       sources: [t(SF, '["upload", "upload a file"]', 'upload a file'), t(SF, '["link", "paste a link"]', 'paste a link')],
       drop: t(SF, ': "drop your mp3 here or tap to choose"}', 'drop your mp3 here or tap to choose'),
-      kinds: t(SF, ': "mp3 or wav"}, up to {MAX_SUBMISSION_FILES} files, 100 mb each.', 'mp3 or wav, up to ' + max + ' files, 100 mb each.'),
+      // 17 Dec: the portal's line now has a zip-on branch (stems); the zip-off words are still its own, word for word
+      kinds: t(SF, ': "mp3 or wav"}, ', 'mp3 or wav') + ', ' + t(SF, '`up to ${MAX_SUBMISSION_FILES} files, 100 mb each.`', 'up to ' + max + ' files, 100 mb each.'),
       max,
       wrongKind: t(SF, ': "choose an mp3 or wav file.";', 'choose an mp3 or wav file.'),
       ready: t(SF, '</span> ready to submit</p>', 'ready to submit'),
@@ -133,9 +134,114 @@ const more = {
   })(),
   guides: { title: q('app/(portal)/guides/page.tsx', 'the guides'), list: ['the 2026 producer guide', 'how to get placements as a music producer', 'the inner game of selling beats', 'artist selling guide', 'the shadow', 'the ladder', 'asleep', 'keep the valves open', 'the back end', 'the admin', 'presets', 'the retainer', 'the free kit', 'no mic', 'the plugin'].map(guide) },
 };
+
+// ---- 17 Dec: the portal as it is live tonight: the one menu, and the pages added since 10 Dec ----
+// An object of words is read whole from its file (the braces matched, strings skipped), then only its strings are kept.
+const lit = (f, name) => {
+  const s = src(f), at = s.indexOf('export const ' + name);
+  if (at < 0) { missing.push(f + ' · ' + name); return {}; }
+  const i = s.indexOf('{', at); let depth = 0, quote = null, j = i;
+  for (; j < s.length; j++) {
+    const c = s[j];
+    if (quote) { if (c === '\\') j++; else if (c === quote) quote = null; continue; }
+    if (c === '"' || c === "'" || c === '`') { quote = c; continue; }
+    if (c === '/' && s[j + 1] === '/') { j = s.indexOf('\n', j); continue; }
+    if (c === '/' && s[j + 1] === '*') { j = s.indexOf('*/', j) + 1; continue; }
+    if (c === '{') depth++; else if (c === '}' && --depth === 0) break;
+  }
+  const body = s.slice(i, j + 1).replace(/ satisfies [A-Za-z]+<[^>]*>/g, '').replace(/ as const/g, '')
+    .replace(/\(([a-z]+): [A-Za-z]+(?:, ([a-z]+)(?:: [A-Za-z]+)?)*\) =>/g, '() =>');
+  return strings(new Function('return (' + body + ');')());
+};
+// the one menu: its order from lib/one-menu.ts (the lines as the layout builds them), every name from lib/one-menu-switch.ts
+const OM = 'lib/one-menu.ts', omWords = lit('lib/one-menu-switch.ts', 'ONE_MENU_WORDS');
+const seg = (a, b) => { const s = src(OM), i = s.indexOf(a), j = s.indexOf(b, i + 1); if (i < 0 || j < 0 || s.indexOf(a, i + 1) >= 0) { missing.push(OM + ' · ' + a); return ''; } return s.slice(i, j); };
+const linesOf = (s) => [...s.matchAll(/\{ id: "([^"]+)", href: [^,]+, label: W\.lines\.(\w+)/g)].map((m) => {
+  if (typeof omWords.lines?.[m[2]] !== 'string') missing.push('lib/one-menu-switch.ts · lines.' + m[2]);
+  return {id: m[1], label: omWords.lines?.[m[2]]};
+});
+const menu = {
+  top: linesOf(seg('top: [{ id: "home"', 'groups: groups.map')),
+  groups: seg('const groups: OneMenuGroup[] = [', '// the guide hold').split('{ title: W.groups.').slice(1)
+    .map((part) => ({title: omWords.groups?.[/^\w+/.exec(part)[0]], lines: linesOf(part)})),
+  foot: linesOf(seg('foot: held([', 'account:')),
+};
+if (menu.groups.some((g) => typeof g.title !== 'string' || !g.lines.length) || menu.top.length < 2 || menu.foot.length < 2) missing.push(OM + ' · the menu did not read whole');
+const WC = 'lib/week-copy.ts', week = lit(WC, 'WEEK_COPY');
+more.week = { title: week.heading, last: week.lastWeek, next: week.nextWeek, this: week.thisWeek, figures: week.figures, empty: week.empty,
+  yes: week.checkinYes, saving: week.checkinSaving, confirmed: week.checkinConfirmed, confirmedTitle: week.confirmedTitle,
+  // "you logged 3 sends and finished 2 steps: right?" (checkinSentence): its pieces, the parts above zero joined with "," and "and"
+  you: t(WC, 'return `you ${list}: right?`', 'you'), right: ': right?', logged: t(WC, 'parts.push(`logged ${', 'logged'), submittedTo: t(WC, 'parts.push(`submitted to ${', 'submitted to'),
+  finished: t(WC, 'parts.push(`finished ${', 'finished'), and: t(WC, '} and ${parts.at(-1)}', 'and'), to: t(WC, 'return `${dayWords(start)} to ${dayWords(end)}`;', 'to'),
+  screens: [t('lib/week-links.ts', 'label: "the week’s work"', 'the week’s work'), t('lib/week-links.ts', 'label: "your path"', 'your path')] };
+const MX = 'components/briefs/brief-matcher.tsx';
+more.matcher = { title: t(MX, '>match to the brief.</h1>', 'match to the brief.'),
+  line: t(MX, 'drop your beat or type what it is, and see which open briefs ask for it. it reads your file’s name and each brief’s details, never your audio.'),
+  drop: q(MX, 'drop your beat here or tap to choose'), dropLine: t(MX, 'we read the bpm and key from its name. nothing is uploaded.'),
+  fields: [['key', t(MX, 'hint: "c# min"', 'c# min')], ['bpm', t(MX, 'label: "bpm", value: bpm, set: setBpm, max: 6, hint: "140"', '140')], ['genre', t(MX, 'hint: "trap"', 'trap')], ['tags', t(MX, 'hint: "dark, piano"', 'dark, piano')]],
+  find: t(MX, '>find briefs</button>', 'find briefs'), of: t(MX, '{results.length} of {', 'of'), open: t(MX, '} open briefs {results.length === 1 ? "matches" : "match"}.', ['open briefs', 'matches', 'match']),
+  why: t(MX, '"matches your " + and(', 'matches your'), none: t(MX, 'no open brief asks for these. try fewer details.'), see: t(MX, '>see brief</a>', 'see brief'),
+  read: t(MX, '? <>read <strong>', 'read'), from: t(MX, '</strong> from <span', 'from'), bpm: t(MX, '`${d.bpm} bpm and ${d.key}`', ['bpm', 'and']),
+  // the board's own way in, under its line (app/(portal)/briefs/page.tsx)
+  fromBoard: t('app/(portal)/briefs/page.tsx', '<a className="bmx-in" href="/briefs/matcher"><strong>match to the brief</strong><span aria-hidden="true"> →</span></a>', 'match to the brief') };
+const MB = 'lib/member-board-words.ts', mb = lit(MB, 'WORDS');
+more.mine = { title: mb.title, dek: mb.dek, add: mb.add, import: mb.import, addSave: mb.addSave, close: mb.close, emptyTitle: mb.emptyTitle, emptyLine: mb.emptyLine,
+  emptyGo: mb.emptyGo, added: mb.added, addedAgo: mb.addedAgo, label: mb.label, status: mb.status, rows: t(MB, 'rowCount: (n: number) => `${n} of 500 rows`', 'of 500 rows') };
+const PK = 'lib/community-picks-words.ts', pk = lit(PK, 'PICK_WORDS');
+more.pick = { heading: pk.heading, line: pk.line, noPick: pk.noPick, yourBeat: pk.yourBeat, back: pk.back, backed: pk.backed, takeBack: pk.takeBack,
+  beatBy: t(PK, 'beatBy: (name: string) => `${name}’s beat`', '’s beat'), backers: t(PK, 'backers: (n: number) => `${n} backing it`', 'backing it') };
+const OP = 'lib/own-projects.ts', op = lit(OP, 'OWN_PROJECT_WORDS');
+more.own = { jump: t('app/(portal)/submissions/page.tsx', 'log your own projects too'), heading: op.heading, empty: op.empty, add: op.add, edit: op.edit, name: op.name, madeWith: op.madeWith,
+  link: op.link, linkPh: t('app/(portal)/submissions/own-projects.tsx', 'placeholder="https://…"', 'https://…'), date: op.date, save: op.save, cancel: op.cancel, with: op.with, noName: op.noName };
+const SW = 'app/(portal)/submissions/swap-file.tsx', RV = 'lib/answer-desk-revision.ts';
+more.swap = { open: t(SW, '>swap in a better version</button>', 'swap in a better version'), sources: [t(SW, "['upload', 'upload a file']", 'upload a file'), t(SW, "['link', 'paste a link']", 'paste a link')],
+  drop: t(SW, "'drop your file here or tap to choose'", 'drop your file here or tap to choose'), kinds: t(SW, "{allowZip ? 'wav, mp3 or zip' : 'wav or mp3'}, up to 100 mb.", 'wav, mp3 or zip, up to 100 mb.'),
+  replace: t(SW, "onlyStems ? 'add stems' : 'replace file'", ['add stems', 'replace file']), cancel: t(SW, 'onClick={close}>cancel</button>', 'cancel'),
+  replaced: t('app/(portal)/submissions/page.tsx', 'data-swap-replaced="">replaced {', 'replaced'), kept: t('app/(portal)/submissions/page.tsx', '}, the first one is kept</p>', 'the first one is kept'),
+  stems: t('app/(portal)/submissions/page.tsx', '<span className="vs-meta vs-file-note">stems</span>', 'stems'),
+  send: t(RV, 'sendVersion = (v: number) => `send v${v}`', 'send v'), sent: t(RV, '`v${v} sent${date ? ` ${date}` : ""}`', 'sent'), of: t(RV, 'versionLabel = (label: { v: number; of: number }) => `v${label.v} of #${label.of}`', 'of'),
+  now: t('lib/answer-desk-after-send.ts', 'AFTER_NOW = "now"', 'now'), queue: t('lib/answer-desk-after-send.ts', 'New: { a: "it’s in the queue."', 'it’s in the queue.') };
+const DK = 'app/admin/packs/desk.tsx';
+more.packs = { title: t(DK, '<h1 className="display text-3xl">packs</h1>', 'packs'), line: q(DK, 'make a pack and give each recipient their own link.'),
+  from: t(DK, 'text-ink-mid">from <span', 'from'), made: t(DK, '{"\\u00a0"}· made {day(p.createdAt)}', 'made'), who: t(DK, '<option value="">who is it for?</option>', 'who is it for?'),
+  make: t(DK, '"link made. copy it below."))}>make their link</button>', 'make their link'), made2: q(DK, 'link made. copy it below.'), notCopied: q(DK, 'link made, not copied yet'), copiedOn: t(DK, '`link copied ${day(send.sentAt)}`', 'link copied'),
+  copy: t(DK, 'onClick={onCopy}>copy link</button>', 'copy link'), look: t(DK, 'onClick={onLook}>look without counting</button>', 'look without counting'), off: t(DK, '"switch on" : "switch off"', ['switch on', 'switch off']),
+  linkOff: q(DK, 'link off'), newPack: t(DK, '<h2 className="text-sm font-bold">new pack</h2>', 'new pack'), people: t(DK, '<h2 className="text-sm font-bold">people</h2>', 'people') };
+more.page = { title: t(DK, '<h2 className="text-sm font-bold">my page</h2>', 'my page'), state: t(DK, '(my.page.isPublic ? "saved · public" : "saved · private") : "not made yet"', ['saved · public', 'saved · private', 'not made yet']),
+  line: t(DK, 'your pinned beats and the month you joined.'), priv: t(DK, ' private until you tick public.', 'private until you tick public.'),
+  slug: t(DK, '<span className="pk-label">name in the address</span>', 'name in the address'), slugPh: q(DK, 'letters, numbers, dashes'), shown: t(DK, '<span className="pk-label">name shown</span>', 'name shown'),
+  what: t(DK, '<span className="pk-label">one line: what you make</span>', 'one line: what you make'), pinned: t(DK, '<span className="pk-label">pinned beats</span>', 'pinned beats'),
+  since: t(DK, 'show “member since {since || "…"}”', 'show “member since {since}”'), pub: t(DK, 'public: anyone with the address can open it'),
+  save: t(DK, 'save my page'), look: t(DK, 'look at my page') };
+const FP = 'components/weekly-flip/flip-room.tsx', WF = 'lib/weekly-flip.ts';
+more.flip = { title: t('app/(flip)/vault/flip/page.tsx', '<h1 className="vhub-h1">the flip.</h1>', 'the flip.'), line: q('app/(flip)/vault/flip/page.tsx', 'a few sounds from the vault each week. flip any one and send it in.'),
+  closes: t(WF, "`entries close ${flipIn(week.entries_close_at, now)}.`", 'entries close'), sounds: t(FP, '>this week’s sounds</h2>', 'this week’s sounds'), any: t(FP, '>flip any one of them.</p>', 'flip any one of them.'),
+  where: t(FP, '>find it in the vault</a>', 'find it in the vault'), yours: t(FP, '{model.mine ? "your flip is in." : "your flip"}', ['your flip', 'your flip is in.']),
+  which: t(FP, '<legend className="wf-label">the sound you flipped</legend>', 'the sound you flipped'), pickFirst: t(FP, 'pick the sound you flipped.'),
+  name: t(FP, '<span className="wf-label">your name on it</span>', 'your name on it'), nameHint: t(FP, 'shown when the week closes. until then every flip is heard without a name.'),
+  choose: t(FP, '{file ? file.name : "choose your flip"}', 'choose your flip'), kinds: t(FP, 'mp3 or wav, up to 100 mb.{again', 'mp3 or wav, up to 100 mb.'), send: t(FP, 'send your flip'),
+  flips: t(FP, '>the flips</h2>', 'the flips'), flipN: t(FP, '<span className="wf-num">flip {entry.n}</span>', 'flip'), mine: t(FP, '<span className="wf-yours">yours</span>', 'yours'),
+  link: t('app/(portal)/community/page.tsx', '<a className="wr-link" href="/vault/flip">weekly flip</a>', 'weekly flip'), inDays: t(WF, 'return `in ${Math.round(ms / DAY)} days`;', ['in', 'days']) };
+// a class video's chapters (data/mentorship/chapters.json, his module headings at the times he starts on them) and its length (the
+// module's own captions file, its last line's end). The demo draws them; the caption lines themselves stay out (blur bars).
+const PB = JSON.parse(src('data/mentorship/producer-blueprint.json')), CH = JSON.parse(src('data/mentorship/chapters.json'));
+const mod2 = PB.modules.find((m) => m.n === 2), cap2 = JSON.parse(src('data/mentorship/captions.json'))['mentorship/producer-blueprint/02-build-your-network.mp4'] || '';
+const ends = [...cap2.matchAll(/--> (\d\d):(\d\d):(\d\d)\./g)].map((m) => +m[1] * 3600 + +m[2] * 60 + +m[3]);
+const MP = 'components/mentorship/module-player.tsx';
+more.cls = { chapters: (CH['producer-blueprint'] && CH['producer-blueprint']['2'] || []).map((c) => ({at: c.at, title: (mod2.sections.find((s) => s.id === c.section) || {}).title})).filter((c) => c.title),
+  length: ends.length ? ends[ends.length - 1] : 0, tabs: [t(MP, '["chapters"] as const', 'chapters'), t(MP, '["transcript"] as const', 'transcript')], captions: t(MP, 'aria-label="captions"', 'captions'),
+  search: t('components/mentorship/caption-transcript.tsx', 'placeholder="search this module’s transcript"', 'search this module’s transcript') };
+if (!more.cls.chapters.length || !more.cls.length) missing.push('data/mentorship · chapters or captions for producer-blueprint 2');
+// the rest of your day: what the blocks, tomorrow and planning switches add to today
+const YD = 'components/lifetime/your-day/';
+more.rest = { left: t(YD + 'day-leftovers.tsx', '>left from earlier <span', 'left from earlier'), toToday: t(YD + 'day-leftovers.tsx', '}>move to today</button>', 'move to today'),
+  done: t(YD + 'day-leftovers.tsx', 'onClick={() => onDone(t)}>done</button>', 'done'), drop: t(YD + 'day-leftovers.tsx', 'onClick={() => onDrop(t)}>drop</button>', 'drop'),
+  tomorrow: t(YD + 'planner.tsx', '<Icon name="week" /></span>\n      plan tomorrow\n', 'plan tomorrow'), plan: t(YD + 'day-planner.tsx', 'title={`plan ${longDay(day)}`}', 'plan'),
+  aims: t(YD + 'planning/tools.tsx', 'title="weekly aims"', 'weekly aims'), addAim: t(YD + 'planning/tools.tsx', '<AddRow text="add an aim"', 'add an aim'),
+  dayType: t(YD + 'planning/tools.tsx', '<Head title="my day type" />', 'my day type'), dayTypeLine: t(YD + 'planning/tools.tsx', 'the blocks your usual day runs in.') };
 if (missing.length) { console.error('NOT IN THE PORTAL, word for word:\n' + missing.join('\n')); process.exit(2); }
 
-const data = { source: 'the portal at ' + (process.env.PORTAL_HEAD || 'tonight\'s main'), groups, tools: tw.TOOLS_WORDS, tool: tw.TOOL_WORDS, days: tw.DAY_WORDS, jobs: tw.JOB_WORDS, boards: cb, more };
+const data = { source: 'the portal at ' + (process.env.PORTAL_HEAD || 'tonight\'s main'), groups, tools: tw.TOOLS_WORDS, tool: tw.TOOL_WORDS, days: tw.DAY_WORDS, jobs: tw.JOB_WORDS, boards: cb, menu, more };
 const block = '/* PORTAL-WORDS:BEGIN · generated by test/demo-portal-words.cjs from the portal\'s own files. Not typed by hand: run the script again to refresh. */\n  var PORTAL = ' + JSON.stringify(data) + ';\n  /* PORTAL-WORDS:END */';
 const file = path.join(__dirname, '..', 'js', 'l4-live-2211.js');
 const js = fs.readFileSync(file, 'utf8');
