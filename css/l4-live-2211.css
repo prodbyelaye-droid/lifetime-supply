@@ -915,3 +915,15 @@ button.ltw-wk-row:hover{background:var(--ltw-hover)}
   .ltw-send-src .ltw-chip{height:34px}
   .ltw-field select{height:40px;background-position:calc(100% - 13px) 18px,calc(100% - 9px) 18px}
 }
+/* 17 Dec · class two's 16 modules (its row on mentorship opened nothing): a list to read, numbered the portal's way */
+.ltw-psy{margin-top:14px}
+.ltw-psy .ltw-row:hover>span:first-child{text-decoration:none}
+.ltw-psy-n{display:inline-block;min-width:28px;font-variant-numeric:tabular-nums}
+/* 17 Dec · touch screens: a resting window lets a swipe move the page; a tap wakes it (the script's last block) */
+.ltw-rest .ltw-scroll,.ltw-rest .ltw-side,.ltw-rest .ltw-nav,.ltw-rest .ltw-drawer-in,.ltw-rest .ltw-pal-list{overflow-y:hidden}
+/* 17 Dec · a hidden name read as a grey bar still loading. It is now words blurred past reading, in the same box and place */
+.ltw-blur{position:relative;background:none;opacity:1;border-radius:0;filter:blur(4px)}
+.ltw-blur::before{content:"mwnra hqkte bmnowd tlhrk wvmnea qhkt mwnra hqkte bmnowd";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);overflow:hidden;white-space:nowrap;line-height:1;font-size:max(1em,11px);font-weight:700;color:var(--ltw-ink2);opacity:.85}
+.ltw-blur-2{opacity:.6}
+.ltw-cls-cap .ltw-blur{background:none}
+.ltw-cls-cap .ltw-blur::before{color:#fff;opacity:.85}
