@@ -190,7 +190,7 @@ const MB = 'lib/member-board-words.ts', mb = lit(MB, 'WORDS');
 more.mine = { title: mb.title, dek: mb.dek, add: mb.add, import: mb.import, addSave: mb.addSave, close: mb.close, emptyTitle: mb.emptyTitle, emptyLine: mb.emptyLine,
   emptyGo: mb.emptyGo, added: mb.added, addedAgo: mb.addedAgo, label: mb.label, status: mb.status, rows: t(MB, 'rowCount: (n: number) => `${n} of 500 rows`', 'of 500 rows') };
 const PK = 'lib/community-picks-words.ts', pk = lit(PK, 'PICK_WORDS');
-more.pick = { heading: pk.heading, line: pk.line, noPick: pk.noPick, yourBeat: pk.yourBeat, back: pk.back, backed: pk.backed, takeBack: pk.takeBack,
+more.pick = { heading: pk.heading, line: pk.line, noPick: pk.noPick, tie: pk.tie, yourBeat: pk.yourBeat, back: pk.back, backed: pk.backed, takeBack: pk.takeBack,
   beatBy: t(PK, 'beatBy: (name: string) => `${name}’s beat`', '’s beat'), backers: t(PK, 'backers: (n: number) => `${n} backing it`', 'backing it') };
 const OP = 'lib/own-projects.ts', op = lit(OP, 'OWN_PROJECT_WORDS');
 more.own = { jump: t('app/(portal)/submissions/page.tsx', 'log your own projects too'), heading: op.heading, empty: op.empty, add: op.add, edit: op.edit, name: op.name, madeWith: op.madeWith,

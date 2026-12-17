@@ -778,6 +778,14 @@ button.ltw-wk-row:hover{background:var(--ltw-hover)}
 .ltw-check{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:12.5px}
 .ltw-check input{margin-top:2px;accent-color:#111}
 .ltw .ltw-ink{color:var(--ltw-ink);font-size:13px}
+/* the room's pick on an artist's page, and the press under each beat in its a&r */
+.ltw-cb-pick{margin-top:14px;padding:12px 14px}
+.ltw-cb-pickrow{padding:8px 0 2px;border-top:1px solid var(--ltw-line);margin-top:8px}
+.ltw-cb-pickrow p:first-child{display:flex;align-items:center;font-size:13px;font-weight:500}
+.ltw-cb-pickrow p+p{font-size:12px;margin-top:2px}
+.ltw-cb-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:6px;font-size:12px}
+.ltw .ltw-cb-links .ltw-link{font-size:12px;text-decoration:underline;text-underline-offset:2px}
+.ltw-cb-beat b{display:flex;align-items:center}
 /* the weekly flip (the portal's /vault/flip): the title in the middle, then the week's sounds beside your flip, each under a line */
 .ltw-fl-head{text-align:center;max-width:520px;margin:4px auto 0}
 .ltw-fl-head .ltw-sub{margin-top:6px}
