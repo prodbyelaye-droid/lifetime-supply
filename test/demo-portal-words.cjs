@@ -194,7 +194,7 @@ more.pick = { heading: pk.heading, line: pk.line, noPick: pk.noPick, tie: pk.tie
   beatBy: t(PK, 'beatBy: (name: string) => `${name}’s beat`', '’s beat'), backers: t(PK, 'backers: (n: number) => `${n} backing it`', 'backing it') };
 const OP = 'lib/own-projects.ts', op = lit(OP, 'OWN_PROJECT_WORDS');
 more.own = { jump: t('app/(portal)/submissions/page.tsx', 'log your own projects too'), heading: op.heading, empty: op.empty, add: op.add, edit: op.edit, name: op.name, madeWith: op.madeWith,
-  link: op.link, linkPh: t('app/(portal)/submissions/own-projects.tsx', 'placeholder="https://…"', 'https://…'), date: op.date, save: op.save, cancel: op.cancel, with: op.with, noName: op.noName };
+  link: op.link, linkPh: t('app/(portal)/submissions/own-projects.tsx', 'placeholder="https://…"', 'https://…'), date: op.date, save: op.save, cancel: op.cancel, with: op.with, noName: op.noName, editTitle: op.editTitle };
 const SW = 'app/(portal)/submissions/swap-file.tsx', RV = 'lib/answer-desk-revision.ts';
 more.swap = { open: t(SW, '>swap in a better version</button>', 'swap in a better version'), sources: [t(SW, "['upload', 'upload a file']", 'upload a file'), t(SW, "['link', 'paste a link']", 'paste a link')],
   drop: t(SW, "'drop your file here or tap to choose'", 'drop your file here or tap to choose'), kinds: t(SW, "{allowZip ? 'wav, mp3 or zip' : 'wav or mp3'}, up to 100 mb.", 'wav, mp3 or zip, up to 100 mb.'),
@@ -202,6 +202,7 @@ more.swap = { open: t(SW, '>swap in a better version</button>', 'swap in a bette
   replaced: t('app/(portal)/submissions/page.tsx', 'data-swap-replaced="">replaced {', 'replaced'), kept: t('app/(portal)/submissions/page.tsx', '}, the first one is kept</p>', 'the first one is kept'),
   stems: t('app/(portal)/submissions/page.tsx', '<span className="vs-meta vs-file-note">stems</span>', 'stems'),
   send: t(RV, 'sendVersion = (v: number) => `send v${v}`', 'send v'), sent: t(RV, '`v${v} sent${date ? ` ${date}` : ""}`', 'sent'), of: t(RV, 'versionLabel = (label: { v: number; of: number }) => `v${label.v} of #${label.of}`', 'of'),
+  linkLabel: t(SW, "hop('file link')", 'file link'), typeZip: q('lib/submission-swap-sheet.ts', 'choose an mp3, wav or zip file.'),
   now: t('lib/answer-desk-after-send.ts', 'AFTER_NOW = "now"', 'now'), queue: t('lib/answer-desk-after-send.ts', 'New: { a: "it’s in the queue."', 'it’s in the queue.') };
 const DK = 'app/admin/packs/desk.tsx';
 more.packs = { title: t(DK, '<h1 className="display text-3xl">packs</h1>', 'packs'), line: q(DK, 'make a pack and give each recipient their own link.'),

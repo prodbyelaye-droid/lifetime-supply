@@ -778,6 +778,24 @@ button.ltw-wk-row:hover{background:var(--ltw-hover)}
 .ltw-check{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:12.5px}
 .ltw-check input{margin-top:2px;accent-color:#111}
 .ltw .ltw-ink{color:var(--ltw-ink);font-size:13px}
+/* submissions: update your send (swap in a better version, send v2), and your own projects under the sends */
+.ltw-own-jump{margin-top:8px;font-size:12.5px}
+.ltw .ltw-own-jump .ltw-link{color:var(--ltw-dim);text-decoration:underline;text-underline-offset:3px}
+.ltw-swap-open{margin:2px 0 12px}
+.ltw-swap{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px;padding:12px;border:1px solid var(--ltw-line);border-radius:12px}
+.ltw-swap .ltw-btns{margin-top:2px}
+.ltw-swap-done{font-size:12px;margin:-4px 0 10px}
+.ltw-after{margin-top:12px;font-size:12.5px}
+.ltw .ltw-after .ltw-link{text-decoration:underline;text-underline-offset:3px}
+.ltw-own{margin-top:14px;padding:14px 16px}
+.ltw-own-h{font-size:15px;font-weight:600;margin-bottom:8px}
+.ltw-own-list{list-style:none;margin:0;padding:0}
+.ltw-own-list li{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--ltw-line)}
+.ltw-own-list li>div{min-width:0}
+.ltw-own-list p+p{font-size:12px;margin-top:2px}
+.ltw .ltw-own-list .ltw-link{font-size:12px;text-decoration:underline;text-underline-offset:2px;flex:none}
+.ltw-own-add{margin-top:10px}
+.ltw-own-form{margin-top:12px}
 /* the room's pick on an artist's page, and the press under each beat in its a&r */
 .ltw-cb-pick{margin-top:14px;padding:12px 14px}
 .ltw-cb-pickrow{padding:8px 0 2px;border-top:1px solid var(--ltw-line);margin-top:8px}
