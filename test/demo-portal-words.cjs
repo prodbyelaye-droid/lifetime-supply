@@ -111,6 +111,8 @@ const more = {
       // 17 Dec: the portal's line now has a zip-on branch (stems); the zip-off words are still its own, word for word
       kinds: t(SF, ': "mp3 or wav"}, ', 'mp3 or wav') + ', ' + t(SF, '`up to ${MAX_SUBMISSION_FILES} files, 100 mb each.`', 'up to ' + max + ' files, 100 mb each.'),
       max,
+      // a v2 is one file: the portal leaves "up to 5 files" out
+      revKinds: t(SF, ': "mp3 or wav"}, ', 'mp3 or wav') + ', ' + t(SF, '{revisionOf ? "up to 100 mb." :', 'up to 100 mb.'),
       wrongKind: t(SF, ': "choose an mp3 or wav file.";', 'choose an mp3 or wav file.'),
       ready: t(SF, '</span> ready to submit</p>', 'ready to submit'),
       another: t(SF, '>choose another file</button>', 'choose another file'),
@@ -202,6 +204,7 @@ more.swap = { open: t(SW, '>swap in a better version</button>', 'swap in a bette
   replaced: t('app/(portal)/submissions/page.tsx', 'data-swap-replaced="">replaced {', 'replaced'), kept: t('app/(portal)/submissions/page.tsx', '}, the first one is kept</p>', 'the first one is kept'),
   stems: t('app/(portal)/submissions/page.tsx', '<span className="vs-meta vs-file-note">stems</span>', 'stems'),
   send: t(RV, 'sendVersion = (v: number) => `send v${v}`', 'send v'), sent: t(RV, '`v${v} sent${date ? ` ${date}` : ""}`', 'sent'), of: t(RV, 'versionLabel = (label: { v: number; of: number }) => `v${label.v} of #${label.of}`', 'of'),
+  sending: t(RV, 'revisionLine = (no: number, v = 2, date: string | null = null) => `sending v${v} of #${no}${date ? `, ${date}` : ""}`', ['sending v', ' of #']),
   linkLabel: t(SW, "hop('file link')", 'file link'), typeZip: q('lib/submission-swap-sheet.ts', 'choose an mp3, wav or zip file.'),
   now: t('lib/answer-desk-after-send.ts', 'AFTER_NOW = "now"', 'now'), queue: t('lib/answer-desk-after-send.ts', 'New: { a: "it’s in the queue."', 'it’s in the queue.') };
 const DK = 'app/admin/packs/desk.tsx';

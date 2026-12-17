@@ -792,6 +792,7 @@ button.ltw-wk-row:hover{background:var(--ltw-hover)}
 .ltw-ct-row .ltw-tag,.ltw-ix-st{height:21px;padding:0 8px;border-radius:99px;border-color:var(--ltw-line);color:var(--ltw-ink2)}
 .ltw-ct-row .ltw-ct-st.is-closed{background:var(--ltw-ink);border-color:var(--ltw-ink);color:var(--ltw-panel)}
 .ltw-ct-none{padding:12px 0}
+.ltw-rev{margin-top:10px;font-size:12.5px;font-weight:500}
 .ltw-ct-acts{margin-top:12px}
 .ltw-ix-form{margin-top:var(--ltw-step);padding:14px 16px;max-width:600px}
 .ltw-ix-row{display:flex;gap:8px;align-items:center}
