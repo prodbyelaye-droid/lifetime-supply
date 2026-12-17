@@ -778,6 +778,20 @@ button.ltw-wk-row:hover{background:var(--ltw-hover)}
 .ltw-check{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:12.5px}
 .ltw-check input{margin-top:2px;accent-color:#111}
 .ltw .ltw-ink{color:var(--ltw-ink);font-size:13px}
+/* the rest of your day: left from earlier (folded), plan tomorrow, weekly aims, my day type */
+.ltw-left{margin-top:14px}
+.ltw .ltw-left-fold{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:inherit}
+.ltw-left-fold .ltw-ic{width:12px;height:12px;transform:rotate(90deg);transition:transform .15s}
+.ltw-left-fold[aria-expanded="true"] .ltw-ic{transform:rotate(-90deg)}
+.ltw-left-list{list-style:none;margin:6px 0 0;padding:0}
+.ltw-left-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--ltw-line);font-size:13px}
+.ltw-left-list p+p{font-size:11.5px;margin-top:1px}
+.ltw-left-list li:first-child{border-top:0}
+.ltw-left-acts{display:flex;flex-wrap:wrap;gap:4px 10px;flex:none}
+.ltw .ltw-left-acts .ltw-link{font-size:12px;text-decoration:underline;text-underline-offset:2px}
+.ltw-aims-week{font-size:12px;margin-top:-4px}
+.ltw-dtype{list-style:none;margin:8px 0 0;padding:0}
+.ltw-dtype li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--ltw-line);font-size:13px}
 /* a class video: the frame, its bar (play, the chapters' marks, the time, captions), then chapters | transcript */
 .ltw-cls-kick{margin-top:6px;font-size:12px}
 .ltw-cls-player{margin-top:14px;border-radius:12px;overflow:hidden;background:#0c0d10;max-width:560px}

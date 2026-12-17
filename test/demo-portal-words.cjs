@@ -244,6 +244,7 @@ more.rest = { left: t(YD + 'day-leftovers.tsx', '>left from earlier <span', 'lef
   done: t(YD + 'day-leftovers.tsx', 'onClick={() => onDone(t)}>done</button>', 'done'), drop: t(YD + 'day-leftovers.tsx', 'onClick={() => onDrop(t)}>drop</button>', 'drop'),
   tomorrow: t(YD + 'planner.tsx', '<Icon name="week" /></span>\n      plan tomorrow\n', 'plan tomorrow'), plan: t(YD + 'day-planner.tsx', 'title={`plan ${longDay(day)}`}', 'plan'),
   aims: t(YD + 'planning/tools.tsx', 'title="weekly aims"', 'weekly aims'), addAim: t(YD + 'planning/tools.tsx', '<AddRow text="add an aim"', 'add an aim'),
+  weekOf: t(YD + 'planning/tools.tsx', 'yd-pt-week">week of {', 'week of'), addBlock: t(YD + 'planning/tools.tsx', 'text="add a block"', 'add a block'),
   dayType: t(YD + 'planning/tools.tsx', '<Head title="my day type" />', 'my day type'), dayTypeLine: t(YD + 'planning/tools.tsx', 'the blocks your usual day runs in.') };
 if (missing.length) { console.error('NOT IN THE PORTAL, word for word:\n' + missing.join('\n')); process.exit(2); }
 
