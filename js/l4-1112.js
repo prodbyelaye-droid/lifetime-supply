@@ -60,5 +60,18 @@
   }
   var PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6c0 .4.4.6.7.4l7.4-4.8c.3-.2.3-.6 0-.8L5.7 2.8c-.3-.2-.7 0-.7.4z"/></svg>';
   var PAUSE = '<svg viewBox="0 0 18 18" aria-hidden="true"><rect x="4" y="3" width="3.5" height="12" rx="1"/><rect x="10.5" y="3" width="3.5" height="12" rx="1"/></svg>';
-  if (window.SC) boot(); else { var s = document.createElement('script'); s.src = 'https://w.soundcloud.com/player/api.js'; s.onload = boot; document.head.appendChild(s); }
+  // 17 Dec: each player is about 1.2 MB of soundcloud's code, and all three came with the page, ahead of the words and the demo on a phone.
+  // Now the first one starts once the page has loaded (or as the kits come near, if that is sooner) and the other two follow it, so they
+  // reuse its download. The rows and the buttons are the same; nothing plays until a play is pressed.
+  var frames = kits.map(function (k) { return k.querySelector('iframe.l4-sc'); }).filter(Boolean), started = false;
+  function source(f) { var u = f.getAttribute('data-src'); if (u && !f.getAttribute('src')) f.setAttribute('src', u); }
+  function rest() { if (rest.done) return; rest.done = true; frames.slice(1).forEach(source); if (window.SC) boot(); else { var s = document.createElement('script'); s.src = 'https://w.soundcloud.com/player/api.js'; s.onload = boot; document.head.appendChild(s); } }
+  function start() {
+    if (started) return; started = true;
+    if (!frames.length) return rest();
+    frames[0].addEventListener('load', rest, {once: true}); setTimeout(rest, 8000); source(frames[0]);
+  }
+  var hear = document.getElementById('hear');
+  if (hear && 'IntersectionObserver' in window) { var near = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { near.disconnect(); start(); } }, {rootMargin: '150% 0px'}); near.observe(hear); }
+  if (document.readyState === 'complete') setTimeout(start, 2500); else window.addEventListener('load', function () { setTimeout(start, 2500); }, {once: true});
 })();
