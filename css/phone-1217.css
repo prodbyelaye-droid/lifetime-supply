@@ -1,9 +1,12 @@
 /* 17 Dec · the page on a phone, as a lead opens it from a story. Phone widths only: the desk view is untouched.
    1 · the two far-down skies (the price band, the closing sky) are the same pictures; on a phone they wait until the page has
        loaded or they come near (index.html, the sky-wait script in <head>), so they do not hold up the words and the demo.
-   2 · the kit play buttons keep their 34 px look and get a 44 px thumb area. */
+   2 · the kit play buttons keep their 34 px look and get a 44 px thumb area.
+   3 · the line above the demo: "click around." in the page's black and bold, the rest of the line in the hero's grey. Same words. */
 @media (max-width:700px){
   html.sky-wait .l8-band,html.sky-wait #close.ls-close .lsc-sky{background-image:none!important}
   #hear .l4-play{position:relative}
   #hear .l4-play::after{content:"";position:absolute;inset:-5px;border-radius:999px}
+  html body .opening>.portal-cue{color:#666!important}
+  html body .opening>.portal-cue .portal-cue-go{color:var(--rd-ink,#111);font-weight:600}
 }
