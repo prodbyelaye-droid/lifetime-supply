@@ -263,6 +263,14 @@ more.rest = { left: t(YD + 'day-leftovers.tsx', '>left from earlier <span', 'lef
   aims: t(YD + 'planning/tools.tsx', 'title="weekly aims"', 'weekly aims'), addAim: t(YD + 'planning/tools.tsx', '<AddRow text="add an aim"', 'add an aim'),
   min: t(YD + 'planning/tools.tsx', '<span className="ydb-mt">{r.minutes} min</span>', 'min'),
   weekOf: t(YD + 'planning/tools.tsx', 'yd-pt-week">week of {', 'week of'), addBlock: t(YD + 'planning/tools.tsx', 'text="add a block"', 'add a block'),
+  movable: t(YD + 'planning/tools.tsx', '<Head title="movable habits" />', 'movable habits'),
+  movableLine: t(YD + 'planning/tools.tsx', 'a movable habit is placed inside its window, around booked time.'),
+  addMovable: t(YD + 'planning/tools.tsx', 'text="add movable habit"', 'add movable habit'),
+  between: t(YD + 'planning/tools.tsx', '{h.minutes} min · between {h.start} and {h.end}', ['between', 'and']),
+  booked: t(YD + 'planning/tools.tsx', '"plan around what’s booked"}', 'plan around what’s booked'),
+  bookedLine: t(YD + 'planning/tools.tsx', 'connect your calendar from google, outlook or icloud and your day is') + ' ' +
+    t(YD + 'planning/tools.tsx', 'planned around the time already booked. only event names and busy') + ' ' + t(YD + 'planning/tools.tsx', 'times are read.'),
+  readBooked: t(YD + 'planning/tools.tsx', '<AddRow text="read booked times from a calendar"', 'read booked times from a calendar'),
   dayType: t(YD + 'planning/tools.tsx', '<Head title="my day type" />', 'my day type'), dayTypeLine: t(YD + 'planning/tools.tsx', 'the blocks your usual day runs in.') };
 if (missing.length) { console.error('NOT IN THE PORTAL, word for word:\n' + missing.join('\n')); process.exit(2); }
 
