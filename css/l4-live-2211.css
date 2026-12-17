@@ -778,6 +778,33 @@ button.ltw-wk-row:hover{background:var(--ltw-hover)}
 .ltw-check{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:12.5px}
 .ltw-check input{margin-top:2px;accent-color:#111}
 .ltw .ltw-ink{color:var(--ltw-ink);font-size:13px}
+/* a class video: the frame, its bar (play, the chapters' marks, the time, captions), then chapters | transcript */
+.ltw-cls-kick{margin-top:6px;font-size:12px}
+.ltw-cls-player{margin-top:14px;border-radius:12px;overflow:hidden;background:#0c0d10;max-width:560px}
+.ltw-cls-frame{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 40%,#23262d,#0c0d10)}
+.ltw .ltw-cls-big{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);color:#111}
+.ltw-cls-big .ltw-ic{width:20px;height:20px}
+.ltw-cls-cap{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center}
+.ltw-cls-cap .ltw-blur{background:rgba(255,255,255,.55)}
+.ltw-cls-bar{display:flex;align-items:center;gap:10px;padding:8px 10px;color:#eef0f3;font-size:11.5px}
+.ltw .ltw-cls-ctl{color:#eef0f3}
+.ltw-cls-scrub{position:relative;flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
+.ltw-cls-fill{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:#fff}
+.ltw-cls-scrub i{position:absolute;top:-1px;width:2px;height:6px;background:rgba(12,13,16,.9)}
+.ltw-cls-time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ltw .ltw-cls-cc{padding:2px 6px;border-radius:4px;border:1px solid rgba(255,255,255,.4);color:#eef0f3;font-size:10.5px;font-weight:600;text-transform:uppercase}
+.ltw .ltw-cls-cc.is-on{background:#eef0f3;color:#111}
+.ltw-cls-tabs{display:flex;gap:6px;margin-top:14px}
+.ltw-cls-ch{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),auto);column-gap:18px;max-width:720px}
+.ltw .ltw-cls-row{display:flex;gap:10px;width:100%;padding:7px 8px;border-radius:8px;text-align:left;font-size:12.5px}
+.ltw .ltw-cls-row:hover{background:var(--ltw-chip)}
+.ltw .ltw-cls-row[aria-current="true"]{background:var(--ltw-chip);font-weight:600}
+.ltw-cls-row .ltw-dim{flex:none;width:36px;font-variant-numeric:tabular-nums}
+.ltw-cls-tr{margin-top:10px;max-width:720px}
+.ltw-cls-line{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--ltw-line);font-size:12.5px}
+.ltw .ltw-cls-line .ltw-link{flex:none;width:36px;font-variant-numeric:tabular-nums;text-decoration:underline;text-underline-offset:2px}
+.ltw-cls-line p{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ltw-cls-line .ltw-blur{max-width:100%}
 /* submissions: update your send (swap in a better version, send v2), and your own projects under the sends */
 .ltw-own-jump{margin-top:8px;font-size:12.5px}
 .ltw .ltw-own-jump .ltw-link{color:var(--ltw-dim);text-decoration:underline;text-underline-offset:3px}
@@ -831,6 +858,7 @@ button.ltw-wk-row:hover{background:var(--ltw-hover)}
 .ltw-rm-flip{margin-top:12px;font-size:12px}
 @container ltw (max-width:600px){
   .ltw-fl-cols{grid-template-columns:minmax(0,1fr)}
+  .ltw-cls-ch{grid-auto-flow:row;grid-template-rows:none}
   .ltw-pk-cols{grid-template-columns:minmax(0,1fr)}
   .ltw-mine-acts{flex-wrap:wrap}
   .ltw-side{display:none} /* the one menu's flex box above would bring it back; a phone has the drawer */

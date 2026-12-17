@@ -234,7 +234,7 @@ const PB = JSON.parse(src('data/mentorship/producer-blueprint.json')), CH = JSON
 const mod2 = PB.modules.find((m) => m.n === 2), cap2 = JSON.parse(src('data/mentorship/captions.json'))['mentorship/producer-blueprint/02-build-your-network.mp4'] || '';
 const ends = [...cap2.matchAll(/--> (\d\d):(\d\d):(\d\d)\./g)].map((m) => +m[1] * 3600 + +m[2] * 60 + +m[3]);
 const MP = 'components/mentorship/module-player.tsx';
-more.cls = { chapters: (CH['producer-blueprint'] && CH['producer-blueprint']['2'] || []).map((c) => ({at: c.at, title: (mod2.sections.find((s) => s.id === c.section) || {}).title})).filter((c) => c.title),
+more.cls = { title: mod2.headline + '.', chapters: (CH['producer-blueprint'] && CH['producer-blueprint']['2'] || []).map((c) => ({at: c.at, title: (mod2.sections.find((s) => s.id === c.section) || {}).title})).filter((c) => c.title),
   length: ends.length ? ends[ends.length - 1] : 0, tabs: [t(MP, '["chapters"] as const', 'chapters'), t(MP, '["transcript"] as const', 'transcript')], captions: t(MP, 'aria-label="captions"', 'captions'),
   search: t('components/mentorship/caption-transcript.tsx', 'placeholder="search this module’s transcript"', 'search this module’s transcript') };
 if (!more.cls.chapters.length || !more.cls.length) missing.push('data/mentorship · chapters or captions for producer-blueprint 2');
