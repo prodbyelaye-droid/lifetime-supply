@@ -1037,10 +1037,10 @@
   }
   function cbBeatNote(r, b) {
     var P = M.pick;
-    return '<div class="ltw-note ltw-cb-beat"><b>' + cbMember(b.m) + '</b><p>' + blurPx(b.w, W.hidden) + '</p><p class="ltw-cb-links">' + demoLink(PORTAL.boards.beat + ' ↗') +
+    return '<div class="ltw-cb-beat"><b>' + cbMember(b.m) + '</b><div>' + blurPx(b.w, W.hidden) + '</div><div class="ltw-cb-links">' + demoLink(PORTAL.boards.beat + ' ↗') +
       (b.me ? '<span class="ltw-dim">' + esc(P.backed) + '</span><button type="button" class="ltw-link" data-cbunback="' + r.id + '">' + esc(P.takeBack) + '</button>'
         : '<button type="button" class="ltw-link" data-cbback="' + r.id + ':' + b.k + '">' + esc(P.back) + '</button>') +
-      '<span class="ltw-dim">' + esc(b.backers + ' ' + P.backers) + '</span></p></div>';
+      '<span class="ltw-dim">' + esc(b.backers + ' ' + P.backers) + '</span></div></div>';
   }
   function pBoardsArtist() {
     var B = PORTAL.boards, r = cbRow(S.cbArtist), notes = S.cbNotes[r.id] || [];
