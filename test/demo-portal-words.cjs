@@ -165,6 +165,8 @@ const menu = {
   groups: seg('const groups: OneMenuGroup[] = [', '// the guide hold').split('{ title: W.groups.').slice(1)
     .map((part) => ({title: omWords.groups?.[/^\w+/.exec(part)[0]], lines: linesOf(part)})),
   foot: linesOf(seg('foot: held([', 'account:')),
+  // the one card the tools home renames under the menu (lib/tools-menu.ts toolCards oneName: "your progress" is "your path")
+  rename: { path: t('lib/tools-menu.ts', 'const oneName: Record<string, string> = one ? { path: ONE_MENU_WORDS.lines.path } : {};', omWords.lines?.path) },
 };
 if (menu.groups.some((g) => typeof g.title !== 'string' || !g.lines.length) || menu.top.length < 2 || menu.foot.length < 2) missing.push(OM + ' · the menu did not read whole');
 const WC = 'lib/week-copy.ts', week = lit(WC, 'WEEK_COPY');

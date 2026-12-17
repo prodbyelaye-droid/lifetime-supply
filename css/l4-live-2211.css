@@ -459,9 +459,17 @@ html[data-motion-paused] .ltw *,html[data-motion-paused] .ltw *::before,html[dat
 .ltw .ltw-knob{fill:var(--ltw-bg)}
 .ltw-navi.is-on .ltw-knob{fill:#16171a}
 .ltw[data-theme="dark"] .ltw-navi.is-on .ltw-knob{fill:#f1f1f2}
-.ltw-navi-soon{color:var(--ltw-dim)}
-.ltw-navi-soon .ltw-ic{opacity:.7}
-.ltw-navi-soon.is-landed{background:var(--ltw-hover);color:var(--ltw-ink)}
+/* 17 Dec 2026: the portal's one menu (its qc1-shell.css ONE MENU). It is longer than the window: home, your day and the
+   week's work stay at its top while the rest scrolls under them, and all tools and the app have their own line over them.
+   Only the menu scrolls; the name above it stays. */
+.ltw-side,.ltw-drawer-in{display:flex;flex-direction:column;overflow:hidden}
+.ltw-side .ltw-nav,.ltw-drawer-in .ltw-nav{flex:1;min-height:0;overflow:auto;scrollbar-width:none;scroll-padding:92px 0 14px}
+.ltw-side .ltw-nav>*,.ltw-drawer-in .ltw-nav>*{flex:none}
+#portal .ltw-drawer-in .ltw-drawer-x{position:absolute;top:10px;right:8px;z-index:3} /* at the name's right, as the portal's drawer (spacing-1122.css makes it relative for its hit area) */
+.ltw-nav::-webkit-scrollbar{display:none}
+.ltw-one-top{position:sticky;top:0;z-index:2;display:flex;flex-direction:column;gap:1px;padding-bottom:8px;margin-bottom:2px;border-bottom:1px solid var(--ltw-line);background:var(--ltw-bg)}
+.ltw-one-top::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 1px);height:12px;pointer-events:none;background:linear-gradient(var(--ltw-bg),transparent)}
+.ltw-one-foot{display:flex;flex-direction:column;gap:1px;margin-top:9px;padding-top:8px;border-top:1px solid var(--ltw-line)}
 .ltw-small-line{max-width:60ch}
 
 /* the tools home: the title and its line, where to start, then one card per job: the tools that are on, then his card for each one that is not */
@@ -501,7 +509,6 @@ html[data-motion-paused] .ltw *,html[data-motion-paused] .ltw *::before,html[dat
 .ltw-tm-feats li{position:relative;margin:0;padding:2px 0 2px 12px;list-style:none;break-inside:avoid}
 .ltw-tm-feats li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:1px;background:currentColor}
 .ltw-tm-cell.is-wide .ltw-tm-feats{columns:3;column-gap:var(--ltw-step)}
-.ltw-tm-cell.is-landed{box-shadow:1px 0 0 var(--ltw-line),0 1px 0 var(--ltw-line),inset 0 0 0 2px var(--ltw-ink)}
 .ltw-tm-steps{margin-top:calc(var(--ltw-step)*2)}
 .ltw .ltw-tm-h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
 .ltw-tm-sub{margin-top:3px;max-width:60ch;color:var(--ltw-dim)}
@@ -712,6 +719,7 @@ html[data-motion-paused] .ltw *,html[data-motion-paused] .ltw *::before,html[dat
 .ltw-send .ltw-submit.is-sending{min-width:150px}
 .ltw-send-foot{margin-top:10px;font-size:11.5px;line-height:1.45}
 @container ltw (max-width:600px){
+  .ltw-drawer-in .ltw-nav{scroll-padding-top:118px}
   .ltw-send-src .ltw-chip{height:34px}
   .ltw-field select{height:40px;background-position:calc(100% - 13px) 18px,calc(100% - 9px) 18px}
 }
