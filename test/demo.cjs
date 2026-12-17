@@ -1,10 +1,11 @@
 /* The click-around portal window on the sales page (js/l4-live-2211.js, css/l4-live-2211.css), as brought up to the
- * portal of Sun 6 Dec 2026: the side menu, the tools page with its own menu and his "POLISHING. COMING ASAP. BUG FIXES"
- * cards, community boards.
- * It checks: the two side menus line by line · every one of the 36 concepts is on the tools home, word for word as the
- * script's PORTAL block holds it (test/demo-portal-words.cjs --check proves that block against the portal's files) ·
- * his card carries no link · every "open" lands on a page · a quiet "polishing" line lands on its own card · adding an
- * artist works in the page · dark mode · no button in the window is a dead click · no name from the portal's pictures,
+ * portal of Thu 17 Dec 2026: the one menu, the tools page and his "POLISHING. COMING ASAP. BUG FIXES" cards, community
+ * boards, and each page added since 10 Dec under its own line.
+ * It checks: the one menu line by line, each line opening its page and lit there, its top lines kept in view · every one
+ * of the 36 concepts is on the tools home, word for word as the script's PORTAL block holds it
+ * (test/demo-portal-words.cjs --check proves that block against the portal's files) · his card carries no link · every
+ * "open" lands on a page · adding an artist works in the page · dark mode · no button in the window is a dead click · no
+ * name from the portal's pictures,
  * no artist he has produced for and no email is in the window or its files · the script cannot send anything.
  * Run: node test/demo.cjs (set PLAYWRIGHT_MODULE / PW_CHANNEL=chrome if needed; SHOTS_DIR for a picture on failure). */
 const assert = require('node:assert/strict');
@@ -20,15 +21,14 @@ const styles = fs.readFileSync('css/l4-live-2211.css', 'utf8');
 const block = source.slice(source.indexOf('var PORTAL = ') + 'var PORTAL = '.length, source.indexOf(';\n  /* PORTAL-WORDS:END */'));
 const PORTAL = JSON.parse(block);
 const SOON = 'POLISHING. COMING ASAP. BUG FIXES';
-const MAIN = ['home', 'your day', 'the board', 'briefs', 'community boards', 'submissions', 'your library', 'vault', 'kits', 'your membership', 'mentorship', 'guides', 'the tools', 'the room', 'the app', 'business'];
-// what every member has in the tools' own menu tonight (the manager's STATE file, 6 Dec 19:09, and his yes at 19:31 for
-// the sending and pack tools): only what stays in the tools
-const TOOLS_MENU = ['all pages', 'the tools', 'the right sound', 'loop renamer', 'ready to post', 'name & tag', 'beat to video', 'send it properly', 'pack check', 'what to make', 'what should i work on?', 'your first session', 'set up today', 'templates', 'see one done', 'the business side', 'rights and money sheets', 'polishing'];
-// his card for members tonight: everything not on yet
-const MUST_BE_SOON = ['pack link', 'upload scheduler', 'the phone app'];
+// the portal's one menu tonight (lib/one-menu.ts at main 47ff9bb0, read into PORTAL.menu by test/demo-portal-words.cjs):
+// the three lines kept at its top, each job's heading over its lines, then all tools and the app at its foot
+const ONE_MENU = ['home', 'your day', 'the week’s work', 'make', 'vault', 'kits', 'loop renamer', 'the board', 'briefs', 'match to the brief', 'my board', 'community boards', 'send & follow up', 'submissions', 'pack check', 'follow-ups due', 'contacts', 'sends & packs', 'post', 'name & tag', 'beat to video', 'get paid', 'business', 'learn', 'mentorship', 'guides', 'the room', 'the room', 'weekly flip', 'ideas', 'all tools', 'the app'];
+assert.deepEqual([...PORTAL.menu.top.map((l) => l.label), ...PORTAL.menu.groups.flatMap((g) => [g.title, ...g.lines.map((l) => l.label)]), ...PORTAL.menu.foot.map((l) => l.label)], ONE_MENU);
+// his card for members tonight: everything not on yet (the live tools page, 17 Dec)
+const MUST_BE_SOON = ['upload scheduler', 'the phone app'];
 const BZ_MENU = ['all pages', 'money', 'invoices', 'people', 'clients', 'contacts', 'songs', 'placements', 'splits', 'your business'];
-const MUST_BE_NOWHERE = ['the week’s work']; /* off for members and it has no concept, so no card at all (the manager, 6 Dec 20:05) */
-const MUST_BE_OPEN = ['pack check', 'sends & follow-ups', 'follow-ups due', 'the vault', 'kits', 'loop renamer', 'name & tag', 'the board', 'match to the brief', 'community boards', 'the community tab', 'your day', 'the app', 'the classes', 'business', 'the room', 'collabs & splits', 'vote on what\'s next', 'hear it over your beat', 'beat to video', 'timestamped notes', 'the weekly flip', 'the rest of your day', 'your own board', 'update your send'];
+const MUST_BE_OPEN = ['pack check', 'sends & follow-ups', 'follow-ups due', 'the vault', 'kits', 'loop renamer', 'name & tag', 'the board', 'match to the brief', 'community boards', 'the community tab', 'your day', 'the app', 'the classes', 'business', 'the room', 'collabs & splits', 'vote on what\'s next', 'hear it over your beat', 'beat to video', 'timestamped notes', 'the weekly flip', 'the rest of your day', 'your own board', 'update your send', 'pack link', 'your member page', 'the week’s work', 'your path'];
 // recording-safe: every artist and member name in the portal pictures the builder opened, the artists on this page's own
 // trusted-by strip (test/landing.cjs), and no email at all
 const SHOT_NAMES = ['test artist', 'check tester', 'ivy marlowe', 'arc & ember', 'juno vale', 'lumen', 'night drive', 'owner probe', 'sable ward', 'cold light', 'kofi', 'mara j', 'ic tester', 'check three', 'check owner'];
@@ -90,21 +90,36 @@ const server = http.createServer((req, res) => {
       const seen = [];
       const keep = async () => seen.push(await w.locator('.ltw-shell').innerText());
 
-      // 1. the portal's side menu as it is tonight
+      // 1. the portal's one menu as it is tonight: the same names in the same order; each line opens its own page and is the
+      // lit one there (business opens its own menu, as in the portal); the top lines stay at the top while the rest scrolls,
+      // and a lit line low in the menu is scrolled into view under them
       await openMenu();
-      assert.deepEqual(await text(menu + ' .ltw-nav > :is(button, p)'), MAIN);
+      assert.deepEqual(await text(menu + ' .ltw-nav :is(button, p)'), ONE_MENU);
+      assert.equal(await w.locator(menu + ' .ltw-one-top').evaluate((el) => getComputedStyle(el).position), 'sticky');
       await keep();
+      const lineIds = await w.locator(menu + ' .ltw-nav [data-line]').evaluateAll((els) => els.map((el) => [el.getAttribute('data-line'), el.textContent.trim()]));
+      assert.equal(lineIds.length, 25);
+      for (const [id, label] of lineIds) {
+        await openMenu();
+        await w.locator(menu + ' [data-line="' + id + '"]').click();
+        if (id !== 'home') assert.notEqual(await pageId(), 'home', label + ' went nowhere');
+        assert.ok((await text('.ltw-page :is(h2, .ltw-big, .ltw-h3)')).join('').length > 2, label + ' opened an empty page');
+        await openMenu();
+        const lit = await text(menu + ' .ltw-nav [aria-current="page"]');
+        assert.deepEqual(lit, [id === 'business' ? PORTAL.more.bz.menu.invoices : label], label + ' is not the lit line on its page');
+        const seen = await w.locator(menu + ' .ltw-nav').evaluate((nav) => {
+          const on = nav.querySelector('[aria-current="page"]').getBoundingClientRect(), box = nav.getBoundingClientRect(), top = nav.querySelector('.ltw-one-top');
+          return on.top >= (top && !top.contains(nav.querySelector('[aria-current="page"]')) ? top.getBoundingClientRect().bottom - 1 : box.top - 1) && on.bottom <= box.bottom + 1;
+        });
+        assert.ok(seen, 'the lit line ' + label + ' is not in view in the menu');
+        await closeMenu();
+        await home();
+      }
 
-      // 2. the tools: their own side menu, and the tools home
+      // 2. the tools home: the menu's "all tools" line
       await go('tools');
       assert.equal(await pageId(), 'tools');
-      await openMenu();
-      const lines = await text(menu + ' .ltw-nav > :is(button, p)');
-      const soonLines = await text(menu + ' .ltw-nav > .ltw-navi-soon');
-      assert.deepEqual(lines.slice(0, TOOLS_MENU.length), TOOLS_MENU);
-      assert.deepEqual(lines.slice(TOOLS_MENU.length), soonLines);
-      await closeMenu();
-      assert.equal((await text('.ltw-tm > .ltw-big'))[0], PORTAL.tools.title);
+      assert.equal((await text('.ltw-tm > .ltw-big'))[0], PORTAL.menu.foot.find((l) => l.id === 'all-tools').label);
       assert.equal((await text('.ltw-tm-lead'))[0], PORTAL.tools.lead);
       assert.deepEqual(await text('.ltw-tm-lane-h'), PORTAL.groups.map((g) => g.heading));
       const cells = await w.locator('.ltw-tm-cell').evaluateAll((els) => els.map((el) => ({
@@ -126,8 +141,6 @@ const server = http.createServer((req, res) => {
       }
       for (const name of MUST_BE_SOON) assert.equal(cells.find((x) => x.name === name).soon, true, name + ' should be his card for members tonight');
       for (const name of MUST_BE_OPEN) assert.equal(cells.find((x) => x.name === name).soon, false, name + ' should be a working tool');
-      for (const name of MUST_BE_NOWHERE) assert.equal(cells.some((x) => x.name === name), false, name + ' should show nowhere on the tools home');
-      assert.deepEqual(soonLines, cells.filter((x) => x.soon).map((x) => x.name));
       assert.equal(await w.locator('.ltw-tm a').count(), 0);
       await keep();
       // every "open" lands on a page of the demo that is not the tools home, and never leaves the sales page
@@ -144,15 +157,6 @@ const server = http.createServer((req, res) => {
         await keep();
         await home();
       }
-      // a quiet line opens nothing but its own card
-      await go('tools'); await openMenu();
-      await w.locator(menu + ' [data-card="pack-link"]').click();
-      assert.equal(await pageId(), 'tools');
-      assert.deepEqual(await text('.ltw-tm-cell.is-landed .ltw-tm-name'), ['pack link']);
-      const box = await w.locator('.ltw-tm-cell.is-landed').boundingBox(), view = await w.locator('.ltw-scroll').boundingBox();
-      assert.ok(box.y >= view.y - 1 && box.y < view.y + view.height - 40, 'the card is not in view');
-      await home();
-
       // 3. community boards: the page, adding an artist in the page, the room view
       await go('boards');
       const B = PORTAL.boards;
@@ -402,9 +406,9 @@ const server = http.createServer((req, res) => {
 
       // 5. no dead click: on every page, every button changes what the window shows
       const routes = {
-        home: [], day: ['day'], briefs: ['briefs'], subs: ['subs'], vault: ['vault'], kits: ['kits'], mentor: ['mentor'], guides: ['guides'], room: ['room'], app: ['app'],
+        home: [], day: ['day'], week: ['week'], matcher: ['matcher'], mine: ['mine'], contacts: ['contacts'], packs: ['packs'], flip: ['flip'], ideas: ['ideas'], 'tool:pack-check': ['tool:pack-check'], briefs: ['briefs'], subs: ['subs'], vault: ['vault'], kits: ['kits'], mentor: ['mentor'], guides: ['guides'], room: ['room'], app: ['app'],
         'bz-invoices': ['business'], 'bz-clients': ['business', 'bz-clients'], 'bz-contacts': ['business', 'bz-contacts'], 'bz-placements': ['business', 'bz-placements'], 'bz-splits': ['business', 'bz-splits'], 'bz-settings': ['business', 'bz-settings'],
-        tools: ['tools'], 'tool:session': ['tools', 'tool:session'], boards: ['boards'], 'boards-add': ['boards', '>boards-add'], 'boards-room': ['boards', '>boards-room'], brief: ['briefs', '>>.ltw-bcard'], 'boards-artist': ['boards', '>>.ltw-cb-card'],
+        tools: ['tools'], 'tool:session': ['tools', '>tool:session'], boards: ['boards'], 'boards-add': ['boards', '>boards-add'], 'boards-room': ['boards', '>boards-room'], brief: ['briefs', '>>.ltw-bcard'], 'boards-artist': ['boards', '>>.ltw-cb-card'],
       };
       const walk = async (steps) => {
         await home();
@@ -446,7 +450,7 @@ const server = http.createServer((req, res) => {
       assert.deepEqual(errors, []);
       await context.close();
     }
-    console.log('demo: the side menus, the tools page (36 concepts), community boards, business, your day\'s sends, the room, guides, a brief\'s send card, dark mode, every click, recording-safe: ok at 1440 and 390');
+    console.log('demo: the one menu (25 lines, each lit on its page), the tools page (36 concepts), community boards, business, your day\'s sends, the room, guides, a brief\'s send card, dark mode, every click, recording-safe: ok at 1440 and 390');
   } catch (error) {
     if (page && process.env.SHOTS_DIR) await page.screenshot({path: path.join(process.env.SHOTS_DIR, 'demo-failure.png')}).catch(() => {});
     throw error;
