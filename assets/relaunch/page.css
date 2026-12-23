@@ -98,7 +98,7 @@ h2{font-size:calc(var(--u)*17.7);padding:0 var(--m);letter-spacing:-.066em;line-
 .big{display:block;letter-spacing:-.075em;line-height:.76}
 .sounds{background:var(--orange) url(grain.png);padding-bottom:0}
 .sounds .ink{left:-9%;top:-60px;width:92%;background:#b8330f}
-.sounds .big{position:relative;font-size:calc(var(--u)*31.5);padding-left:9px}.sounds h2{position:relative;font-size:calc(var(--u)*12.6);margin-top:.16em;white-space:nowrap}.sounds .lead{position:relative}
+.sounds .big{position:relative;font-size:calc(var(--u)*31.5);padding-left:9px}.sounds h2{position:relative;font-size:calc(var(--u)*12.6);margin-top:.3em;white-space:nowrap}.sounds .lead{position:relative;margin:-4px 0 -3px}
 .kits{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:16px;list-style:none}.kits li{position:relative}.kits img{width:100%;height:auto;max-width:none}
 .kits .nm{position:absolute;left:0;bottom:0;background:var(--night);font:400 min(14.5px,3.7vw)/1 Supply,sans-serif;letter-spacing:-.05em;padding:6px 7px 7px 8px;white-space:nowrap}
 .kits button{position:absolute;inset:0;width:100%;border:0;background:none;color:var(--night);cursor:pointer;-webkit-tap-highlight-color:transparent}.kits button svg{position:absolute;right:0;bottom:0;width:46px;height:46px;padding:14px;background:var(--cream);fill:currentColor}.kits button:active svg,.kits .on button svg{background:var(--cobalt);color:var(--cream)}
