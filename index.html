@@ -50,6 +50,51 @@
 </div>
 </header>
 
+<!-- the board: open a brief, pick a loop, send it -->
+<section class="board" id="board">
+<h2>this is<br>the board.<br>open one.</h2>
+<div class="portal" data-demo data-step="1">
+<p class="ph"><b>the board.</b><i>example briefs</i></p>
+<ol class="briefs">
+<li><button type="button" class="bf"><span class="t"><b>r&amp;b</b><i>closes friday</i></span><span class="x">slow, late night. 60 to 75 bpm. guitar or rhodes, lots of room for the vocal.</span><span class="f"><em class="urgent">urgent</em><i>2 references</i></span></button></li>
+<li><button type="button" class="bf"><span class="t"><b>drill</b><i>2 days ago</i></span><span class="x">sliding 808s, choir or strings on top. 140 to 144.</span><span class="f"><em class="hot">hot</em><i>2 references</i></span></button></li>
+<li><button type="button" class="bf"><span class="t"><b>hip-hop</b><i>4 hrs ago</i></span><span class="x">soul chop, dusty drums. leave space in the middle.</span><span class="f"><em class="hot">hot</em><i>2 references</i></span></button></li>
+<li><button type="button" class="bf"><span class="t"><b>pop</b><i>yesterday</i></span><span class="x">clean electric guitar, something you could hum after one listen.</span><span class="f"><em class="warm">warm</em><i>2 references</i></span></button></li>
+</ol>
+<p class="more">the real one has <span data-briefs>230+</span>. every one names the artist once you're in.</p>
+<div class="pick" hidden>
+<p>pick something to send.</p>
+<button type="button" class="fl loop"><b>your loop</b><svg class="wave" aria-hidden="true"><use href="#wave-loop"/></svg></button>
+<button type="button" class="fl drums"><b>your drums</b><svg class="wave" aria-hidden="true"><use href="#wave-drums"/></svg></button>
+<button type="button" class="fl beat"><b>your beat</b><svg class="wave" aria-hidden="true"><use href="#wave-beat"/></svg></button>
+<button type="button" class="btn go" disabled>send it</button>
+</div>
+<div class="track" hidden>
+<ol><li><b>new</b><i>it's in. you get a receipt.</i></li><li><b>in review</b><i>i go through them myself.</i></li><li><b>sent to artist</b><i>it fits, so i send it on.</i></li><li><b>placed</b><i>nobody can promise you this one.</i></li></ol>
+<div class="fly" aria-hidden="true"><img class="w1" src="/assets/relaunch/wing.webp" alt="" loading="lazy"><img class="w2" src="/assets/relaunch/wing.webp" alt="" loading="lazy"><svg class="wave"><use href="#wave-loop"/></svg></div>
+<p class="end">that's an example, sped up. every send you make goes down this list, so you always know where it's at.</p>
+<p class="btns"><a class="btn buy" href="{{link_lifetime}}" data-ev="buy lifetime">get in for {{price}}</a><button type="button" class="btn again">open another</button></p>
+<p class="live" aria-live="polite"></p>
+</div>
+</div>
+</section>
+
+<!-- who's behind it. the voice note shows itself once assets/voice/elaye.m4a exists -->
+<section class="him" id="elaye">
+<div class="me">
+<picture><source media="(min-width:900px)" srcset="/assets/relaunch/elaye-w.webp"><img class="por" src="/assets/relaunch/elaye-p.webp" alt="elaye looking out over a city at dusk" width="1080" height="1350" loading="lazy"></picture>
+<h2>i originally<br>built this<br>for myself.</h2>
+<p class="say">i'm elaye. i make records from a bedroom in rural australia. this started as a dropbox folder of my samples and my notes on the artists i was sending to. now my day starts and ends in it.</p>
+<div class="voice" data-voice="/assets/voice/elaye.m4a" hidden><button type="button" aria-label="play the voice note"><svg class="b1" viewBox="0 0 24 24"><path d="M4 1l19 11L4 23z"/></svg><svg class="b2" viewBox="0 0 24 24"><path d="M3 1h7v22H3zM14 1h7v22h-7z"/></svg></button><b>hear it from me</b><span class="bar"><svg class="wave" aria-hidden="true"><use href="#wave-loop"/></svg><svg class="wave f" aria-hidden="true"><use href="#wave-loop"/></svg></span></div>
+</div>
+<div class="who">
+<p>i've made records for these 33.</p>
+<div class="six"><img src="/assets/relaunch/artists-six.webp" alt="" width="816" height="544" loading="lazy"><ol><li><span>lil durk</span></li><li><span>tory lanez</span></li><li><span>toosii</span></li><li><span>yung bleu</span></li><li><span>nasty c</span></li><li><span>a-reece</span></li></ol></div>
+<img src="/assets/relaunch/artists-27.webp" alt="27 more artists elaye has produced for" width="1224" height="408" loading="lazy" style="width:100%;height:auto">
+<div class="nums"><b>171 million<br>streams.</b><p>platinum in the us and australia, gold in south africa. <a href="https://muso.ai/profile/22fd6589-91b4-4c55-b5ad-da7f13e2a390" target="_blank" rel="noopener">check my credits</a>.</p></div>
+</div>
+</section>
+
 <!-- sections -->
 </body>
 </html>
