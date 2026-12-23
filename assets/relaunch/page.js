@@ -1,4 +1,4 @@
-// the page works without this file. it adds the live count, the demo, the voice note, the kit previews and the visit counts.
+// the page works without this file. it adds the brief count, the demo, the voice note, the kit previews and the visit counts.
 (() => {
 const $ = (s, r = document) => r.querySelector(s), all = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -73,7 +73,7 @@ if (voice) fetch(voice.dataset.voice, {method: 'HEAD'}).then(r => {
   a.addEventListener('timeupdate', () => { fill.style.clipPath = `inset(0 ${100 - 100 * a.currentTime / (a.duration || 1)}% 0 0)`; });
 }).catch(() => {});
 
-// the live number of briefs. if the board can't be reached, or the count is old, the page keeps the number it came with
+// the number of briefs, from the portal. if the board can't be reached, or the count is old, the page keeps the number it came with
 const spots = all('[data-briefs]'), minute = 60000;
 if (spots.length) {
   const day = new Intl.DateTimeFormat('en-CA', {timeZone: 'Australia/Sydney'}), stop = new AbortController();
