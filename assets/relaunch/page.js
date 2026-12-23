@@ -9,6 +9,14 @@ const seen = new Set();
 const count = (name, once) => { if (once && seen.has(name)) return; seen.add(name); window.va('event', {name}); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-ev]'); if (b) count(b.dataset.ev); });
 
+// press the beat on the first screen and it flies down to the board
+const hold = $('.hold');
+if (hold && !calm) hold.addEventListener('click', e => {
+  e.preventDefault(); hold.classList.add('off');
+  setTimeout(() => $('#board').scrollIntoView({behavior: 'smooth'}), 400);
+  setTimeout(() => hold.classList.remove('off'), 1600);
+});
+
 // the board demo
 const demo = $('[data-demo]');
 if (demo) {
