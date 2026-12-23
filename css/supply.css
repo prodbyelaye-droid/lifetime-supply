@@ -471,6 +471,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
   .price__end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:20px 64px;align-items:start;margin-top:56px;border-top:1.5px solid var(--line);padding-top:32px}
   .price__end .afterpay{margin:0;border:0;padding:0;max-width:none}
   .price__end .price__said{margin:0}
+  .price .btn--dm{margin-top:30px}
 }
 @media (min-width:1100px){
   .inside .part>.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 56px;align-items:start}
