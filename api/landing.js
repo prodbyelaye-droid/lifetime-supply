@@ -26,7 +26,7 @@ function words(now, o) {
     before,
     price: money(price),
     price_plain: String(price),
-    price_wide: String(String(price).length + (price > 999 ? .5 : 0)),
+    price_wide: (.979 + .486 * String(price).length + (price > 999 ? .218 : 0)).toFixed(3), // how wide "us$350" is, in letters
     price_after: money(o.lifetimeAfter),
     monthly: money(o.monthly),
     monthly_plain: String(o.monthly),
@@ -36,7 +36,7 @@ function words(now, o) {
     end_moment: moment(ends, 'new york', 'America/New_York'),
     end_sydney: moment(ends, 'sydney', 'Australia/Sydney'),
     ends_iso: new Date(ends).toISOString(),
-    red_line: before ? o.redLine : o.redLineAfter,
+    red_line: (before ? o.redLine : o.redLineAfter).replace(/\. (?=\S)/g, '. <br>'),
     link_lifetime: before ? o.lifetimeLink : o.lifetimeAfterLink,
     link_monthly: o.monthlyLink,
     link_dm: o.dmLink,

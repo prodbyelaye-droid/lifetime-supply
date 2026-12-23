@@ -85,6 +85,23 @@ const server = http.createServer((req, res) => {
     if (document.documentElement.scrollWidth > innerWidth) out.push(`the page is ${document.documentElement.scrollWidth} wide`);
     return out;
   });
+  // words that something else sits on top of, or that a box cuts off
+  const covered = page => page.evaluate(() => {
+    const out = new Set(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), range = document.createRange(), words = [];
+    for (let t; (t = walk.nextNode());) if (t.data.trim() && !t.parentElement.closest('.live, .strip, script, svg, details:not([open]) > ul')) words.push(t);
+    const paints = e => /^(img|svg|use|path|picture)$/i.test(e.tagName) || getComputedStyle(e).backgroundImage !== 'none' || !/, 0\)$/.test(getComputedStyle(e).backgroundColor);
+    for (const t of words) {
+      const el = t.parentElement;
+      range.selectNodeContents(t); if (!range.getBoundingClientRect().width) continue;
+      el.scrollIntoView({block: 'center', behavior: 'instant'});
+      for (const r of range.getClientRects()) for (const x of [r.left + 3, (r.left + r.right) / 2, r.right - 3]) {
+        const hit = document.elementFromPoint(x, (r.top + r.bottom) / 2);
+        if (hit && !el.contains(hit) && !hit.contains(el) && paints(hit)) out.add(t.data.trim());
+      }
+    }
+    window.scrollTo(0, 0);
+    return [...out];
+  });
   for (const [width, height] of [[360, 640], [390, 660], [430, 740], [768, 1024], [1440, 900]]) {
     const shots = [];
     for (const scheme of ['light', 'dark']) {
@@ -103,6 +120,7 @@ const server = http.createServer((req, res) => {
       const wide = await edges(page);
       check(!wide.length, `${width} ${scheme}: no sideways scroll, no words touching the edge${wide.length ? ': ' + wide.join(' / ') : ''}`);
       shots.push((await page.screenshot({fullPage: true})).toString('base64'));
+      if (scheme === 'light') { const under = await covered(page); check(!under.length, `${width}: every word can be read, nothing on top of it${under.length ? ': ' + under.join(' / ') : ''}`); }
       await page.context().close();
     }
     check(shots[0] === shots[1], `${width}: looks the same on a light and a dark device`);
@@ -119,12 +137,16 @@ const server = http.createServer((req, res) => {
   check(await page.$eval('.voice', e => e.hidden) !== fs.existsSync(path.join(root, 'assets/voice/elaye.m4a')), 'the voice note shows only when assets/voice/elaye.m4a exists');
   await page.context().close();
 
-  clock = ends;
-  for (const [width, height] of [[360, 640], [390, 660], [768, 1024], [1440, 900]]) {
-    const after = await open(width, height, 'light');
-    const out = await edges(after), ticket = await after.evaluate(() => { const box = s => document.querySelector(s).getBoundingClientRect(); return box('.ticket').right <= innerWidth - 8 && box('.life .amt').right <= box('.life').right - 8 && box('.month .btn').right <= box('.ticket').right; });
-    check(!out.length && ticket, `${width}: after the date the bigger price still fits${out.length ? ': ' + out.join(' / ') : ''}`);
-    await after.context().close();
+  // the widths in between, and every width again once the price has changed
+  for (const [when, sizes] of [['before', [[600, 900], [900, 1200], [1024, 768], [1280, 720], [1920, 1080]]], ['after', [[360, 640], [390, 660], [600, 900], [768, 1024], [1024, 768], [1280, 720], [1440, 900]]]]) {
+    if (when === 'after') clock = ends;
+    for (const [width, height] of sizes) {
+      const p = await open(width, height, 'light');
+      await p.evaluate(async () => { for (const i of document.images) i.loading = 'eager'; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); });
+      const wrong = [...await edges(p), ...await covered(p)];
+      check(!wrong.length, `${width} ${when} the date: everything fits and can be read${wrong.length ? ': ' + wrong.join(' / ') : ''}`);
+      await p.context().close();
+    }
   }
 
   check(!errors.length, `no script errors${errors.length ? ': ' + errors.join('; ') : ''}`);
