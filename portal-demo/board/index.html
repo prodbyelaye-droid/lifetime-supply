@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>the board, a demo · lifetime supply</title>
+<!-- The board from the portal, as a three-tap demo for the sales page: open a brief, add a loop, send it, watch it move.
+     Nothing here talks to the portal. Nothing is sent. The briefs are examples and no artist is named.
+     Theme: light unless the page that embeds it asks for ?t=dark. It never follows the visitor's device setting. -->
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  document.documentElement.setAttribute('data-theme', q.get('t') === 'dark' ? 'dark' : 'light');
+})();
+</script>
+<style>
+@font-face{font-family:"Albert Sans";src:url(/fonts/albert-sans/AlbertSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(/fonts/albert-sans/AlbertSans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(/fonts/albert-sans/AlbertSans-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--side:#f6f6f8;--fg:#121214;--mut:#6b6d76;--mut2:#8d8f98;--line:#e9eaee;--chip:#f1f2f5;--blue:#1d46ae;--blue-soft:#e6effc;--blue-dash:#7aa7e8;--on:#fff;--card:#fff;--coach:#0b0c10;--coach-fg:#f4eedd;--red:#f4562b}
+[data-theme=dark]{color-scheme:dark;--bg:#000;--side:#0b0b0d;--fg:#f3f3f4;--mut:#9a9ca6;--mut2:#7c7e88;--line:#23242a;--chip:#17181c;--blue:#3d78cf;--blue-soft:#0f1b33;--blue-dash:#31579b;--on:#fff;--card:#0b0b0d}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.4 "Albert Sans",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:10px}
+svg{display:block;flex:none}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.app{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.side{display:none}
+.main{min-width:0;min-height:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;height:50px;padding:0 16px;border-bottom:1px solid var(--line);flex:none}
+.top .here{font-weight:500;white-space:nowrap}
+.top .slash{color:var(--mut2)}
+.top .r{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;line-height:1;color:var(--mut);background:var(--chip);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.view{position:absolute;inset:0;padding:16px 16px 14px;overflow:hidden;opacity:0;transform:translateX(14px);pointer-events:none;visibility:hidden;transition:opacity .22s ease,transform .22s ease,visibility 0s .22s}
+.view.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .22s ease,transform .22s ease}
+.view.left{transform:translateX(-14px)}
+
+h1{font-size:25px;line-height:1.08;font-weight:500;letter-spacing:-.03em;margin:0}
+.sub{color:var(--fg);margin:5px 0 0;font-size:14.5px;line-height:1.32}
+.count{display:inline-flex;align-items:baseline;gap:7px;border:1px solid var(--line);border-radius:12px;padding:7px 12px 8px;margin-top:10px;line-height:1.2}
+.count b{font-weight:600;font-size:15px}
+.lanes{display:none;gap:7px;margin-top:11px;overflow:hidden;white-space:nowrap;pointer-events:none}
+.lane{padding:7px 13px;border-radius:10px;background:var(--chip);font-size:14px;line-height:1.15}
+.lane.on{background:var(--fg);color:var(--bg)}
+.eg{color:var(--mut);font-size:13px;margin:9px 0 9px}
+
+.list{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.row{display:block;width:100%;padding:11px 14px 11px;border-top:1px solid var(--line);position:relative}
+.row:first-child{border-top:0}
+.row .r1{display:block;font-size:14.5px}
+.row .want{font-size:15.5px;line-height:1.28;font-weight:500;letter-spacing:-.014em;margin:4px 0 7px;display:block}
+.row .r3{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag{font-size:12.5px;font-weight:600;line-height:1;padding:5px 8px;border-radius:6px;background:var(--blue);color:var(--on)}
+.tag.line{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line);font-weight:500}
+.lock{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;line-height:1;color:var(--mut);background:var(--chip);border-radius:999px;padding:5px 10px 5px 8px}
+.lock svg{width:11px;height:11px}
+.fade{position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(to bottom,transparent,var(--bg) 58%);pointer-events:none}
+.more{position:absolute;left:0;right:0;bottom:9px;text-align:center;color:var(--mut);font-size:13px;pointer-events:none}
+
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-size:14px;padding:2px 6px 2px 0}
+.back svg{width:16px;height:16px}
+.btags{display:flex;gap:6px;margin-top:10px;align-items:center}
+.bmeta{font-size:16.5px;font-weight:500;letter-spacing:-.02em;margin:10px 0 7px}
+h2{font-size:16px;font-weight:600;letter-spacing:-.02em;margin:13px 0 7px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.after{font-size:16px;line-height:1.3;margin:0}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ref{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:7px 8px;font-size:12.5px;color:var(--mut);min-width:0}
+.ref i{width:18px;height:18px;border-radius:5px;background:var(--blue);position:relative;flex:none}
+.ref i::after{content:"";position:absolute;left:7px;top:5px;border-left:6px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.submit{border:1px solid var(--line);border-radius:18px;padding:12px 13px 13px;margin-top:13px;background:var(--card)}
+.submit b{font-weight:600;font-size:16px;letter-spacing:-.02em}
+.drop{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:10px;height:52px;border-radius:13px;border:1.5px dashed var(--blue-dash);background:var(--blue-soft);font-weight:500;font-size:15px;text-align:center}
+.file{display:none;align-items:center;gap:10px;margin-top:10px;height:52px;border-radius:13px;border:1px solid var(--line);padding:0 12px;animation:drop .34s cubic-bezier(.2,.9,.3,1.2)}
+.file .n{min-width:0;line-height:1.2}
+.file .n b{display:block;font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file .n span{font-size:12.5px;color:var(--mut)}
+.file .ok{margin-left:auto;color:var(--blue)}
+.wave{width:34px;height:34px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff;flex:none}
+.wave svg{width:18px;height:18px}
+.send{display:none;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin-top:10px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:600;font-size:15.5px;text-align:center}
+.has-file .drop{display:none}
+.has-file .file{display:flex}
+.has-file .send{display:flex}
+.send.busy{opacity:.75}
+.send.busy::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+
+.scard{border:1.5px solid var(--fg);border-radius:18px;padding:13px 14px;margin-top:13px;display:flex;justify-content:space-between;gap:12px;background:var(--card)}
+.scard b{font-weight:600;font-size:15.5px;letter-spacing:-.015em;display:block}
+.scard span{color:var(--mut);font-size:13.5px}
+.scard .st{text-align:right;white-space:nowrap}
+.track{border:1px solid var(--line);border-radius:18px;padding:14px 14px 6px;margin-top:10px;background:var(--card)}
+.track .f{font-size:13.5px;color:var(--mut)}
+.track .f b{color:var(--fg);font-weight:500}
+.steps{list-style:none;margin:12px 0 0;padding:0}
+.steps li{position:relative;padding:0 0 15px 32px;min-height:40px}
+.steps li::before{content:"";position:absolute;left:8.5px;top:20px;bottom:-2px;width:1.5px;background:var(--line)}
+.steps li::after{content:"";position:absolute;left:8.5px;top:20px;width:1.5px;height:0;background:var(--blue);transition:height .7s ease}
+.steps li:last-child::before,.steps li:last-child::after{display:none}
+.steps li.done::after{height:calc(100% - 18px)}
+.dot{position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);display:grid;place-items:center;transition:background .25s,border-color .25s,transform .35s cubic-bezier(.2,.9,.3,1.6)}
+.dot svg{width:11px;height:11px;stroke:#fff;stroke-width:2.2;fill:none;opacity:0;transition:opacity .2s .1s}
+.steps li.done .dot{background:var(--blue);border-color:var(--blue);transform:scale(1.06)}
+.steps li.done .dot svg{opacity:1}
+.steps .l{font-weight:500;font-size:15px;line-height:1.3;color:var(--mut2);transition:color .25s}
+.steps li.done .l{color:var(--fg)}
+.steps .w{font-size:13px;color:var(--mut);height:18px;opacity:0;transition:opacity .3s}
+.steps li.done .w{opacity:1}
+.hand{color:var(--mut);font-size:13.5px;line-height:1.35;margin:11px 2px 0;opacity:0;transition:opacity .4s}
+.hand.on{opacity:1}
+.again{display:none;margin-top:11px;height:42px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-weight:500;font-size:14.5px;align-items:center}
+.again.on{display:inline-flex}
+
+/* the guide under the window: three taps */
+.coach{background:var(--coach);color:var(--coach-fg);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;height:46px;font-size:13.5px;font-weight:500;white-space:nowrap}
+.coach .s{display:flex;align-items:center;gap:7px;padding:6px 9px 6px 7px;border-radius:999px;opacity:.46;transition:opacity .25s,background .25s}
+.coach .s b{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1.5px currentColor}
+.coach .s.now{opacity:1;background:rgba(244,238,221,.13)}
+.coach .s.did{opacity:.9}
+.coach .s.did b{background:var(--coach-fg);color:var(--coach);box-shadow:none}
+
+/* where to tap next */
+.cue{animation:ring 1.7s ease-out infinite}
+.row.cue{animation:none}
+.row.cue::after{content:"";position:absolute;inset:4px;border-radius:14px;box-shadow:0 0 0 1.5px var(--blue);animation:glow 1.7s ease-in-out infinite;pointer-events:none}
+.tap{position:absolute;right:14px;top:11px;font-size:12.5px;font-weight:600;color:var(--blue);display:none}
+.row.cue .tap{display:block}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(29,70,174,.5)}75%,100%{box-shadow:0 0 0 11px rgba(29,70,174,0)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* wide: the portal's side menu, as it is inside */
+@media (min-width:720px){
+  .app{grid-template-columns:232px minmax(0,1fr)}
+  .side{display:flex;flex-direction:column;gap:1px;background:var(--side);border-right:1px solid var(--line);padding:14px 12px;grid-row:1 / span 2;font-size:14.5px}
+  .side .brand{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15.5px;margin:0 2px 12px}
+  .side .tile{width:30px;height:30px;border-radius:9px;background:var(--fg);color:var(--bg);display:grid;place-items:center}
+  .side .tile svg{width:19px;height:13px}
+  .side .g{color:var(--mut);font-size:12.5px;margin:13px 8px 4px}
+  .side .it{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:9px;color:var(--fg)}
+  .side .it svg{width:16px;height:16px}
+  .side .it.on{background:var(--fg);color:var(--bg)}
+  .coach{grid-column:2}
+  .top{padding:0 22px;height:54px}
+  .top .menu{display:none}
+  .lanes{display:flex}
+  .view{padding:20px 24px 16px}
+  h1{font-size:28px}
+  #v-brief.on{display:grid;grid-template-columns:1.25fr 1fr;gap:0 26px;align-content:start}
+  #v-brief .colA{grid-column:1}
+  #v-brief .submit{grid-column:2;grid-row:1 / span 9;align-self:start;margin-top:34px}
+  .list{display:grid;grid-template-columns:1fr 1fr}
+  .row:nth-child(2){border-top:0}
+  .row:nth-child(odd){border-right:1px solid var(--line)}
+  #v-subs .wrap{max-width:520px}
+  .fade,.more{display:none}
+}
+@media (max-width:350px){.top .menu{display:none}.coach{font-size:12.5px;gap:2px;padding:0 8px}.coach .s{padding:6px 7px 6px 6px;gap:5px}.top .r{font-size:11.5px;padding:6px 8px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-step="1">
+  <aside class="side" aria-hidden="true">
+    <div class="brand"><span class="tile"><svg viewBox="-456 -300 912 600" fill="currentColor"><path d="M-57.732 283.449 A355 355 0 0 1 -148.880 181.861 A182 182 0 1 1 27.236 0 A127 127 0 0 0 118.383 121.301 A300 300 0 1 0 -57.732 283.449 Z"/><path d="M57.732 -283.449 A355 355 0 0 1 148.880 -181.861 A182 182 0 1 1 -27.236 0 A127 127 0 0 0 -118.383 -121.301 A300 300 0 1 0 57.732 -283.449 Z"/></svg></span>lifetime supply</div>
+    <span class="it"><svg class="i" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3Z M9 20v-7h6v7"/></svg>home</span>
+    <span class="it"><svg class="i" viewBox="0 0 24 24"><path d="M12 7v5l4 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"/></svg>your day</span>
+    <span class="g">the board</span>
+    <span class="it on" id="nav-briefs"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18H5Z M8 8h8 M8 12h8 M8 16h5"/></svg>briefs</span>
+    <span class="it" id="nav-subs"><svg class="i" viewBox="0 0 24 24"><path d="M5 19 19 5 M6 5h13v13"/></svg>submissions</span>
+    <span class="g">your library</span>
+    <span class="it"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v16H4Z M4 9h16 M9 9v11"/></svg>vault</span>
+    <span class="it"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v14H4Z M8 3h8"/></svg>kits</span>
+    <span class="g">your membership</span>
+    <span class="it"><svg class="i" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z M6 12v5c3 2 9 2 12 0v-5"/></svg>mentorship</span>
+    <span class="it"><svg class="i" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>guides</span>
+    <span class="it"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3.4 3-5 5.5-5s4.9 1.6 5.5 5 M16.5 6.9a2.6 2.6 0 0 1 0 5.2 M15 14.2c2.6-.3 4.8 1.2 5.5 4.8"/></svg>the room</span>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <svg class="i menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10H3Z M9 20v-7h6v7"/></svg>
+      <span class="slash" aria-hidden="true">/</span><span class="here" id="here">briefs</span>
+      <span class="r">demo. nothing is sent.</span>
+    </header>
+
+    <div class="stage">
+      <!-- 1. the board -->
+      <section class="view on" id="v-board" aria-label="the board">
+        <h1>the board.</h1>
+        <p class="sub">what the artists i'm working with are looking for.</p>
+        <div class="count"><b id="count">230+ briefs</b></div>
+        <div class="lanes" aria-hidden="true"><span class="lane on">all lanes</span><span class="lane">urgent</span><span class="lane">hot</span><span class="lane">warm</span><span class="lane">cold</span></div>
+        <p class="eg">example briefs. inside, every brief names the artist.</p>
+        <div class="list" id="list"></div>
+        <div class="fade"></div><div class="more" id="more">230+ briefs inside</div>
+      </section>
+
+      <!-- 2. one brief -->
+      <section class="view" id="v-brief" aria-label="a brief">
+        <div class="colA">
+          <button class="back" id="back" type="button"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>all briefs</button>
+          <div class="btags" id="b-tags"></div>
+          <p class="bmeta" id="b-meta"></p>
+          <span class="lock"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="5.2" width="8" height="5.6" rx="1.4"/><path d="M4 5V3.6a2 2 0 0 1 4 0V5"/></svg>the artist's name shows here once you're in</span>
+          <h2>what they're after</h2>
+          <p class="after" id="b-after"></p>
+          <div id="b-songs"><h2 id="b-songs-h">1 song to match</h2>
+          <div class="refs" id="b-refs"><span class="ref"><i></i>named inside</span></div></div>
+        </div>
+        <div class="submit" id="submit">
+          <b>submit for this brief</b>
+          <button class="drop cue" id="add" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>add a loop <span style="font-weight:400;color:var(--mut)">(here's one to try)</span></button>
+          <div class="file"><span class="wave"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg></span><span class="n"><b id="f-name">warm keys loop.mp3</b><span id="f-meta">94 bpm · a min · example file</span></span><svg class="i ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
+          <button class="send" id="send" type="button">send to this brief</button>
+        </div>
+      </section>
+
+      <!-- 3. where it's at -->
+      <section class="view" id="v-subs" aria-label="my submissions">
+        <div class="wrap">
+          <h1>my submissions.</h1>
+          <p class="sub">see where every send is at.</p>
+          <div class="scard"><div><b id="s-title">r&amp;b · 94 bpm · a min</b><span id="s-file">warm keys loop.mp3</span></div><div class="st"><b id="s-status">new</b><span>submitted just now</span></div></div>
+          <div class="track">
+            <div class="f">sent to <b id="s-brief">the r&amp;b brief</b></div>
+            <ol class="steps" id="steps">
+              <li><span class="dot"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.4 2.4 4.6-5"/></svg></span><div class="l">new</div><div class="w">just now. you get a receipt by email.</div></li>
+              <li><span class="dot"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.4 2.4 4.6-5"/></svg></span><div class="l">in review</div><div class="w">i go through these myself.</div></li>
+              <li><span class="dot"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.4 2.4 4.6-5"/></svg></span><div class="l">sent to artist</div><div class="w">it fits, so it went on.</div></li>
+            </ol>
+          </div>
+          <p class="hand" id="hand">that's a demo, so it moved on its own. inside, i move them by hand, and i only pass on what fits.</p>
+          <button class="again" id="again" type="button">try another brief</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="coach" id="coach" aria-live="polite">
+    <span class="s now" data-s="1"><b>1</b>open a brief</span>
+    <span class="s" data-s="2"><b>2</b>add a loop</span>
+    <span class="s" data-s="3"><b>3</b>send it</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  /* example briefs, written the way the real ones are: a genre, urgent / hot / warm, direct or not, a line on what's needed,
+     and sometimes songs to match. no artist is named anywhere, and a brief here has no bpm and no closing date.
+     the bpm and key shown belong to the member's own loop file. */
+  var BRIEFS = [
+    { id: 'b1', lane: 'hot', genre: 'r&b', tags: ['direct'], after: 'boppy r&b with room for the vocal.', songs: 1, file: ['warm keys loop.mp3', '94 bpm · a min'] },
+    { id: 'b2', lane: 'hot', genre: 'trap', tags: [], after: 'an album in progress. melody loops, not full beats. bouncy and catchy.', songs: 0, file: ['bouncy melody loop.mp3', '142 bpm · f min'] },
+    { id: 'b3', lane: 'urgent', genre: 'detroit rap', tags: ['direct'], after: 'hard detroit beats and sample flips. he needs a lot of them.', songs: 0, file: ['hard flip beat.mp3', '100 bpm'] },
+    { id: 'b4', lane: 'warm', genre: 'afro', tags: [], after: 'drum and percussion loops. dry, no reverb.', songs: 2, file: ['dry perc loop.mp3', '104 bpm'] }
+  ];
+  function songs(n) { return n + (n === 1 ? ' song to match' : ' songs to match'); }
+  function line(b) { return b.after + (b.songs ? ' ' + songs(b.songs).replace(/ /g, '\u00a0') + '.' : ''); }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  var LOCK = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="5.2" width="8" height="5.6" rx="1.4"/><path d="M4 5V3.6a2 2 0 0 1 4 0V5"/></svg>';
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = null, timers = [], told = {};
+
+  function tell(step, done) {
+    if (told[step + (done ? 'd' : '')]) return; told[step + (done ? 'd' : '')] = 1;
+    try { parent.postMessage({ ls: 'demo', step: step, done: !!done }, '*'); } catch (e) {}
+  }
+  function tags(b) { return '<span class="tag">' + b.lane + '</span>' + b.tags.map(function (t) { return '<span class="tag line">' + t + '</span>'; }).join(''); }
+  function coach(n) {
+    $('app').setAttribute('data-step', n);
+    [].forEach.call(document.querySelectorAll('.coach .s'), function (s) {
+      var k = +s.getAttribute('data-s'); s.className = 's' + (k === n ? ' now' : '') + (k < n ? ' did' : '');
+    });
+  }
+  function show(id) {
+    ['v-board', 'v-brief', 'v-subs'].forEach(function (v) {
+      var el = $(v), on = v === id; el.classList.toggle('on', on);
+      el.classList.toggle('left', !on && (v === 'v-board' || (v === 'v-brief' && id === 'v-subs')));
+    });
+    $('here').textContent = id === 'v-subs' ? 'submissions' : 'briefs';
+    $('nav-briefs').classList.toggle('on', id !== 'v-subs'); $('nav-subs').classList.toggle('on', id === 'v-subs');
+  }
+  function board() {
+    timers.forEach(clearTimeout); timers = [];
+    $('list').innerHTML = BRIEFS.map(function (b, i) {
+      return '<button class="row' + (i === 0 ? ' cue' : '') + '" type="button" data-id="' + b.id + '"><span class="r1">' + esc(b.genre) + '</span><span class="tap">open it ›</span>' +
+        '<span class="want">' + esc(line(b)) + '</span><span class="r3">' + tags(b) + '</span></button>';
+    }).join('');
+    show('v-board'); coach(1);
+  }
+  function open(id) {
+    cur = BRIEFS.filter(function (b) { return b.id === id; })[0] || BRIEFS[0];
+    $('b-tags').innerHTML = tags(cur);
+    $('b-meta').textContent = cur.genre;
+    $('b-after').textContent = cur.after;
+    $('b-songs').hidden = !cur.songs;
+    $('b-songs-h').textContent = songs(cur.songs);
+    $('b-refs').innerHTML = Array(cur.songs + 1).join('<span class="ref"><i></i>named inside</span>');
+    $('f-name').textContent = cur.file[0]; $('f-meta').textContent = cur.file[1] + ' · example file';
+    $('submit').classList.remove('has-file'); $('add').classList.add('cue');
+    $('send').classList.remove('busy', 'cue'); $('send').textContent = 'send to this brief';
+    show('v-brief'); coach(2); tell(1);
+  }
+  function add() { $('submit').classList.add('has-file'); $('add').classList.remove('cue'); $('send').classList.add('cue'); coach(3); tell(2); }
+  function send() {
+    var s = $('send'); if (s.classList.contains('busy')) return;
+    s.classList.remove('cue'); s.classList.add('busy'); s.textContent = 'sending';
+    tell(3);
+    timers.push(setTimeout(subs, reduced ? 0 : 650));
+  }
+  function subs() {
+    $('s-title').textContent = cur.genre + ' · ' + cur.file[1];
+    $('s-file').textContent = cur.file[0];
+    $('s-brief').textContent = 'the ' + cur.genre + ' brief';
+    var li = $('steps').children, names = ['new', 'in review', 'sent to artist'];
+    [].forEach.call(li, function (x) { x.classList.remove('done'); });
+    $('s-status').textContent = 'new'; $('hand').classList.remove('on'); $('again').classList.remove('on');
+    show('v-subs'); coach(4);
+    var at = reduced ? [0, 0, 0, 0] : [350, 1750, 3300, 4300];
+    [0, 1, 2].forEach(function (k) {
+      timers.push(setTimeout(function () { li[k].classList.add('done'); $('s-status').textContent = names[k]; }, at[k]));
+    });
+    timers.push(setTimeout(function () { $('hand').classList.add('on'); $('again').classList.add('on'); tell(3, true); }, at[3]));
+  }
+
+  $('list').addEventListener('click', function (e) { var r = e.target.closest('.row'); if (r) open(r.getAttribute('data-id')); });
+  $('back').addEventListener('click', board);
+  $('add').addEventListener('click', add);
+  $('send').addEventListener('click', send);
+  $('again').addEventListener('click', board);
+  /* the page that embeds this can pass the live count along: {ls:'count', text:'240+'} */
+  addEventListener('message', function (e) {
+    var d = e.data; if (!d || d.ls !== 'count' || !/^\d{1,4}\+?$/.test(d.text)) return;
+    $('count').textContent = d.text + ' briefs'; $('more').textContent = d.text + ' briefs inside';
+  });
+  board();
+  try { parent.postMessage({ ls: 'demo', ready: true }, '*'); } catch (e) {}
+})();
+</script>
+</body>
+</html>

@@ -4,7 +4,9 @@
 (function () {
   var q = new URLSearchParams(location.search);
   var H = document.documentElement;
-  var dark = q.get('t') === 'dark' || (q.get('t') !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  /* The theme comes from the page that embeds this (?t=dark), never from the visitor's device: the sales page is one look
+     on every device, and a dark window on it was the break. No ?t means light. */
+  var dark = q.get('t') === 'dark';
   H.setAttribute('data-theme', dark ? 'dark' : 'light'); if (dark) H.classList.add('dark');
   if (innerWidth < 700) H.classList.add('phone');
   H.setAttribute('data-o', q.get('o') || 'a');

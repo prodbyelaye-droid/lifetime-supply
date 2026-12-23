@@ -1,28 +1,50 @@
+/* Serves "/" : index.html, filled in for this moment.
+   The server's clock decides which offer shows, so the page changes itself when the launch ends (lib/offer.js holds
+   every price, date and link). In index.html:
+     {{name}}                       a value from the list below
+     <!--launch--> … <!--/launch-->   kept only while the launch is on
+     <!--after--> … <!--/after-->     kept only once it has ended */
 const fs = require('node:fs');
 const path = require('node:path');
-const {getOffer, CHECKOUT_599, PRICE_LINE} = require('../lib/offer');
-const downloads = require('../js/desktop-downloads');
+const { getOffer } = require('../lib/offer');
 const template = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
 
-function render(now, checkout699) {
-  // Copy check 4 Nov (row 2, Elaye 18:56): the hero says "in one app" only once the desktop downloads are published.
-  const gatedTemplate = downloads.applyToTemplate(template)
-    .replace('<span data-app-line>in one place</span>', downloads.enabled ? '<span data-app-line>in one app</span>' : '<span data-app-line>in one place</span>');
-  // The assembly contains the verified, rendered live offer. Only run the
-  // historical Oct 11 transition on templates that still contain its token.
-  if (!gatedTemplate.includes(CHECKOUT_599)) return gatedTemplate;
-  const offer = getOffer(now, checkout699);
-  // Only the card omits the repeated current amount. Raised-price copy stays intact.
-  const cardPriceLine = offer.priceLine.replace(/^\$\d+ USD until (.+) at (.+), then (.+)\. one payment\.$/, 'until $1, $2. then $3.');
-  let html = gatedTemplate
-    .replaceAll(CHECKOUT_599, offer.checkoutUrl)
-    .replaceAll('"price": "599.00"', '"price": "' + offer.price + '.00"')
-    .replaceAll('$599 <span class="currency">USD</span>', '$' + offer.price + ' <span class="currency">USD</span>')
-    .replaceAll(PRICE_LINE, offer.priceLine)
-    .replace(/(<p class="price-sub">)[^<]*(<\/p>)/, (_, open, close) => open + cardPriceLine + close)
-    .replaceAll('yes. $599 USD until sunday 11 october 2026 at 8 pm AEDT, then $699 USD. the same Lifetime either way.', offer.priceFaq)
-    .replace(/(data-checkout[^>]*>)get lifetime access/g, '$1' + offer.checkoutLabel);
-  if (offer.refreshAt) html = html.replace('</head>', '<meta name="offer-refresh-at" content="' + new Date(offer.refreshAt).toISOString() + '" data-delay-ms="' + Math.max(0, offer.refreshAt - (now ?? Date.now())) + '"></head>');
+function values(o) {
+  const c = o.currency;
+  return {
+    // prices, as the page says them
+    price: c + o.lifetime.says,
+    price_bare: o.lifetime.says,
+    price_number: String(o.lifetime.price),
+    then: o.then ? o.then.says : '',
+    monthly: c + o.monthly.says,
+    monthly_bare: o.monthly.says,
+    monthly_number: String(o.monthly.price),
+    until: o.endsSays,
+    ends_exact: o.endsExact,
+    ends: o.ends,
+    ends_day: o.ends.slice(0, 10),
+    // the main button buys on Stripe. if its link is not a real Stripe link it becomes the DM button, never a dead one
+    buy: o.lifetime.link,
+    buy_says: o.lifetime.buyable ? 'get in for life · ' + c + o.lifetime.says : 'dm me "' + o.dmWord + '" to get in · ' + c + o.lifetime.says,
+    buy_short: o.lifetime.buyable ? 'get in · ' + c + o.lifetime.says : 'dm me "' + o.dmWord + '"',
+    buy_event: o.lifetime.buyable ? 'buy lifetime' : 'dm',
+    buy_monthly: o.monthly.link,
+    buy_monthly_says: o.monthly.buyable ? 'go monthly · ' + c + o.monthly.says + ' a month' : 'dm me "' + o.dmWord + '" for monthly',
+    buy_monthly_event: o.monthly.buyable ? 'buy monthly' : 'dm',
+    dm: o.dm,
+    word: o.dmWord,
+  };
+}
+
+function render(now = Date.now()) {
+  const o = getOffer(now);
+  const v = values(o);
+  let html = template
+    .replace(/<!--(launch|after)-->([\s\S]*?)<!--\/\1-->/g, (_, when, inside) => ((when === 'launch') === o.launch ? inside : ''))
+    .replace(/\{\{(\w+)\}\}/g, (token, name) => (name in v ? v[name] : token));
+  // an open tab reloads itself the moment the launch ends (js/supply.js reads this)
+  if (o.refreshAt) html = html.replace('</head>', '<meta name="offer-refresh-at" content="' + new Date(o.refreshAt).toISOString() + '" data-delay-ms="' + Math.max(0, o.refreshAt - now) + '">\n</head>');
   return html;
 }
 
@@ -36,3 +58,4 @@ module.exports = function handler(req, res) {
   return res.status(200).send(req.method === 'HEAD' ? '' : render());
 };
 module.exports.render = render;
+module.exports.values = values;

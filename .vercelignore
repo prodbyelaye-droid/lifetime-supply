@@ -26,3 +26,7 @@ assets/assembly/wallet-motion.js
 PROVENANCE.md
 /js/next-move.js
 /css/homer.css
+# relaunch: local-only working material is never deployed
+/assets/relaunch/local/
+/.relaunch/
+BRIEF.txt

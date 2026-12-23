@@ -7,15 +7,15 @@
   "routes": [
     {
       "src": "^/favicon\\.ico$",
-      "dest": "/brand/current/favicon.ico"
+      "dest": "/assets/supply/favicon.ico"
     },
     {
       "src": "^/apple-touch-icon\\.png$",
-      "dest": "/brand/current/apple-touch-icon.png"
+      "dest": "/assets/supply/icon-180.png"
     },
     {
       "src": "^/assets/launch/lifetime-share-1106\\.jpg$",
-      "dest": "/brand/current/og/lifetime-share-1106.jpg"
+      "dest": "/assets/supply/share.jpg"
     },
     {
       "src": "^/$",
