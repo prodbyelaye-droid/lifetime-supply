@@ -301,6 +301,56 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .full__in h4:first-child{margin-top:2px}
 .full__in li{padding:6px 0;border-top:1px solid var(--line)}
 
+/* ---------- one picture of everything: an itemised receipt lying on the cobalt ----------
+   every part of the supply is a line with its number, one total, his line as the stamp.
+   one unit (--f) sets every size on the paper, so the slip always fits one phone screen. */
+.pic{position:relative;isolation:isolate;display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:18px 0;overflow:hidden;background:var(--cobalt);color:var(--cream)}
+.pic__line,.pic__ink{display:none}
+.pic__lie{position:relative;z-index:2;transform:rotate(-1.1deg);filter:drop-shadow(4px 5px 0 rgba(6,8,20,.5))}
+.slip{--f:clamp(9.3px,min(calc((100svh - 36px) / 59.6),calc((100vw - 36px) / 33.8)),13px);--tooth:.5em;
+  position:relative;z-index:2;width:33.8em;font-size:var(--f);color:var(--ink);background:var(--cream);
+  padding:calc(var(--tooth) + 1.2em) 1.7em calc(var(--tooth) + 1.1em);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--tooth)*2) 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(var(--tooth)*2) 51% repeat-x;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--tooth)*2) 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(var(--tooth)*2) 51% repeat-x}
+/* one dead line of the print head, top to bottom, cutting whatever it crosses */
+.slip::after{content:"";position:absolute;z-index:1;left:66%;top:0;bottom:0;width:1px;background:var(--cream);pointer-events:none}
+.slip__brand{display:grid;grid-template-columns:auto 1fr;column-gap:.8em;align-items:center}
+.slip__brand .rings{width:3.5em;height:2.3em;grid-row:1 / 3}
+.slip__brand b{font-weight:800;font-stretch:90%;letter-spacing:-.04em;font-size:2.1em;line-height:1}
+.slip__brand span{font-weight:700;font-stretch:92%;letter-spacing:-.012em;font-size:1.25em;line-height:1.15;margin-top:.12em}
+.slip__say{margin-top:.55em;padding-top:.5em;border-top:1.5px dashed var(--ink);font-weight:800;font-stretch:84%;letter-spacing:-.045em;word-spacing:.05em;font-size:2.07em;line-height:1.05;white-space:nowrap}
+.slip__items{display:grid;gap:.36em;margin-top:.7em}
+.slip__row{display:flex;align-items:baseline}
+.slip__row span{font-weight:800;font-stretch:86%;letter-spacing:-.035em;font-size:1.74em;line-height:1.1;white-space:nowrap}
+.slip__row i{flex:1;min-width:1em;border-bottom:2px dotted var(--ink);opacity:.45;margin:0 .6em;transform:translateY(-.3em)}
+.slip__row b{font-weight:900;font-stretch:80%;letter-spacing:-.045em;font-size:3.25em;line-height:.72;font-variant-numeric:lining-nums;white-space:nowrap}
+.slip__cap{font-weight:500;font-stretch:96%;letter-spacing:-.008em;font-size:1.17em;line-height:1.2;margin-top:.08em}
+.slip__total{margin-top:.6em;padding-top:.5em;border-top:1.5px solid var(--ink);position:relative}
+.slip__total::before{content:"";position:absolute;left:0;right:0;top:3.5px;border-top:1.5px solid var(--ink)}
+.slip__label{font-weight:800;font-stretch:90%;letter-spacing:-.02em;font-size:1.25em;line-height:1.2;margin-top:.25em}
+.slip__sum{font-weight:900;font-stretch:80%;letter-spacing:-.05em;font-size:5.56em;line-height:.84;white-space:nowrap;margin-left:-.03em;font-variant-numeric:lining-nums}
+.slip__sum--long{font-size:4.96em}
+.slip__band{margin-top:.5em;background:var(--ink);color:var(--cream);font-weight:800;font-stretch:90%;letter-spacing:-.03em;font-size:1.5em;line-height:1.8;padding:0 .55em;white-space:nowrap}
+.slip__end{position:relative;display:flex;align-items:flex-end;margin-top:.6em;height:6.1em}
+.slip__url{font-weight:800;font-stretch:90%;letter-spacing:-.03em;font-size:1.45em;line-height:1}
+.slip__stamp{position:absolute;z-index:2;right:-1.3em;bottom:.42em;color:var(--red);font-size:2.02em;transform:rotate(-6deg);transform-origin:100% 100%;mix-blend-mode:multiply}
+.slip__stamp::before{border-width:3px}
+
+/* tall phones and up: the ink comes in from one corner, behind the paper */
+@media (min-height:760px),(min-width:700px){
+  .pic__ink{display:block;position:absolute;z-index:1;left:-150px;top:-250px;width:720px;height:650px;background:var(--ink);-webkit-mask:url(/assets/supply/tex-mass-wide.webp) center/100% 100% no-repeat;mask:url(/assets/supply/tex-mass-wide.webp) center/100% 100% no-repeat;pointer-events:none}
+}
+/* wide: his line goes on the field, big. the receipt lies beside it */
+@media (min-width:900px){
+  .pic{grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(36px,5vw,90px);justify-items:start;padding:32px max(clamp(48px,7vw,120px),calc(50vw - 660px)) 32px max(clamp(40px,4.4vw,72px),calc(50vw - 690px))}
+  .pic__line{display:block;position:relative;z-index:2;align-self:end;margin-bottom:clamp(36px,8vh,80px);font-weight:800;font-stretch:88%;letter-spacing:-.055em;word-spacing:.07em;line-height:.86;font-size:clamp(60px,7.6vw,118px);white-space:nowrap}
+  .pic__lie{transform:rotate(1.6deg);filter:drop-shadow(8px 10px 0 rgba(6,8,20,.5))}
+  .slip{--f:clamp(9.6px,calc((100svh - 72px) / 57),14.4px)}
+  .slip__say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .slip__items{margin-top:.75em;padding-top:.85em;border-top:1.5px dashed var(--ink)}
+  .pic__ink{left:-300px;top:-520px;width:1250px;height:1130px}
+}
+
 /* price */
 .price{}
 .plans{display:grid;gap:12px;margin-top:26px}

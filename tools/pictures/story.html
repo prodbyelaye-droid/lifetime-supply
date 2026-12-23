@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>the one picture, for a story</title>
+<link rel="stylesheet" href="/css/supply.css">
+<style>
+/* 540 x 960, shot at 2x = 1080 x 1920. the top 125 and the bottom 170 here are the top 250 and bottom 340 px of the
+   picture: instagram covers them, so only paper, teeth, ink and the web address sit there. */
+html,body{margin:0;width:540px;height:960px;overflow:hidden;background:var(--cobalt)}
+.story{position:relative;isolation:isolate;width:540px;height:960px;overflow:hidden;background:var(--cobalt)}
+.story .pic__ink{display:block;position:absolute;z-index:1;left:-230px;top:-290px;width:900px;height:813px;background:var(--ink);-webkit-mask:url(/assets/supply/tex-mass-wide.webp) center/100% 100% no-repeat;mask:url(/assets/supply/tex-mass-wide.webp) center/100% 100% no-repeat}
+.story .pic__ink--b{left:auto;top:auto;right:-330px;bottom:-470px;transform:rotate(180deg)}
+.story .pic__lie{position:absolute;z-index:2;left:50%;top:112px;transform:translateX(-50%) rotate(-1.1deg);filter:drop-shadow(6px 7px 0 rgba(6,8,20,.5))}
+.story .slip{--f:11.02px}
+.story .slip__cap{font-size:1.27em}
+.story .slip__end{height:8.6em}
+.story .slip__stamp{bottom:auto;top:.35em}
+</style>
+</head>
+<body>
+<!--DEFS-->
+<div class="story grain">
+  <i class="pic__ink" aria-hidden="true"></i>
+  <i class="pic__ink pic__ink--b" aria-hidden="true"></i>
+  <div class="pic__lie">
+<!--SLIP-->
+  </div>
+</div>
+</body>
+</html>

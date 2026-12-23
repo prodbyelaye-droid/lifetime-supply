@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>the link preview</title>
+<link rel="stylesheet" href="/css/supply.css">
+<style>
+/* 1200 x 630. what a link to the page looks like in a chat or a feed. */
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--cobalt)}
+.share{position:relative;isolation:isolate;width:1200px;height:630px;overflow:hidden;background:var(--cobalt);color:var(--cream)}
+.share__ink{position:absolute;z-index:-1;right:0;top:0;bottom:0;width:452px;background:var(--ink);-webkit-mask:url(/assets/supply/tex-collage.webp) center/cover no-repeat;mask:url(/assets/supply/tex-collage.webp) center/cover no-repeat}
+.share__band{position:absolute;z-index:-1;left:0;bottom:0;width:748px;height:158px;background:var(--ink)}
+.share__brand{position:absolute;left:56px;top:44px;display:flex;align-items:center;gap:14px;font-weight:700;font-stretch:92%;font-size:27px;letter-spacing:-.035em}
+.share__brand .rings{width:54px;height:36px}
+.share__brand span{font-weight:600;opacity:.86}
+.share__h{position:absolute;left:56px;top:122px;font-weight:800;font-stretch:84%;letter-spacing:-.046em;word-spacing:.07em;line-height:.95;font-size:50px}
+.share__h span{display:block;white-space:nowrap}
+.share__h .hero__you{font-size:1.4em;line-height:.94;margin-top:.03em}
+.share__who{position:absolute;left:56px;top:322px;font-weight:600;font-size:23px;letter-spacing:-.015em;line-height:1.25}
+.share__date{position:absolute;left:54px;bottom:36px;font-size:27px;transform:rotate(2deg)}
+.share__price{position:absolute;left:338px;bottom:76px;background:var(--red);color:var(--cream);font-weight:800;font-stretch:82%;letter-spacing:-.045em;word-spacing:.04em;line-height:.9;font-size:58px;padding:.36em .44em .4em .42em;transform:rotate(-3deg);white-space:nowrap}
+.share__shot{position:absolute;right:44px;top:118px;width:340px;zoom:1.08}
+.share__shot .bc{border-radius:18px}
+.share__shot .bc__note{display:none}
+</style>
+</head>
+<body>
+<!--DEFS-->
+<div class="share grain">
+  <i class="share__ink" aria-hidden="true"></i>
+  <i class="share__band" aria-hidden="true"></i>
+  <p class="share__brand"><svg class="rings" aria-hidden="true"><use href="#rings"/></svg>lifetime supply <span>by ELAYE</span></p>
+  <p class="share__h"><span>i post what the artists</span> <span>i'm working with are looking for.</span> <span class="hero__you">you send beats that fit.</span></p>
+  <p class="share__who">the board. 4,500+ of my sounds. 34 lessons. my tools. my discord.</p>
+  <!--launch--><p class="share__date stamp">{{price_bare}} until {{until}}.<small>then {{then}}.</small></p><!--/launch-->
+  <!--after--><p class="share__date stamp">no discounts<small>in 2027.</small></p><!--/after-->
+  <p class="share__price">{{price}} once.<br>in for life.</p>
+  <div class="share__shot">
+<!--CARD-->
+  </div>
+</div>
+</body>
+</html>
