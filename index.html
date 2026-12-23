@@ -45,13 +45,34 @@
 <main>
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="wrap">
-    <p class="hero__cred"><b>ELAYE</b> · multi-platinum producer · lil durk, tory lanez, toosii + 30 more</p>
-    <h1 class="h">i post what the artists i'm working with are looking for. you send beats that fit.</h1>
+  <i class="hero__ink" aria-hidden="true"></i>
+  <div class="hero__say">
+    <p class="hero__cred"><b>ELAYE</b> · multi-platinum producer <span class="hero__names"><i aria-hidden="true">· </i>lil durk, tory lanez, toosii + 30 more</span></p>
+    <h1 class="hero__h"><span>i post what the artists</span> <span>i'm working with are looking for.</span> <span class="hero__you">you send beats that fit.</span></h1>
     <p class="hero__who">for newer producers, and anyone who wants more opportunities than they can find alone.</p>
-    <p class="hero__price">{{price}} once. in for life.</p>
-    <a class="btn btn--buy" href="{{buy}}" data-press="{{buy_event}}" data-where="first">{{buy_says}}</a>
-    <a class="btn btn--dm" href="{{dm}}" data-press="dm" data-where="first">not sure? dm me "{{word}}"</a>
+  </div>
+  <div class="hero__shot">
+    <a class="bc" href="#board" aria-label="an example brief from the board. try the demo below.">
+      <span class="bc__bar"><svg aria-hidden="true"><use href="#rings"/></svg><b>the board</b><span><span data-briefs>230+</span> live briefs</span></span>
+      <span class="bc__body">
+        <span class="bc__tags"><span class="bc__tag">urgent</span><span class="bc__tag bc__tag--line">direct</span><span class="bc__closes">closes in 2 days</span><span class="bc__meta">example brief</span></span>
+        <span class="bc__who"><span class="bc__genre">r&amp;b · 90 to 100 bpm</span><span class="bc__lock"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5.2" width="8" height="5.6" rx="1.4"/><path d="M4 5V3.6a2 2 0 0 1 4 0V5"/></svg>artist named inside</span></span>
+        <span class="bc__h">what they're after</span>
+        <span class="bc__want">melodic loops and drums. warm keys, room for a vocal.</span>
+        <span class="bc__refs"><span class="bc__ref"><i></i>ref · 3:12</span><span class="bc__ref"><i></i>ref · 2:48</span><span class="bc__ref"><i></i>ref · 3:31</span></span>
+        <span class="bc__send"><span class="bc__btn">send to this brief</span><span class="bc__note">try it below</span></span>
+      </span>
+    </a>
+  </div>
+  <div class="hero__dock">
+    <p class="hero__price" data-first="price">{{price}} once.<br>in for life.</p>
+    <!--launch--><p class="hero__date stamp" data-first="date">{{price_bare}} until {{until}}.<small>then {{then}}.</small></p><!--/launch-->
+    <!--after--><p class="hero__date stamp">no discounts<small>in 2027.</small></p><!--/after-->
+    <p class="hero__get">the board. 4,500+ of my sounds. <span>34 lessons. my tools. my discord.</span></p>
+    <div class="hero__cta">
+      <a class="btn btn--buy" href="{{buy}}" data-press="{{buy_event}}" data-where="first">{{buy_says}}</a>
+      <a class="hero__dm" href="{{dm}}" data-press="dm" data-where="first">not sure? dm me "{{word}}"</a>
+    </div>
   </div>
 </section>
 <!-- /HERO -->
@@ -194,7 +215,7 @@
   <div class="wrap">
     <h2 class="h" id="price-h">one payment. in for life.</h2>
     <div class="plans">
-      <div class="plan plan--life">
+      <div class="plan plan--life on-ink">
         <p class="plan__name">lifetime</p>
         <p class="plan__price"><b>{{price}}</b> once</p>
         <!--launch--><p class="plan__date">{{price_bare}} until {{until}}. then {{then}}.</p><!--/launch-->
@@ -214,7 +235,7 @@
       <h3 class="h3">after you pay</h3>
       <p><b>lifetime:</b> sign in at <a href="https://portal.elaye.store/login">portal.elaye.store</a> with the email you paid with.</p>
       <p><b>monthly:</b> your login lands in your email within a day.</p>
-      <p class="afterpay__r">if your login doesn't work, you get your money back. <a href="https://elaye.store/refund-policy">refund policy</a></p>
+      <p class="afterpay__r">every file is yours the moment you're in, so there are no refunds for change of mind. if your login doesn't work, you get your money back. <a href="https://elaye.store/refund-policy">refund policy</a></p>
     </div>
     <img class="price__said" src="/assets/members-q3/say-t006-q3.webp" alt="a member's message: just got into the lifetime supply and you are selling this way too cheap. i ain't about to leave the studio for weeks." width="660" height="277" loading="lazy" decoding="async">
     <a class="btn btn--dm" href="{{dm}}" data-press="dm" data-where="price">not sure? dm me "{{word}}"</a>
