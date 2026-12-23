@@ -80,7 +80,8 @@
 <!-- /HERO -->
 
 <!-- the board -->
-<section class="sec board on-ink" id="board" aria-labelledby="board-h">
+<section class="sec board on-cobalt grain" id="board" aria-labelledby="board-h">
+  <i class="board__ink" aria-hidden="true"></i>
   <div class="wrap">
     <h2 class="h" id="board-h">this is the board.</h2>
     <p class="lede"><b data-briefs>230+</b> briefs i'm working on with artists right now. each one says what they want, with references. you send loops, drums or full beats straight to it, then you see where every send is at.</p>
@@ -91,8 +92,9 @@
 </section>
 
 <!-- who is posting them -->
-<section class="sec me on-ink" id="me" aria-labelledby="me-h">
+<section class="sec me on-ink grain" id="me" aria-labelledby="me-h">
   <div class="wrap">
+    <div class="me__left">
     <div class="me__top">
       <figure class="me__pic"><img src="/assets/founder-selected-1101/elaye-portrait.jpg" alt="ELAYE, seen from behind, looking over a city at sunset." width="794" height="1315" loading="lazy" decoding="async"><img class="me__sig" src="/assets/s1205/elaye-signature.svg" alt="" width="1000" height="261" loading="lazy"></figure>
       <div class="me__say">
@@ -102,6 +104,8 @@
     </div>
     <p class="num"><a href="https://muso.ai/profile/22fd6589-91b4-4c55-b5ad-da7f13e2a390" rel="noopener"><b>171,283,134</b> streams</a><small>counted by muso.ai, 8 november 2026</small></p>
     <ul class="certs"><li>riaa platinum</li><li>aria platinum</li><li>risa gold</li></ul>
+    </div>
+    <div class="me__right">
     <h3 class="h3">artists i've produced for.</h3>
     <ul class="faces">
       <li><img src="/assets/trusted-1104/lil-durk.webp" alt="" width="272" height="272" loading="lazy" decoding="async">lil durk</li>
@@ -114,6 +118,8 @@
       <li><img src="/assets/trusted-1104/too-short.webp" alt="" width="272" height="272" loading="lazy" decoding="async">too $hort</li>
     </ul>
     <p class="more-names">+ antonio brown, yungeen ace, glokknine, d savage, smiley, foolio, dc the don, a-reece, yk osiris, lil poppa, cj, onefour, jai waetford, moneyman, omb peezy, kcamp, omeretta, ann marie, derez deshon, fcg heem, k-trap, kidszn, krispylife kidd, slatt zy, ssg splurge.</p>
+    </div>
+    <div class="me__wide">
     <p class="shout shout--s">8 years of networking, yours to send on.</p>
     <div class="said">
       <p class="said__h">members, in their own words. names blurred.</p>
@@ -123,25 +129,23 @@
         <img src="/assets/members-q3/say-t073-q3.webp" alt="a member's message: i'm looking at your pdfs, it's literally breaking down the music industry. it really shows a producer you have to look at this like you are running a business." width="770" height="687" loading="lazy" decoding="async">
       </div>
     </div>
-  </div>
-</section>
-
-<!-- a voice note. hidden until assets/voice/elaye.m4a exists (js/supply.js checks) -->
-<section class="sec voice on-ink" id="voice" data-src="/assets/voice/elaye.m4a" aria-label="a voice note from ELAYE" hidden>
-  <div class="wrap">
-    <div class="voice__card">
-      <button class="voice__play" type="button" data-voice-play aria-label="play the voice note"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
-      <div class="voice__body">
-        <p class="voice__h">a voice note from me.</p>
-        <div class="voice__track"><i data-voice-bar></i></div>
+    <!-- a voice note. hidden until assets/voice/elaye.m4a exists (js/supply.js checks) -->
+    <div class="voice" id="voice" data-src="/assets/voice/elaye.m4a" role="group" aria-label="a voice note from ELAYE" hidden>
+      <div class="voice__card">
+        <button class="voice__play" type="button" data-voice-play aria-label="play the voice note"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <div class="voice__body">
+          <p class="voice__h">a voice note from me.</p>
+          <div class="voice__track"><i data-voice-bar></i></div>
+        </div>
+        <span class="voice__time" data-voice-time>0:40</span>
       </div>
-      <span class="voice__time" data-voice-time>0:40</span>
+    </div>
     </div>
   </div>
 </section>
 
 <!-- everything in it -->
-<section class="sec inside on-ink" id="inside" aria-labelledby="inside-h">
+<section class="sec inside on-cream grain grain--dark" id="inside" aria-labelledby="inside-h">
   <div class="wrap">
     <h2 class="h" id="inside-h">the board is one part. here's the rest.</h2>
   </div>
@@ -241,11 +245,12 @@
   </div>
 </section>
 
-<section class="sec price on-cream" id="price" aria-labelledby="price-h">
+<!-- price -->
+<section class="sec price on-ink grain" id="price" aria-labelledby="price-h">
   <div class="wrap">
-    <h2 class="h" id="price-h">one payment. in for life.</h2>
+    <h2 class="h price__h" id="price-h">one payment. in for life.</h2>
     <div class="plans">
-      <div class="plan plan--life on-ink">
+      <div class="plan plan--life on-red">
         <p class="plan__name">lifetime</p>
         <p class="plan__price"><b>{{price}}</b> once</p>
         <!--launch--><p class="plan__date">{{price_bare}} until {{until}}. then {{then}}.</p><!--/launch-->
@@ -259,8 +264,9 @@
         <a class="btn btn--line" href="{{buy_monthly}}" data-press="{{buy_monthly_event}}" data-where="price">{{buy_monthly_says}}</a>
       </div>
     </div>
-    <!--launch--><p class="final">final launch. no discounts in 2027.</p><!--/launch-->
-    <!--after--><p class="final">no discounts in 2027.</p><!--/after-->
+    <!--launch--><p class="final stamp">final launch.<br>no discounts in 2027.</p><!--/launch-->
+    <!--after--><p class="final stamp">no discounts<br>in 2027.</p><!--/after-->
+    <div class="price__end">
     <div class="afterpay">
       <h3 class="h3">after you pay</h3>
       <p><b>lifetime:</b> sign in at <a href="https://portal.elaye.store/login">portal.elaye.store</a> with the email you paid with.</p>
@@ -268,12 +274,13 @@
       <p class="afterpay__r">every file is yours the moment you're in, so there are no refunds for change of mind. if your login doesn't work, you get your money back. <a href="https://elaye.store/refund-policy">refund policy</a></p>
     </div>
     <img class="price__said" src="/assets/members-q3/say-t006-q3.webp" alt="a member's message: just got into the lifetime supply and you are selling this way too cheap. i ain't about to leave the studio for weeks." width="660" height="277" loading="lazy" decoding="async">
+    </div>
     <a class="btn btn--dm" href="{{dm}}" data-press="dm" data-where="price">not sure? dm me "{{word}}"</a>
   </div>
 </section>
 
 <!-- questions -->
-<section class="sec qs on-ink" id="questions" aria-labelledby="qs-h">
+<section class="sec qs on-cream grain grain--dark" id="questions" aria-labelledby="qs-h">
   <div class="wrap">
     <h2 class="h" id="qs-h">questions.</h2>
     <details><summary>what is it?</summary><p>a members' portal i run. i post what the artists i'm working with are looking for, and you send beats that fit. you also get all my sounds, two classes, my tools and my private discord.</p></details>
@@ -287,26 +294,31 @@
 </section>
 </main>
 
-<footer class="foot on-ink">
-  <div class="wrap">
-    <div class="foot__cta">
-      <p class="foot__line"><!--launch-->{{price_bare}} until {{until}}. then {{then}}.<!--/launch--><!--after-->{{price}} once. in for life.<!--/after--></p>
+<footer class="foot">
+  <div class="foot__call on-cobalt grain">
+    <i class="foot__ink" aria-hidden="true"></i>
+    <div class="wrap foot__cta">
+      <p class="foot__line"><!--launch-->{{price_bare}} until {{until}}. <span>then {{then}}.</span><!--/launch--><!--after-->{{price}} once. <span>in for life.</span><!--/after--></p>
       <a class="btn btn--buy" href="{{buy}}" data-press="{{buy_event}}" data-where="end">{{buy_says}}</a>
       <p class="foot__or">not sure? <a href="{{dm}}" data-press="dm" data-where="end">dm me "{{word}}"</a></p>
     </div>
-    <nav class="foot__links" aria-label="links">
-      <a href="https://portal.elaye.store/login">log in</a>
-      <a href="https://github.com/prodbyelaye-droid/lifetime-supply-desktop/releases/download/v1.0.3/Lifetime-Supply-mac.dmg">the app for mac</a>
-      <a href="https://github.com/prodbyelaye-droid/lifetime-supply-desktop/releases/download/v1.0.3/Lifetime-Supply-windows.exe">the app for windows</a>
-      <a href="https://elaye.store/license">licence</a>
-      <a href="https://elaye.store/terms">terms</a>
-      <a href="https://elaye.store/privacy">privacy</a>
-      <a href="https://elaye.store/refund-policy">refunds</a>
-      <a href="mailto:hi@elaye.store">hi@elaye.store</a>
-      <a href="https://instagram.com/elxyee">instagram @elxyee</a>
-    </nav>
-    <p class="foot__small">opening the app the first time: on mac, move it to applications first, then open anyway in privacy &amp; security. on windows, more info, then run anyway.</p>
-    <p class="foot__brand"><svg class="rings" aria-hidden="true"><use href="#rings"/></svg>lifetime supply by ELAYE</p>
+  </div>
+  <div class="foot__dock on-ink">
+    <div class="wrap">
+      <nav class="foot__links" aria-label="links">
+        <a href="https://portal.elaye.store/login">log in</a>
+        <a href="https://github.com/prodbyelaye-droid/lifetime-supply-desktop/releases/download/v1.0.3/Lifetime-Supply-mac.dmg">the app for mac</a>
+        <a href="https://github.com/prodbyelaye-droid/lifetime-supply-desktop/releases/download/v1.0.3/Lifetime-Supply-windows.exe">the app for windows</a>
+        <a href="https://elaye.store/license">licence</a>
+        <a href="https://elaye.store/terms">terms</a>
+        <a href="https://elaye.store/privacy">privacy</a>
+        <a href="https://elaye.store/refund-policy">refunds</a>
+        <a href="mailto:hi@elaye.store">hi@elaye.store</a>
+        <a href="https://instagram.com/elxyee">instagram @elxyee</a>
+      </nav>
+      <p class="foot__small">opening the app the first time: on mac, move it to applications, then open anyway in privacy &amp; security. on windows, more info, then run anyway.</p>
+      <p class="foot__brand"><svg class="rings" aria-hidden="true"><use href="#rings"/></svg>lifetime supply by ELAYE</p>
+    </div>
   </div>
 </footer>
 
