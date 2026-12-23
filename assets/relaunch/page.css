@@ -32,7 +32,7 @@ h1{padding:3px 15px 0;text-align:right}h1 .ln{display:block;font-size:calc(var(-
 .card .x{font-size:min(17px,4.36vw);line-height:1.18;padding:7px var(--m) 11px}
 .sent{display:flex;align-items:center;gap:12px;height:40px;padding:0 var(--m);background:var(--orange);font-family:Supply,sans-serif;font-size:19px;letter-spacing:-.04em}
 .base{background:var(--night);padding:12px var(--m) 14px}.base .w{font-size:min(15.2px,3.88vw);line-height:1.24;white-space:nowrap}
-.pr{display:flex;align-items:flex-end;gap:11px;margin:11px 0 11px}.pr b{display:flex;font:400 54px/.76 Supply,sans-serif;letter-spacing:-.065em}.pr small{font-size:.42em;letter-spacing:-.05em;line-height:1;margin:-.02em .06em 0 0}.pr span{font-size:15.5px;line-height:1.16}
+.pr{display:flex;align-items:flex-end;gap:11px;margin:11px 0 11px}.pr b{display:flex;font:400 min(54px,13.7vw)/.76 Supply,sans-serif;letter-spacing:-.065em}.pr small{font-size:.42em;letter-spacing:-.05em;line-height:1;margin:-.02em .06em 0 0}.pr span{font-size:min(15.4px,3.92vw);line-height:1.16;white-space:nowrap}
 .btns{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}.hero .btn{height:54px}
 
 /* the wings only move when something is sent */

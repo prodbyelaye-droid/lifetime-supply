@@ -77,6 +77,10 @@ if (spots.length) {
   }).catch(() => {});
 }
 
+// streams, asked for once a day through api/muso. if that's down, the number in the page stays
+const streams = $('[data-streams]');
+if (streams) fetch('/api/muso').then(r => r.ok ? r.json() : {}).then(d => { const m = Math.floor(d.streams / 1e6); if (m >= 171 && m < 1000) streams.textContent = m + ' million'; }).catch(() => {});
+
 // things that happen when you scroll to them
 if ('IntersectionObserver' in window) {
   const once = (el, share, run) => { if (!el) return; const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); run(); } }, {threshold: share}); io.observe(el); };
