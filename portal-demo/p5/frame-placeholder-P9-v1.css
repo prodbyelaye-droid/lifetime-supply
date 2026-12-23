@@ -46,7 +46,7 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
+@media not all { /* was the visitor's dark setting: the demo stays light */
   :root {
     --ground: #000000; --panel: #000000; --panel-line: #1F2023; --card: #0B0B0C; --card-line: #1F2023;
     --ink: #FFFFFF; --text: #FFFFFF; --meta: #8E9094; --quiet: #1F2023; --hair: #1F2023;
@@ -109,7 +109,7 @@ svg.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-widt
 .tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; background: #E8F2FC; color: var(--ink); font-size: 12px; font-weight: 500; }  /* E7 C: colour c shade, ink words */
 .h-brand { font-family: var(--font-brand); font-weight: 500; letter-spacing: var(--head-track); color: var(--ink); margin: 0; }
 
-@media (prefers-color-scheme: dark) {
+@media not all { /* was the visitor's dark setting: the demo stays light */
   .tile { background: #FFF; } .tile img { filter: invert(1); }
   .nav a.on, .help, .btn-ink { color: #090909; }
   .tag { background: #1F2023; color: #FFF; }

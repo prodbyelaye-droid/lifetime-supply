@@ -87,7 +87,7 @@
   box-shadow: 0 0 0 1px #28292B, inset 0 2px 0 rgba(255,255,255,.07), inset 0 0 0 2px rgba(255,255,255,.05), 0 1px 2px rgba(0,0,0,.22), 0 12px 28px -12px rgba(0,0,0,.28); }
 .cap-round svg { width: 22px; height: 22px; }
 
-@media (prefers-color-scheme: dark) {
+@media not all { /* was the visitor's dark setting: the demo stays light */
   .row .play { background: #1F2023; color: #FFF; }
   .row.playing .play, .row.hover .play { background: #FFF; color: #090909; }
   .row.hover { background: #0F0F0F; }
