@@ -32,6 +32,10 @@ check([now, then].every(h => count(h, `href="${offer.monthlyLink}"`) === 1 && co
 check(words(now).includes(offer.redLine) && words(now).includes(`then ${usd(offer.lifetimeAfter)}`), 'before: the red line, and the price said forwards');
 check(words(then).includes(offer.redLineAfter) && !words(body(then)).includes('final launch') && !new RegExp(`\\b${offer.lifetime}\\b|until \\d`).test(words(then)), 'after: no old price, no end date, no "final launch"');
 check(![now, then].some(h => /\{\{|<!--\/?(before|after)-->/.test(h)), 'nothing left unfilled');
+const part = (html, from, to) => html.slice(html.indexOf(from), html.indexOf(to, html.indexOf(from)));
+check([[now, offer.redLine], [then, offer.redLineAfter]].every(([h, line]) => words(part(h, 'class="slip"', '</section>')).includes(line)), 'the one picture carries the red line');
+const paid = part(now, '<dl class="after">', '</dl>');
+check(words(paid).includes("every file is yours the moment you're in, so there are no refunds for change of mind. if your login doesn't work, you get your money back. your australian consumer law rights aren't affected.") && paid.includes('href="https://elaye.store/refund-policy"'), 'refunds are said in full under "after you pay", with the policy linked');
 
 // 3. what the words may not do
 const said = words(body(now)), start = said.slice(0, said.indexOf('what people ask.'));
@@ -126,6 +130,14 @@ const server = http.createServer((req, res) => {
     check(shots[0] === shots[1], `${width}: looks the same on a light and a dark device`);
   }
 
+  // small phones inside instagram: the price and both buttons have to be whole on the first screen
+  for (const [width, height] of [[360, 600], [375, 553], [390, 600], [320, 568]]) {
+    const p = await open(width, height, 'light');
+    const low = await p.$$eval('.hero .pr, .hero .btn', l => l.map(e => e.getBoundingClientRect().bottom));
+    check(low.length === 3 && Math.max(...low) <= height, `${width}x${height}: the price and both buttons are fully on the first screen`);
+    await p.context().close();
+  }
+
   const page = await open(390, 660, 'dark');
   await page.tap('.bf'); await page.tap('.fl'); await page.tap('.go');
   await page.waitForFunction(() => document.querySelectorAll('.track li.lit').length === 3, null, {timeout: 8000}).then(() => check(true, 'the demo: open, pick, send, and it moves to "sent to artist"'), () => check(false, 'the demo stops moving'));
@@ -138,7 +150,7 @@ const server = http.createServer((req, res) => {
   await page.context().close();
 
   // the widths in between, and every width again once the price has changed
-  for (const [when, sizes] of [['before', [[600, 900], [900, 1200], [1024, 768], [1280, 720], [1920, 1080]]], ['after', [[360, 640], [390, 660], [600, 900], [768, 1024], [1024, 768], [1280, 720], [1440, 900]]]]) {
+  for (const [when, sizes] of [['before', [[600, 900], [900, 1200], [1024, 768], [1280, 720], [1920, 1080]]], ['after', [[360, 600], [360, 640], [390, 660], [600, 900], [768, 1024], [1024, 768], [1280, 720], [1440, 900]]]]) {
     if (when === 'after') clock = ends;
     for (const [width, height] of sizes) {
       const p = await open(width, height, 'light');
