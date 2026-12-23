@@ -4,7 +4,7 @@
 (function () {
   var q = new URLSearchParams(location.search);
   var H = document.documentElement;
-  var dark = q.get('t') === 'dark' || (q.get('t') !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  var dark = q.get('t') === 'dark'; // the page around the demo is always one look, so the visitor's own setting is not followed
   H.setAttribute('data-theme', dark ? 'dark' : 'light'); if (dark) H.classList.add('dark');
   if (innerWidth < 700) H.classList.add('phone');
   H.setAttribute('data-o', q.get('o') || 'a');

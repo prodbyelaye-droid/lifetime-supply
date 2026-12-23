@@ -1,0 +1,4 @@
+Supply and Heros are cut from TeX Gyre Heros by GUST (B. Jackowski and J. M. Nowacki).
+TeX Gyre Heros is released under the GUST Font License, https://www.gust.org.pl/fonts/licenses/GUST-FONT-LICENSE.txt
+Both files here are modified versions: only the characters this page uses are kept, and Supply has its corners
+rounded and its strokes thickened. They are renamed because they are not the original fonts.

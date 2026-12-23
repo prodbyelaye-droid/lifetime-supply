@@ -6,6 +6,10 @@
   },
   "routes": [
     {
+      "src": "^/offer\\.js$",
+      "status": 404
+    },
+    {
       "src": "^/favicon\\.ico$",
       "dest": "/brand/current/favicon.ico"
     },
