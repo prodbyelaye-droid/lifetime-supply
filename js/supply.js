@@ -32,9 +32,14 @@
   (function () {
     var bar = doc.getElementById('top'), first = doc.querySelector('[data-where="first"]'), pic = doc.getElementById('all');
     if (!bar || !first || !('IntersectionObserver' in window)) return;
+    var leaving;
     new IntersectionObserver(function (es) {
-      var e = es[es.length - 1];
-      bar.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0);
+      var e = es[es.length - 1], on = !e.isIntersecting && e.boundingClientRect.top < 0;
+      clearTimeout(leaving);
+      if (on) { bar.classList.remove('is-out'); bar.classList.add('is-on'); return; }
+      if (!bar.classList.contains('is-on')) return;
+      bar.classList.add('is-out');                       // slide away, then hand the bar back to the first screen
+      leaving = setTimeout(function () { bar.classList.remove('is-on', 'is-out'); }, 200);
     }).observe(first);
     if (pic) new IntersectionObserver(function (es) {
       bar.classList.toggle('is-off', es[es.length - 1].intersectionRatio >= 0.6);

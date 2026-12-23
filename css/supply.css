@@ -106,11 +106,15 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .bc__note{font-size:12.5px;color:#6b6d76}
 
 /* ---------- top bar ---------- */
-.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:12px;height:48px;padding:0 var(--pad);color:var(--cream);transition:background-color .2s ease,transform .25s ease}
+/* the top bar belongs to the first screen and scrolls away with it. once the first button has gone it comes back, solid and fixed */
+.top{position:absolute;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:12px;height:48px;padding:0 var(--pad);color:var(--cream);transition:transform .25s ease}
 .top__brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-stretch:92%;font-size:18px;letter-spacing:-.035em;margin-right:auto}
 .top__login{font-weight:600;font-size:15px;letter-spacing:-.015em;text-decoration:none;padding:10px 0 10px 10px}
 .top__buy{display:none;align-items:center;height:36px;padding:0 15px;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:800;font-size:15px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
-.top.is-on{background:var(--ink);box-shadow:0 1px 0 var(--rule)}
+.top.is-on{position:fixed;background:var(--ink);box-shadow:0 1px 0 var(--rule);animation:top-in .25s ease}
+.top.is-out{animation:top-out .2s ease forwards}
+@keyframes top-in{from{transform:translateY(-100%)}}
+@keyframes top-out{to{transform:translateY(-100%)}}
 .top.is-on .top__buy{display:flex}
 .top.is-on .top__login{display:none}
 .top.is-off{transform:translateY(-100%)}
@@ -248,9 +252,14 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .me .shout{margin-top:30px}
 .said{margin-top:28px}
 .said__h{font-size:13px;color:var(--fg-3);font-weight:500}
-.said__row{display:flex;gap:10px;margin:10px calc(-1*var(--pad)) 0;padding:0 var(--pad) 4px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+/* every column is the same height: a tall message, or two short ones stacked. heights are set, widths follow each picture */
+.said__row{--h:min(67vw,290px);display:flex;gap:10px;margin:10px calc(-1*var(--pad)) 0;padding:0 var(--pad) 4px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .said__row::-webkit-scrollbar{display:none}
-.said__row img{flex:none;width:min(76vw,330px);align-self:center;border-radius:14px;scroll-snap-align:start}
+.said__row img{display:block;border-radius:14px}
+.said__row>img{flex:none;height:var(--h);width:auto;scroll-snap-align:start}
+/* --r: the two pictures' height over width, added up (240/533 + 305/784) */
+.said__two{--r:.8393;flex:none;display:flex;flex-direction:column;justify-content:space-between;height:var(--h);width:calc((var(--h) - 10px) / var(--r));scroll-snap-align:start}
+.said__two img{width:100%;height:auto}
 
 /* the voice note */
 .voice{margin-top:26px}
@@ -284,7 +293,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .kits span{display:block;margin-top:8px;font-size:13.5px;font-weight:650;line-height:1.12;letter-spacing:-.02em}
 .kits button[aria-pressed=true] img{outline:2.5px solid var(--fg);outline-offset:2px}
 .kits__only{aspect-ratio:1;border-radius:6px;background:var(--ink);color:var(--cream);padding:12px 11px;display:flex;flex-direction:column;justify-content:space-between}
-.kits__only b{font-weight:800;font-stretch:74%;letter-spacing:-.045em;font-size:30px;font-size:min(38px,25cqw);line-height:.84}
+.kits__only b{font-weight:800;font-stretch:74%;letter-spacing:-.045em;font-size:30px;font-size:min(34px,22.5cqw);line-height:.84}
 .kits__only span{margin:0;font-size:12.5px;font-weight:600;line-height:1.12;opacity:.8}
 .kits__player{margin-top:14px;border-radius:12px;overflow:hidden;background:var(--ink-3)}
 .kits__player iframe{display:block;width:100%;height:300px;border:0}
@@ -315,8 +324,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
   padding:calc(var(--tooth) + 1.2em) 1.7em calc(var(--tooth) + 1.1em);
   -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--tooth)*2) 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(var(--tooth)*2) 51% repeat-x;
   mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--tooth)*2) 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(var(--tooth)*2) 51% repeat-x}
-/* one dead line of the print head, top to bottom, cutting whatever it crosses */
-.slip::after{content:"";position:absolute;z-index:1;left:66%;top:0;bottom:0;width:1px;background:var(--cream);pointer-events:none}
 .slip__brand{display:grid;grid-template-columns:auto 1fr;column-gap:.8em;align-items:center}
 .slip__brand .rings{width:3.5em;height:2.3em;grid-row:1 / 3}
 .slip__brand b{font-weight:800;font-stretch:90%;letter-spacing:-.04em;font-size:2.1em;line-height:1}
@@ -424,7 +431,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
   .me .shout{margin-top:56px}
   .said{margin-top:44px}
   .said__h{font-size:14px}
-  .said__row img{width:340px}
+  .said__row{--h:300px;gap:14px}
   .part{padding:72px 0 76px}
   .part__p{font-size:18px}
   .part__note{font-size:14.5px}
