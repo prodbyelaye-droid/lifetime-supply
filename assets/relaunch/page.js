@@ -64,4 +64,34 @@ if (voice) fetch(voice.dataset.voice, {method: 'HEAD'}).then(r => {
   a.addEventListener('play', show); a.addEventListener('pause', show); a.addEventListener('ended', show);
   a.addEventListener('timeupdate', () => { fill.style.clipPath = `inset(0 ${100 - 100 * a.currentTime / (a.duration || 1)}% 0 0)`; });
 }).catch(() => {});
+
+// the live number of briefs. if the board can't be reached, or the count is old, the page keeps the number it came with
+const spots = all('[data-briefs]'), minute = 60000;
+if (spots.length) {
+  const day = new Intl.DateTimeFormat('en-CA', {timeZone: 'Australia/Sydney'}), stop = new AbortController();
+  setTimeout(() => stop.abort(), 8000);
+  fetch('https://portal.elaye.store/api/public/brief-count', {credentials: 'omit', cache: 'no-store', signal: stop.signal}).then(r => r.ok ? r.json() : {}).then(({open, checkedAt, countedAt}) => {
+    const now = Date.now();
+    if (![open, checkedAt, countedAt].every(Number.isSafeInteger) || open < 10 || checkedAt > countedAt || countedAt > now + minute || now - checkedAt >= 10 * minute || now - countedAt >= 5 * minute || day.format(countedAt) !== day.format(now)) return;
+    spots.forEach(s => { s.textContent = Math.floor(open / 10) * 10 + '+'; });
+  }).catch(() => {});
+}
+
+// things that happen when you scroll to them
+if ('IntersectionObserver' in window) {
+  const once = (el, share, run) => { if (!el) return; const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); run(); } }, {threshold: share}); io.observe(el); };
+  once($('.ticket'), .5, () => count('saw the price', true));
+  const one = $('.one');
+  if (one) { one.classList.add('wait'); once($('.stamp', one), .7, () => { one.classList.remove('wait'); one.classList.add('hit'); }); }
+  const strip = $('.strip'), near = new Set();
+  const io = new IntersectionObserver(list => { list.forEach(x => near[x.isIntersecting ? 'add' : 'delete'](x.target)); strip.classList.toggle('up', !near.size); });
+  if (strip) all('.hero .btns, .track .btns, .one, .price, footer').forEach(x => io.observe(x));
+}
+
+// when the price changes while the page is open, load it again. the server decides the price, not the phone's clock
+const left = Number(document.documentElement.dataset.left);
+if (left > 0) {
+  const end = Date.now() + left + 3000, look = () => { if (Date.now() >= end) location.reload(); else if (end - Date.now() < 864e5) setTimeout(look, end - Date.now() + 50); };
+  look(); addEventListener('pageshow', look); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });
+}
 })();

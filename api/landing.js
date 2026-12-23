@@ -31,6 +31,7 @@ function words(now, o) {
     monthly_plain: String(o.monthly),
     month_it_passes: MONTHS[months - 1] || String(months),
     end_day: day(ends, 'America/New_York'),
+    end_year: at(ends, 'America/New_York', {year: 'numeric'}),
     end_moment: moment(ends, 'new york', 'America/New_York'),
     end_sydney: moment(ends, 'sydney', 'Australia/Sydney'),
     ends_iso: new Date(ends).toISOString(),
