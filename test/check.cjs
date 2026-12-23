@@ -74,6 +74,17 @@ const server = http.createServer((req, res) => {
     await page.goto(home); await page.evaluate(() => document.fonts.ready);
     return page;
   };
+  // words that touch the edge of the screen, and anything that makes the page scroll sideways
+  const edges = page => page.evaluate(() => {
+    const out = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), range = document.createRange();
+    for (let t; (t = walk.nextNode());) {
+      if (!t.data.trim() || t.parentElement.closest('.live, script, svg') || getComputedStyle(t.parentElement).visibility === 'hidden') continue;
+      range.selectNodeContents(t); const r = range.getBoundingClientRect();
+      if (r.width && (r.right > innerWidth - 4 || r.left < 4)) out.push(t.data.trim());
+    }
+    if (document.documentElement.scrollWidth > innerWidth) out.push(`the page is ${document.documentElement.scrollWidth} wide`);
+    return out;
+  });
   for (const [width, height] of [[360, 640], [390, 660], [430, 740], [768, 1024], [1440, 900]]) {
     const shots = [];
     for (const scheme of ['light', 'dark']) {
@@ -89,16 +100,7 @@ const server = http.createServer((req, res) => {
         check(one <= height, 'the one picture fits one phone screen');
       }
       await page.evaluate(async () => { for (const i of document.images) i.loading = 'eager'; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); });
-      const wide = await page.evaluate(() => {
-        const out = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), range = document.createRange();
-        for (let t; (t = walk.nextNode());) {
-          if (!t.data.trim() || t.parentElement.closest('.live, script, svg') || getComputedStyle(t.parentElement).visibility === 'hidden') continue;
-          range.selectNodeContents(t); const r = range.getBoundingClientRect();
-          if (r.width && (r.right > innerWidth - 4 || r.left < 4)) out.push(t.data.trim());
-        }
-        if (document.documentElement.scrollWidth > innerWidth) out.push(`the page is ${document.documentElement.scrollWidth} wide`);
-        return out;
-      });
+      const wide = await edges(page);
       check(!wide.length, `${width} ${scheme}: no sideways scroll, no words touching the edge${wide.length ? ': ' + wide.join(' / ') : ''}`);
       shots.push((await page.screenshot({fullPage: true})).toString('base64'));
       await page.context().close();
@@ -118,8 +120,12 @@ const server = http.createServer((req, res) => {
   await page.context().close();
 
   clock = ends;
-  const after = await open(390, 660, 'light');
-  check(await after.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector('.life .amt').getBoundingClientRect().right <= document.querySelector('.life').getBoundingClientRect().right), 'after the date the bigger price still fits');
+  for (const [width, height] of [[360, 640], [390, 660], [768, 1024], [1440, 900]]) {
+    const after = await open(width, height, 'light');
+    const out = await edges(after), ticket = await after.evaluate(() => { const box = s => document.querySelector(s).getBoundingClientRect(); return box('.ticket').right <= innerWidth - 8 && box('.life .amt').right <= box('.life').right - 8 && box('.month .btn').right <= box('.ticket').right; });
+    check(!out.length && ticket, `${width}: after the date the bigger price still fits${out.length ? ': ' + out.join(' / ') : ''}`);
+    await after.context().close();
+  }
 
   check(!errors.length, `no script errors${errors.length ? ': ' + errors.join('; ') : ''}`);
   await browser.close(); server.close();

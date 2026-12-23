@@ -26,6 +26,7 @@ function words(now, o) {
     before,
     price: money(price),
     price_plain: String(price),
+    price_wide: String(String(price).length + (price > 999 ? .5 : 0)),
     price_after: money(o.lifetimeAfter),
     monthly: money(o.monthly),
     monthly_plain: String(o.monthly),
