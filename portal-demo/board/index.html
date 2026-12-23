@@ -15,9 +15,9 @@
 })();
 </script>
 <style>
-@font-face{font-family:"Albert Sans";src:url(../p9/fonts/AlbertSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Albert Sans";src:url(../p9/fonts/AlbertSans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Albert Sans";src:url(../p9/fonts/AlbertSans-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(/fonts/albert-sans/AlbertSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(/fonts/albert-sans/AlbertSans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(/fonts/albert-sans/AlbertSans-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{color-scheme:light;--bg:#fff;--side:#f6f6f8;--fg:#121214;--mut:#6b6d76;--mut2:#8d8f98;--line:#e9eaee;--chip:#f1f2f5;--blue:#1d46ae;--blue-soft:#e6effc;--blue-dash:#7aa7e8;--on:#fff;--card:#fff;--coach:#0b0c10;--coach-fg:#f4eedd;--red:#f4562b}
 [data-theme=dark]{color-scheme:dark;--bg:#000;--side:#0b0b0d;--fg:#f3f3f4;--mut:#9a9ca6;--mut2:#7c7e88;--line:#23242a;--chip:#17181c;--blue:#3d78cf;--blue-soft:#0f1b33;--blue-dash:#31579b;--on:#fff;--card:#0b0b0d}
 *{box-sizing:border-box}
@@ -35,7 +35,7 @@ svg{display:block;flex:none}
 .top .here{font-weight:500;white-space:nowrap}
 .top .slash{color:var(--mut2)}
 .top .r{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;line-height:1;color:var(--mut);background:var(--chip);border-radius:999px;padding:6px 10px;white-space:nowrap}
-.stage{position:relative;flex:1;min-height:0}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden}
 .view{position:absolute;inset:0;padding:16px 16px 14px;overflow:hidden;opacity:0;transform:translateX(14px);pointer-events:none;visibility:hidden;transition:opacity .22s ease,transform .22s ease,visibility 0s .22s}
 .view.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .22s ease,transform .22s ease}
 .view.left{transform:translateX(-14px)}
