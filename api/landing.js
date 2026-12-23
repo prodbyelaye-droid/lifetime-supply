@@ -40,6 +40,7 @@ function words(now, o) {
     link_dm: o.dmLink,
     dm_word: o.dmWord,
     email: o.email,
+    stamp_width: String(Math.min(520, 74 * ('us$' + money(price)).length + 40)),
     ms_left: String(before ? ends - now : 0),
   };
 }

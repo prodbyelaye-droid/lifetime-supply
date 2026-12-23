@@ -44,6 +44,15 @@ if (demo) {
   });
 }
 
+// kit previews: nothing loads from soundcloud until someone presses play
+all('[data-sc]').forEach(b => b.addEventListener('click', () => {
+  const list = b.closest('.kits'); let f = $('.player');
+  if (!f) { f = document.createElement('iframe'); f.className = 'player'; f.allow = 'autoplay'; list.after(f); }
+  f.title = b.getAttribute('aria-label');
+  f.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent('https://api.soundcloud.com/playlists/' + b.dataset.sc) + '&color=%230f3bd0&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false';
+  all('li', list).forEach(li => li.classList.toggle('on', li.contains(b)));
+}));
+
 // the voice note: hidden until the file is there
 const voice = $('[data-voice]');
 if (voice) fetch(voice.dataset.voice, {method: 'HEAD'}).then(r => {
