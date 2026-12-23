@@ -87,7 +87,7 @@
     fetch(src, { method: 'HEAD' }).then(function (r) {
       var type = r.headers.get('content-type') || '';
       if (!r.ok || !/^(audio|video)\//.test(type)) return;
-      var audio = new Audio(); audio.preload = 'none'; audio.src = src;
+      var audio = new Audio(); audio.preload = 'metadata'; audio.src = src;
       var btn = box.querySelector('[data-voice-play]'), bar = box.querySelector('[data-voice-bar]'), time = box.querySelector('[data-voice-time]');
       function clock(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
       function draw() {

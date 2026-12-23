@@ -14,7 +14,8 @@
   --ink-3:#1d1f29;
   --cream:#f4eedd;
   --cream-2:rgba(244,238,221,.72);
-  --cream-3:rgba(244,238,221,.44);
+  --cream-3:rgba(244,238,221,.44);   /* hairlines */
+  --cream-3t:rgba(244,238,221,.58);  /* the faintest small type: 5.9:1 on ink */
   --rule:rgba(244,238,221,.16);
   --red:#df4a1f;      /* the creator suite sleeve */
   --red-hi:#f4562b;   /* the same red, for small type on ink */
@@ -25,15 +26,15 @@
   --grain-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --pad:16px;
   --gap:48px;
-  --fg:var(--cream);--fg-2:var(--cream-2);--fg-3:var(--cream-3);--line:var(--rule);--hot:var(--red-hi);
+  --fg:var(--cream);--fg-2:var(--cream-2);--fg-3:var(--cream-3t);--line:var(--rule);--hot:var(--red-hi);
 }
 
 /* fields of colour, straight off the covers. text colours follow the field */
-.on-ink{--btn:var(--cream);--btn-fg:var(--ink);background:var(--ink);color:var(--cream);--fg:var(--cream);--fg-2:var(--cream-2);--fg-3:var(--cream-3);--line:var(--rule);--hot:var(--red-hi)}
+.on-ink{--btn:var(--cream);--btn-fg:var(--ink);background:var(--ink);color:var(--cream);--fg:var(--cream);--fg-2:var(--cream-2);--fg-3:var(--cream-3t);--line:var(--rule);--hot:var(--red-hi)}
 .on-red{--btn:var(--ink);--btn-fg:var(--cream);background:var(--red);color:var(--ink);--fg:var(--ink);--fg-2:rgba(11,12,16,.8);--fg-3:rgba(11,12,16,.6);--line:rgba(11,12,16,.26);--hot:var(--cream)}
 .on-cobalt{--btn:var(--cream);--btn-fg:var(--ink);background:var(--cobalt);color:var(--cream);--fg:var(--cream);--fg-2:rgba(244,238,221,.84);--fg-3:rgba(244,238,221,.62);--line:rgba(244,238,221,.26);--hot:var(--cream)}
 .on-cream .shout{color:var(--cobalt)}
-.on-cream{--btn:var(--ink);--btn-fg:var(--cream);background:var(--cream);color:var(--ink);--fg:var(--ink);--fg-2:rgba(11,12,16,.76);--fg-3:rgba(11,12,16,.54);--line:rgba(11,12,16,.2);--hot:var(--red)}
+.on-cream{--btn:var(--ink);--btn-fg:var(--cream);background:var(--cream);color:var(--ink);--fg:var(--ink);--fg-2:rgba(11,12,16,.76);--fg-3:rgba(11,12,16,.64);--line:rgba(11,12,16,.2);--hot:var(--red)}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:60px;background:var(--ink);color-scheme:dark}
@@ -89,7 +90,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .bc__tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .bc__tag{font-size:12px;font-weight:600;line-height:1;padding:5px 8px;border-radius:6px;background:#1d46ae;color:#fff}
 .bc__tag--line{background:#fff;color:#121214;box-shadow:inset 0 0 0 1px #d9dbe1;font-weight:500}
-.bc__closes{color:#6b6d76;font-size:12.5px;margin-left:2px}
 .bc__meta{margin-left:auto;color:#6b6d76;font-size:12.5px}
 .bc__who{display:flex;align-items:center;gap:8px;margin-top:10px}
 .bc__lock{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#4a4c55;background:#f1f2f5;border-radius:999px;padding:4px 10px 4px 8px;white-space:nowrap}
@@ -153,7 +153,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
   .hero__dock{padding-top:77px}
   .hero__dm{min-height:36px}
 }
-@media (max-width:349px){.hero__get{white-space:normal}.hero__get span{display:block}.bc__closes{display:none}}
+@media (max-width:349px){.hero__get{white-space:normal}.hero__get span{display:block}}
 /* taller phones: more of the card comes out */
 @media (max-width:699px) and (min-height:704px){.hero__shot .bc__refs{display:flex}}
 @media (max-width:699px) and (min-height:780px){
@@ -222,6 +222,9 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 /* the board */
 .board{padding:46px 0 50px;overflow:hidden}
 .board__ink{position:absolute;z-index:-1;right:-190px;bottom:-250px;width:640px;height:578px;background:var(--ink);-webkit-mask:url(/assets/supply/tex-mass-wide.webp) center/100% 100% no-repeat;mask:url(/assets/supply/tex-mass-wide.webp) center/100% 100% no-repeat;transform:rotate(168deg);pointer-events:none}
+.board__n{margin-top:16px;line-height:1.04}
+.board__n>span{display:inline-block}
+.board .lede{margin-top:10px}
 .try{margin-top:22px;font-weight:700;font-size:15px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;color:var(--fg)}
 .try::after{content:"";flex:1;height:1.5px;background:var(--line)}
 .demo{width:min(100% - 20px,1060px);margin:14px auto 0;border-radius:22px;overflow:hidden;background:#fff;position:relative;z-index:2}
@@ -229,7 +232,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .board .shout{width:min(100% - 2*var(--pad),1120px);margin:34px auto 0}
 
 /* me */
-.me{}
+.me{padding-bottom:32px}
 .me__top{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:end}
 .me__pic{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:var(--ink-3)}
 .me__pic>img:first-child{width:100%;height:100%;object-fit:cover;object-position:50% 16%}
@@ -251,6 +254,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .more-names{margin-top:16px;font-size:14px;line-height:1.42;color:var(--fg-2)}
 .me .shout{margin-top:30px}
 .said{margin-top:28px}
+.me__note{margin-top:10px;font-size:13.5px;line-height:1.35;color:var(--fg-2);font-weight:500;max-width:30em}
 .said__h{font-size:13px;color:var(--fg-3);font-weight:500}
 /* every column is the same height: a tall message, or two short ones stacked. heights are set, widths follow each picture */
 .said__row{--h:min(67vw,290px);display:flex;gap:10px;margin:10px calc(-1*var(--pad)) 0;padding:0 var(--pad) 4px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -278,8 +282,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 /* everything in it */
 .inside{padding-bottom:0}
 .part{position:relative;padding:26px 0 30px;border-top:1.5px solid var(--line)}
-.inside{padding-top:8px}
-.inside>.wrap{padding-bottom:30px}
+.inside{padding-top:38px}
+.inside>.wrap{padding-bottom:16px}
 .part__n{font-weight:600;font-size:17px;letter-spacing:-.02em;line-height:1}
 .part__n b{font-weight:800;font-stretch:72%;letter-spacing:-.045em;font-size:clamp(56px,16.6vw,150px);line-height:.8;margin-right:.08em;font-variant-numeric:lining-nums}
 .part__h{font-weight:750;font-stretch:90%;letter-spacing:-.04em;line-height:.98;font-size:clamp(25px,6.9vw,40px);margin-top:14px;text-wrap:balance}
@@ -334,16 +338,16 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 /* a counted line: the name and what it is on the left, the number and what it counts on the right, as one block */
 .slip__item{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.7em;align-items:start}
 .slip__row{grid-column:1;display:flex;align-items:baseline}
-.slip__row span{font-weight:800;font-stretch:86%;letter-spacing:-.035em;font-size:1.74em;line-height:1.1;white-space:nowrap}
+.slip__row span{font-weight:800;font-stretch:86%;letter-spacing:-.035em;word-spacing:.08em;font-size:1.74em;line-height:1.1;white-space:nowrap}
 .slip__row i{flex:1;min-width:1em;border-bottom:2px dotted var(--ink);opacity:.45;margin:0 0 0 .6em;transform:translateY(-.3em)}
 .slip__n{grid-column:2;grid-row:1 / span 2;display:grid;justify-items:end;margin-top:.32em}
-.slip__n b{font-weight:900;font-stretch:80%;letter-spacing:-.045em;font-size:3em;line-height:.74;font-variant-numeric:lining-nums;white-space:nowrap}
+.slip__n b{font-weight:900;font-stretch:80%;letter-spacing:-.028em;font-size:3em;line-height:.74;font-variant-numeric:lining-nums;white-space:nowrap}
 .slip__n small{font-weight:700;font-stretch:92%;letter-spacing:-.012em;font-size:var(--cap);line-height:1.1;margin-top:.12em}
 .slip__cap{grid-column:1;font-weight:500;font-stretch:96%;letter-spacing:-.008em;font-size:var(--cap);line-height:1.2;margin-top:.08em}
 /* the lines with nothing to count */
 .slip__plus{position:relative;padding-left:1.1em;font-weight:500;font-stretch:96%;letter-spacing:-.008em;font-size:var(--cap);line-height:1.3;white-space:nowrap}
 .slip__plus::before{content:"+";position:absolute;left:0;top:0;font-weight:900;font-size:1.5em;line-height:.9}
-.slip__plus b{font-weight:800;font-stretch:86%;letter-spacing:-.035em;font-size:1.487em;line-height:1}
+.slip__plus b{font-weight:800;font-stretch:86%;letter-spacing:-.035em;word-spacing:.1em;font-size:1.487em;line-height:1}
 .slip__item + .slip__plus{margin-top:.3em}
 .slip__plus + .slip__plus{margin-top:-.32em}
 .slip__total{margin-top:.6em;padding-top:.5em;border-top:1.5px solid var(--ink);position:relative}
@@ -377,12 +381,13 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .price__h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .plans{display:grid;gap:12px}
 .plan{padding:20px 20px 20px}
-.plan--month{box-shadow:inset 0 0 0 1.5px var(--fg-3);padding:16px 20px 18px}
+.plan--month{box-shadow:inset 0 0 0 1.5px var(--cream-3);padding:16px 20px 18px}
 .plan__name{font-weight:700;font-size:16px;letter-spacing:-.02em}
 .plan__price{margin-top:8px;font-weight:650;font-size:19px;letter-spacing:-.03em;line-height:1}
 .plan__price b{font-weight:800;font-stretch:72%;letter-spacing:-.045em;font-size:clamp(76px,22vw,150px);line-height:.8;margin-right:.05em}
 .plan--month .plan__price b{font-size:clamp(40px,11vw,64px)}
 .plan__date{margin-top:14px;font-weight:800;font-stretch:90%;font-size:21px;letter-spacing:-.035em;line-height:1.05}
+.plan__fine{margin-top:5px;font-size:13px;line-height:1.3;font-weight:500}
 .plan__p{margin-top:10px;font-size:15px;line-height:1.34;color:var(--fg-2)}
 .plan--life .plan__p{color:var(--fg);font-weight:500}
 .plan--life .plan__price{color:var(--cream)}
@@ -395,7 +400,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .afterpay p{margin-top:8px}
 .afterpay__r{color:var(--fg-2)}
 .price__said{margin-top:22px;border-radius:14px;width:min(100%,400px)}
-.price .btn--dm{margin-top:18px;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg-3)}
+.price .btn--dm{margin-top:18px;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--cream-3)}
 
 /* questions */
 .qs .h{margin-bottom:18px}
@@ -416,7 +421,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .foot__or{font-size:15px;font-weight:600;text-align:center;padding:4px 0}
 .foot__dock{padding:26px 0 calc(30px + env(safe-area-inset-bottom))}
 .foot__links{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:15px;font-weight:500}
-.foot__links a{padding:7px 0;text-decoration:none;border-bottom:1px solid var(--fg-3)}
+.foot__links a{padding:7px 0;text-decoration:none;border-bottom:1px solid var(--cream-3)}
 .foot__small{margin-top:18px;font-size:13px;line-height:1.4;color:var(--fg-3);max-width:44em}
 .foot__brand{margin-top:22px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-.03em}
 .foot__brand .rings{width:30px;height:20px}
@@ -424,6 +429,9 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 /* ---------- wider screens ---------- */
 @media (min-width:720px){
   :root{--pad:32px;--gap:104px}
+  .me{padding-bottom:var(--gap)}
+  .inside{padding-top:var(--gap)}
+  .inside>.wrap{padding-bottom:40px}
   .lede{font-size:20px;line-height:1.34}
   .board{padding:92px 0 96px}
   .board .shout{margin-top:64px}

@@ -21,6 +21,7 @@ function values(o) {
     monthly_bare: o.monthly.says,
     monthly_number: String(o.monthly.price),
     until: o.endsSays,
+    ends_exact: o.endsExact,
     ends: o.ends,
     ends_day: o.ends.slice(0, 10),
     // the main button buys on Stripe. if its link is not a real Stripe link it becomes the DM button, never a dead one

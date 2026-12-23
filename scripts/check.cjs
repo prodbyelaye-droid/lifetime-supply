@@ -73,6 +73,12 @@ ok(!/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(all), 'there is an emoji in t
 const caps = (all.match(/\b[A-Z][A-Za-z]*\b/g) || []).filter(w => !['ELAYE', 'US', 'IN'].includes(w));
 ok(caps.length === 0, 'these words are not lowercase: ' + [...new Set(caps)].join(', '));
 for (const no of ['guarantee', '3000', '3,000', 'placement service']) ok(!all.toLowerCase().includes(no), `"${no}" is on the page.`);
+// the board's number is said plainly: never 'live', 'open' or 'right now' on it. example briefs carry no bpm and no closing date
+for (const no of ['live briefs', 'open briefs', 'right now', 'closes in', 'days left', 'bpm', 'with references', 'brief deadlines']) ok(!all.toLowerCase().includes(no), `"${no}" is on the page. the board is not described that way.`);
+// the board demo is part of the page, so its words follow the same rules
+const demoSrc = fs.readFileSync('portal-demo/board/index.html', 'utf8');
+ok(!/[\u2013\u2014]/.test(demoSrc), 'there is a long dash in the board demo.');
+for (const no of ['hrs ago', 'hr ago', 'each one', 'guarantee', 'live briefs', 'open briefs', 'right now', 'days left', 'day left', 'closes ']) ok(!demoSrc.includes(no), `"${no}" is in the board demo.`);
 
 /* 5. in a browser */
 let chromium;
@@ -128,6 +134,11 @@ const server = http.createServer((req, res) => {
       if (ok(!!demo, `${tag}: the board demo did not load.`)) {
         ok(await demo.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(255, 255, 255)', `${tag}: the board demo went dark with the device.`);
         ok(await demo.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${tag}: the board demo scrolls sideways.`);
+        if (w === 390 && scheme === 'light') {
+          const shown = await demo.evaluate(() => (document.body.innerText.match(/[A-Za-z0-9$][A-Za-z0-9$'’,.+&-]*/g) || []).length);
+          notes.push(`the board demo shows ${shown} more words on its first screen (${count(before) + shown} with the page's, limit 900)`);
+          ok(count(before) + shown <= 900, `with the demo's first screen there are ${count(before) + shown} words before the questions. the limit is 900.`);
+        }
       }
       ok(errors.length === 0, `${tag}: ${errors.join(' | ')}`);
       await ctx.close();

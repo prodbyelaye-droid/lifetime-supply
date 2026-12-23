@@ -44,7 +44,6 @@ h1{font-size:25px;line-height:1.08;font-weight:500;letter-spacing:-.03em;margin:
 .sub{color:var(--fg);margin:5px 0 0;font-size:14.5px;line-height:1.32}
 .count{display:inline-flex;align-items:baseline;gap:7px;border:1px solid var(--line);border-radius:12px;padding:7px 12px 8px;margin-top:10px;line-height:1.2}
 .count b{font-weight:600;font-size:15px}
-.count span{color:var(--mut);font-size:13px}
 .lanes{display:none;gap:7px;margin-top:11px;overflow:hidden;white-space:nowrap;pointer-events:none}
 .lane{padding:7px 13px;border-radius:10px;background:var(--chip);font-size:14px;line-height:1.15}
 .lane.on{background:var(--fg);color:var(--bg)}
@@ -53,26 +52,23 @@ h1{font-size:25px;line-height:1.08;font-weight:500;letter-spacing:-.03em;margin:
 .list{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
 .row{display:block;width:100%;padding:11px 14px 11px;border-top:1px solid var(--line);position:relative}
 .row:first-child{border-top:0}
-.row .r1{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}
-.row .r1 span{color:var(--mut);font-size:13px}
+.row .r1{display:block;font-size:14.5px}
 .row .want{font-size:15.5px;line-height:1.28;font-weight:500;letter-spacing:-.014em;margin:4px 0 7px;display:block}
 .row .r3{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .tag{font-size:12.5px;font-weight:600;line-height:1;padding:5px 8px;border-radius:6px;background:var(--blue);color:var(--on)}
 .tag.line{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line);font-weight:500}
 .lock{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;line-height:1;color:var(--mut);background:var(--chip);border-radius:999px;padding:5px 10px 5px 8px}
 .lock svg{width:11px;height:11px}
-.closes{margin-left:auto;color:var(--mut);font-size:12.5px;white-space:nowrap}
 .fade{position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(to bottom,transparent,var(--bg) 58%);pointer-events:none}
 .more{position:absolute;left:0;right:0;bottom:9px;text-align:center;color:var(--mut);font-size:13px;pointer-events:none}
 
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-size:14px;padding:2px 6px 2px 0}
 .back svg{width:16px;height:16px}
 .btags{display:flex;gap:6px;margin-top:10px;align-items:center}
-.btags .closes{font-size:13px}
 .bmeta{font-size:16.5px;font-weight:500;letter-spacing:-.02em;margin:10px 0 7px}
 h2{font-size:16px;font-weight:600;letter-spacing:-.02em;margin:13px 0 7px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .after{font-size:16px;line-height:1.3;margin:0}
-.refs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .ref{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:7px 8px;font-size:12.5px;color:var(--mut);min-width:0}
 .ref i{width:18px;height:18px;border-radius:5px;background:var(--blue);position:relative;flex:none}
 .ref i::after{content:"";position:absolute;left:7px;top:5px;border-left:6px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent}
@@ -133,7 +129,6 @@ h2{font-size:16px;font-weight:600;letter-spacing:-.02em;margin:13px 0 7px;paddin
 .row.cue::after{content:"";position:absolute;inset:4px;border-radius:14px;box-shadow:0 0 0 1.5px var(--blue);animation:glow 1.7s ease-in-out infinite;pointer-events:none}
 .tap{position:absolute;right:14px;top:11px;font-size:12.5px;font-weight:600;color:var(--blue);display:none}
 .row.cue .tap{display:block}
-.row.cue .r1 span{visibility:hidden}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(29,70,174,.5)}75%,100%{box-shadow:0 0 0 11px rgba(29,70,174,0)}}
 @keyframes glow{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes drop{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
@@ -200,11 +195,11 @@ h2{font-size:16px;font-weight:600;letter-spacing:-.02em;margin:13px 0 7px;paddin
       <section class="view on" id="v-board" aria-label="the board">
         <h1>the board.</h1>
         <p class="sub">what the artists i'm working with are looking for.</p>
-        <div class="count"><b id="count">230+ live briefs</b><span>right now</span></div>
+        <div class="count"><b id="count">230+ briefs</b></div>
         <div class="lanes" aria-hidden="true"><span class="lane on">all lanes</span><span class="lane">urgent</span><span class="lane">hot</span><span class="lane">warm</span><span class="lane">cold</span></div>
         <p class="eg">example briefs. inside, every brief names the artist.</p>
         <div class="list" id="list"></div>
-        <div class="fade"></div><div class="more" id="more">and 230+ more inside</div>
+        <div class="fade"></div><div class="more" id="more">230+ briefs inside</div>
       </section>
 
       <!-- 2. one brief -->
@@ -216,8 +211,8 @@ h2{font-size:16px;font-weight:600;letter-spacing:-.02em;margin:13px 0 7px;paddin
           <span class="lock"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="5.2" width="8" height="5.6" rx="1.4"/><path d="M4 5V3.6a2 2 0 0 1 4 0V5"/></svg>the artist's name shows here once you're in</span>
           <h2>what they're after</h2>
           <p class="after" id="b-after"></p>
-          <h2>references</h2>
-          <div class="refs" aria-label="three reference tracks, names shown inside"><span class="ref"><i></i>3:12</span><span class="ref"><i></i>2:48</span><span class="ref"><i></i>3:31</span></div>
+          <div id="b-songs"><h2 id="b-songs-h">1 song to match</h2>
+          <div class="refs" id="b-refs"><span class="ref"><i></i>named inside</span></div></div>
         </div>
         <div class="submit" id="submit">
           <b>submit for this brief</b>
@@ -237,11 +232,11 @@ h2{font-size:16px;font-weight:600;letter-spacing:-.02em;margin:13px 0 7px;paddin
             <div class="f">sent to <b id="s-brief">the r&amp;b brief</b></div>
             <ol class="steps" id="steps">
               <li><span class="dot"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.4 2.4 4.6-5"/></svg></span><div class="l">new</div><div class="w">just now. you get a receipt by email.</div></li>
-              <li><span class="dot"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.4 2.4 4.6-5"/></svg></span><div class="l">in review</div><div class="w">i'm listening.</div></li>
+              <li><span class="dot"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.4 2.4 4.6-5"/></svg></span><div class="l">in review</div><div class="w">i go through these myself.</div></li>
               <li><span class="dot"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.4 2.4 4.6-5"/></svg></span><div class="l">sent to artist</div><div class="w">it fits, so it went on.</div></li>
             </ol>
           </div>
-          <p class="hand" id="hand">that's a demo, so it moved on its own. inside, i go through the sends myself and move each one by hand. i only pass on what fits.</p>
+          <p class="hand" id="hand">that's a demo, so it moved on its own. inside, i move them by hand, and i only pass on what fits.</p>
           <button class="again" id="again" type="button">try another brief</button>
         </div>
       </section>
@@ -258,16 +253,17 @@ h2{font-size:16px;font-weight:600;letter-spacing:-.02em;margin:13px 0 7px;paddin
 <script>
 (function () {
   'use strict';
-  /* example briefs. the words are the ones the old demo used; no artist is named anywhere. */
+  /* example briefs, written the way the real ones are: a genre, urgent / hot / warm, direct or not, a line on what's needed,
+     and sometimes songs to match. no artist is named anywhere, and a brief here has no bpm and no closing date.
+     the bpm and key shown belong to the member's own loop file. */
   var BRIEFS = [
-    { id: 'b1', lane: 'urgent', genre: 'r&b', bpm: '90–100 bpm', key: 'a min', ago: 1, close: 2, tags: ['your sound'], after: 'melodic loops and drums. warm keys, room for a vocal.', file: ['warm keys loop.mp3', '94 bpm · a min'] },
-    { id: 'b4', lane: 'urgent', genre: 'afro', bpm: '100–108 bpm', ago: 2, close: 1, tags: [], after: 'drums and percussion loops. dry, no reverb.', file: ['dry perc loop.mp3', '104 bpm'] },
-    { id: 'b2', lane: 'hot', genre: 'pop', bpm: '120–128 bpm', key: 'c maj', ago: 3, close: 3, tags: ['direct'], after: 'full beats. bright, big hook energy.', file: ['bright hook beat.mp3', '124 bpm · c maj'] },
-    { id: 'b3', lane: 'hot', genre: 'hip-hop', bpm: '140–150 bpm', key: 'c# min', ago: 5, close: 4, tags: [], after: 'loops and full beats. dark, bouncy.', file: ['dark bounce loop.mp3', '144 bpm · c# min'] }
+    { id: 'b1', lane: 'hot', genre: 'r&b', tags: ['direct'], after: 'boppy r&b with room for the vocal.', songs: 1, file: ['warm keys loop.mp3', '94 bpm · a min'] },
+    { id: 'b2', lane: 'hot', genre: 'trap', tags: [], after: 'an album in progress. melody loops, not full beats. bouncy and catchy.', songs: 0, file: ['bouncy melody loop.mp3', '142 bpm · f min'] },
+    { id: 'b3', lane: 'urgent', genre: 'detroit rap', tags: ['direct'], after: 'hard detroit beats and sample flips. he needs a lot of them.', songs: 0, file: ['hard flip beat.mp3', '100 bpm'] },
+    { id: 'b4', lane: 'warm', genre: 'afro', tags: [], after: 'drum and percussion loops. dry, no reverb.', songs: 2, file: ['dry perc loop.mp3', '104 bpm'] }
   ];
-  var DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'], MONS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-  function left(n) { return n + (n === 1 ? ' day left' : ' days left'); }
-  function closes(n) { var d = new Date(Date.now() + n * 864e5); return 'closes ' + DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONS[d.getMonth()]; }
+  function songs(n) { return n + (n === 1 ? ' song to match' : ' songs to match'); }
+  function line(b) { return b.after + (b.songs ? ' ' + songs(b.songs).replace(/ /g, '\u00a0') + '.' : ''); }
   function $(id) { return document.getElementById(id); }
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   var LOCK = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="5.2" width="8" height="5.6" rx="1.4"/><path d="M4 5V3.6a2 2 0 0 1 4 0V5"/></svg>';
@@ -296,16 +292,19 @@ h2{font-size:16px;font-weight:600;letter-spacing:-.02em;margin:13px 0 7px;paddin
   function board() {
     timers.forEach(clearTimeout); timers = [];
     $('list').innerHTML = BRIEFS.map(function (b, i) {
-      return '<button class="row' + (i === 0 ? ' cue' : '') + '" type="button" data-id="' + b.id + '"><span class="r1">' + esc(b.genre) + '<span>posted ' + b.ago + (b.ago === 1 ? ' hr ago' : ' hrs ago') + '</span></span><span class="tap">open it ›</span>' +
-        '<span class="want">' + esc(b.after) + '</span><span class="r3">' + tags(b) + '<span class="closes">' + left(b.close) + '</span></span></button>';
+      return '<button class="row' + (i === 0 ? ' cue' : '') + '" type="button" data-id="' + b.id + '"><span class="r1">' + esc(b.genre) + '</span><span class="tap">open it ›</span>' +
+        '<span class="want">' + esc(line(b)) + '</span><span class="r3">' + tags(b) + '</span></button>';
     }).join('');
     show('v-board'); coach(1);
   }
   function open(id) {
     cur = BRIEFS.filter(function (b) { return b.id === id; })[0] || BRIEFS[0];
-    $('b-tags').innerHTML = tags(cur) + '<span class="closes">' + closes(cur.close) + '</span>';
-    $('b-meta').textContent = cur.genre + ' · ' + cur.bpm + (cur.key ? ' · ' + cur.key : '');
+    $('b-tags').innerHTML = tags(cur);
+    $('b-meta').textContent = cur.genre;
     $('b-after').textContent = cur.after;
+    $('b-songs').hidden = !cur.songs;
+    $('b-songs-h').textContent = songs(cur.songs);
+    $('b-refs').innerHTML = Array(cur.songs + 1).join('<span class="ref"><i></i>named inside</span>');
     $('f-name').textContent = cur.file[0]; $('f-meta').textContent = cur.file[1] + ' · example file';
     $('submit').classList.remove('has-file'); $('add').classList.add('cue');
     $('send').classList.remove('busy', 'cue'); $('send').textContent = 'send to this brief';
@@ -341,7 +340,7 @@ h2{font-size:16px;font-weight:600;letter-spacing:-.02em;margin:13px 0 7px;paddin
   /* the page that embeds this can pass the live count along: {ls:'count', text:'240+'} */
   addEventListener('message', function (e) {
     var d = e.data; if (!d || d.ls !== 'count' || !/^\d{1,4}\+?$/.test(d.text)) return;
-    $('count').textContent = d.text + ' live briefs'; $('more').textContent = 'and ' + d.text + ' more inside';
+    $('count').textContent = d.text + ' briefs'; $('more').textContent = d.text + ' briefs inside';
   });
   board();
   try { parent.postMessage({ ls: 'demo', ready: true }, '*'); } catch (e) {}
