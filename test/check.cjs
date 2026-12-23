@@ -43,6 +43,8 @@ check(start.split(' ').filter(Boolean).length <= 900, `${start.split(' ').filter
 check(!/[!\u2013\u2014]|\p{Extended_Pictographic}/u.test(said), 'no exclamation marks, long dashes or emojis');
 check(!said.replace(new RegExp(`"${offer.dmWord}"`, 'g'), '').match(/[A-Z]/), 'lowercase all the way');
 check(!/was (us)?\$?1,199|<(s|del|strike)\b|\bsave \$|spots left|polishing|coming soon|3,?000\+/i.test(now), 'no was-price, no strike-through, no spots left, nothing unfinished');
+check(![now, then].some(h => /\bbpm\b|\bcloses\b|\bago\b|deadline|right now|references|each one says|(open|live) briefs/i.test(h)), 'the example briefs and the brief count only say what the real board says');
+check([now, then].every(h => count(h, '>an example<') === 2 && count(h, '>example briefs<') === 1 && words(h).includes('130+ go straight to the artist.')), 'the examples are marked as examples, and the direct count is by the board');
 
 // 4. the links and files that have to be there
 for (const url of ['https://portal.elaye.store/login', 'https://elaye.store/license', 'https://elaye.store/terms', 'https://elaye.store/privacy', 'https://elaye.store/refund-policy', 'https://instagram.com/elxyee', `mailto:${offer.email}`, 'Lifetime-Supply-mac.dmg', 'Lifetime-Supply-windows.exe'])
