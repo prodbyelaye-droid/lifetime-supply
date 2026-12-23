@@ -27,14 +27,18 @@
     seen.observe(price);
   }
 
-  /* the top bar gets its buy button once the first screen's own button has scrolled away */
+  /* the top bar gets its buy button once the first screen's own button has scrolled away,
+     and steps aside while the one picture fills the screen, so the picture is clean */
   (function () {
-    var bar = doc.getElementById('top'), first = doc.querySelector('[data-where="first"]');
+    var bar = doc.getElementById('top'), first = doc.querySelector('[data-where="first"]'), pic = doc.getElementById('all');
     if (!bar || !first || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (es) {
       var e = es[es.length - 1];
       bar.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0);
     }).observe(first);
+    if (pic) new IntersectionObserver(function (es) {
+      bar.classList.toggle('is-off', es[es.length - 1].intersectionRatio >= 0.6);
+    }, { threshold: [0.5, 0.6, 0.7] }).observe(pic);
   })();
 
   /* 2. the board demo sits in a frame. it tells us when someone uses it, and we pass it the live brief count. */

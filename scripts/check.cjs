@@ -98,12 +98,16 @@ const server = http.createServer((req, res) => {
     for (const [w, h] of [[360, 640], [390, 660], [430, 760], [768, 1024], [1440, 900]]) for (const scheme of ['light', 'dark']) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, isMobile: w < 700, hasTouch: w < 700 });
       const page = await ctx.newPage();
-      const errors = []; let bytes = 0;
+      const errors = []; let bytes = 0; const reading = [];
       page.on('pageerror', e => errors.push(e.message));
-      page.on('response', async r => { if (r.url().startsWith(base)) { if (r.status() >= 400 && !r.url().includes('/assets/voice/')) errors.push(r.status() + ' ' + r.url().replace(base, '')); try { bytes += (await r.body()).length; } catch (e) {} } });
+      page.on('response', r => { if (!r.url().startsWith(base)) return;
+        if (r.status() >= 400 && !r.url().includes('/assets/voice/')) errors.push(r.status() + ' ' + r.url().replace(base, ''));
+        reading.push(r.body().then(b => { bytes += b.length; }, () => {})); });
       await page.route(u => !u.href.startsWith(base), route => route.abort());      // nothing outside the repo is opened, ever
       await page.goto(base + '/', { waitUntil: 'load' });
-      await page.waitForTimeout(700);
+      await page.waitForLoadState('networkidle').catch(() => {});
+      await page.waitForTimeout(400);
+      await Promise.all(reading);                 // every file the first screen pulled in, before any scrolling
       const tag = `${w}px ${scheme}`;
       const first = await page.evaluate(() => {
         const out = { bg: getComputedStyle(document.body).backgroundColor, color: getComputedStyle(document.body).color, vh: innerHeight, low: {} };
