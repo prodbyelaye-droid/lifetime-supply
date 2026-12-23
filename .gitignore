@@ -34,3 +34,8 @@ assets/grad
 # unused by the page (kept locally)
 assets/assembly/ig-avatar.png
 assets/assembly/wallet-motion.js
+
+# relaunch: local-only working material never goes in the repo
+/assets/relaunch/local/
+/.relaunch/
+BRIEF.txt
