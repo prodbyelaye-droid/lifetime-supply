@@ -105,7 +105,7 @@ html body #main #everything .ev-card .ev-buy{height:48px;margin-top:auto}
 
 /* the price band: buy first, the monthly beside the number, the red line in the empty cell under the sky */
 #price .l8-month{margin:0;color:#fff;font:400 18px/24px var(--font-brand)}
-#price .l8-month a{display:block;margin:3px 0;font:500 30px/38px var(--font-brand);letter-spacing:-.02em}
+#price .l8-month a{display:block;white-space:nowrap;margin:3px 0;font:500 30px/38px var(--font-brand);letter-spacing:-.02em}
 #price .l8-month a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 #price .l8-month span + a + span,#price .l8-month span:last-child{font:400 15px/20px var(--font-brand)}
 #price .l8-band__ctas .l8-btn--white,#price .l8-band__ctas .l8-btn--white:hover,#price .l8-band__ctas .l8-btn--white:active{flex-basis:auto;color:#111;border:0;background:linear-gradient(180deg,#FFFFFF 0%,#F9F9F9 10%,#F9F9F9 87%,#F7F7F7 91%,#FFFFFF 100%);box-shadow:0 0 0 1px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.45)}
@@ -113,13 +113,14 @@ html body #main #everything .ev-card .ev-buy{height:48px;margin-top:auto}
 #price .l8-band__handle a:hover{text-decoration-color:currentColor}
 html body #main #price .l8-fine p.l8-red{max-width:none;margin:0;font:500 44px/50px var(--font-brand);letter-spacing:-.03em;color:#E0201B}
 @media (min-width:701px){#price .l8-fine .l8-red{grid-column:1;grid-row:1}#price .l8-fine .l8-fine__col,#price .l8-fine .l8-fine__col:first-child{grid-row:1}}
-@media (min-width:1100px){
+@media (min-width:1240px){
   #price .l8-band__buy{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;align-content:start}
   #price .l8-band__buy > *{grid-column:1/-1}
   #price .l8-band__buy > .l8-price{grid-column:1}
   #price .l8-band__buy > .l8-month{grid-column:2;margin-left:44px;padding:4px 0 4px 28px;border-left:1px solid rgba(255,255,255,.38)}
 }
-@media (max-width:1099px){#price .l8-month{margin-top:20px}}
+@media (max-width:1239px){#price .l8-month{margin-top:20px}}
+@media (min-width:1240px) and (max-width:1399px){#price .l8-band__buy > .l8-month{margin-left:24px;padding-left:20px}#price .l8-month a{font-size:24px;line-height:32px}}
 @media (min-width:701px) and (max-width:1199px){html body #main #price .l8-fine p.l8-red{font-size:32px;line-height:37px}}
 @media (max-width:700px){
   #price .l8-month{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;margin-top:18px;font-size:17px;line-height:26px}
@@ -150,3 +151,41 @@ html body #main #price .l8-fine p.l8-red{max-width:none;margin:0;font:500 44px/5
   #building .tb-col:has(.tb-more[open]) .tb-box{max-width:400px}
   #updates .up-more{margin-top:20px}
 }
+
+/* the red slash (his word, 24 dec): 1,200 crossed out in big red, right before 350. corner to corner across the digits, one straight bar. */
+.cut{position:relative;display:inline-block;padding:0 .04em;text-decoration:none;white-space:nowrap}
+.cut::after{content:"";position:absolute;left:-.07em;right:-.07em;top:calc(50% + .01em);height:.13em;margin-top:-.065em;border-radius:.02em;background:#E0201B;transform:rotate(-13deg)}
+#top .copy .hero-price .cut{margin-right:7px}
+#top .copy .hero-price .cut::after{height:.16em;margin-top:-.08em}
+#everything .ev-nums{display:flex;align-items:baseline;gap:14px;padding-left:.2em}
+#everything .ev-card .ev-was{font:400 56px/60px var(--font-brand);letter-spacing:-.045em;font-variant-numeric:lining-nums}
+#price .l8-was{margin:0 0 18px;font:400 84px/72px var(--font-brand);letter-spacing:-.035em;font-variant-numeric:lining-nums;color:#fff}
+@media (min-width:1200px) and (max-width:1399px){
+  #everything .ev-nums{gap:11px}
+  #everything .ev-card .ev-was{font-size:48px}
+  #everything .ev-price b{font-size:68px}
+  #everything .ev-price{gap:6px;font-size:18px}
+}
+@media (min-width:1200px) and (max-width:1279px){#everything .ev-nums{gap:9px}#everything .ev-card .ev-was{font-size:44px}#everything .ev-price b{font-size:62px}}
+/* under 1400 the sky is sized to the taller band, so the picture reaches the top and the clouds stay under the words */
+@media (min-width:701px) and (max-width:1399px){#price .l8-band{background-size:cover;background-position:50% 100%}}
+@media (min-width:1240px) and (max-width:1399px){#price .l8-band{padding-bottom:216px}}
+@media (min-width:701px) and (max-width:1239px){
+  #price .l8-was{margin-bottom:12px;font-size:60px;line-height:52px}
+  #price .l8-band__note{margin-top:18px}
+  #price .l8-band__ctas{margin-top:24px}
+  #price .l8-band{padding-bottom:196px}
+}
+@media (max-width:700px){
+  #everything .ev-card{display:block;margin-top:8px;padding:8px 16px 12px}
+  #everything .ev-nums{gap:12px;padding-left:2px}
+  #everything .ev-card .ev-was{font-size:40px;line-height:58px}
+  #everything .ev-terms{display:flex;flex-wrap:wrap;gap:0 5px;text-align:left}
+  #everything .ev-until span{display:inline}
+  html body #main #everything .ev-tile{height:29px}
+  #everything .ev-field{padding-bottom:17px}
+  #everything .ev-head{margin-bottom:9px}
+  html body #main #everything .ev-card .ev-buy{width:100%}
+  #price .l8-was{margin:0 0 14px;font-size:60px;line-height:52px}
+}
+@media (max-width:359px){#everything .ev-nums{gap:8px}#everything .ev-card .ev-was{font-size:33px}}
