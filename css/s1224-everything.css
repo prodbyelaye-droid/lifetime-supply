@@ -138,7 +138,7 @@ html body #main #price .l8-fine p.l8-red{max-width:none;margin:0;font:500 44px/5
 #building .tb-more[open] > summary svg,#updates .up-more[open] > summary svg{transform:rotate(180deg)}
 #building .tb-more > summary:focus-visible,#updates .up-more > summary:focus-visible{outline:2px solid #111;outline-offset:3px;border-radius:6px}
 #building .tb-full{padding-top:6px}
-#updates .up-more{margin-top:40px}
+#updates .up-more{max-width:1312px;margin:40px auto 0}
 #updates .up-more[open] > .l8-up-cols{margin-top:32px}
 @media (max-width:700px){
   #building .tb-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:36px}
