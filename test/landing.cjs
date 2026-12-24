@@ -14,7 +14,8 @@ const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 process.chdir(path.join(__dirname, '..'));
 const {render} = require('../api/landing');
-const LIVE = 'https://buy.stripe.com/fZubJ29AU2W0gCPbqa9AA0f';
+const LIVE = 'https://buy.stripe.com/bJe4gA14o68c5Ybam69AA0g';
+const MONTHLY = 'https://buy.stripe.com/bJecN63cweEIaereCm9AA0h';
 // the trusted-by strip (Elaye, 4 Nov 15:50-16:03, photos 17:17): his exact heading and his 33 artists in his order, each
 // with his photo. Never YSN Fab.
 const TRUSTED_HEADING = "artists i've produced for.";
@@ -58,13 +59,14 @@ const server = http.createServer((req, res) => {
         await page.waitForTimeout(400);
         // price and closing buttons use the same checkout, opening in a new tab
         const checkouts = await page.locator('a[href*="buy.stripe.com"]').evaluateAll((as) => as.map((a) => [a.href, a.target, a.hasAttribute('data-checkout'), a.textContent.trim()]));
-        assert.deepEqual(checkouts, Array(2).fill([LIVE, '_blank', true, 'get lifetime access']));
-        assert.equal((await page.locator('[data-price] .l8-price__n').textContent()).trim(), '$1,199');
+        assert.deepEqual(checkouts.filter((c) => c[2]), Array(3).fill([LIVE, '_blank', true, 'get lifetime access']));
+        assert.deepEqual(checkouts.filter((c) => !c[2]).map((c) => c[0]), Array(2).fill(MONTHLY), 'the monthly sits beside the price twice');
+        assert.equal((await page.locator('[data-price] .l8-price__n').textContent()).trim(), '$350');
         // no video but the launch film; no blot clips, no blot images
         assert.equal(await page.locator('video.bv-video, .bv-box').count(), 0, 'no blot clips (his 14:39 call)');
         assert.equal(await page.locator('img[src*="blot"]').count(), 0, 'no blob anywhere');
         // the sections in page order, every nav anchor lands
-        const order = await page.evaluate(() => ['top', 'portal', 'new', 'drop', 'how-the-board-works', 'flow', 'hear', 'founder', 'trusted', 'why-producers-choose', 'members-say', 'giveaways', 'we-got-one', 'download', 'steps', 'price', 'updates', 'questions', 'close', 'contact', 'footer'].map((id) => { const e = document.getElementById(id); return e ? e.getBoundingClientRect().top + scrollY : null; }));
+        const order = await page.evaluate(() => ['top', 'portal', 'everything', 'new', 'drop', 'how-the-board-works', 'flow', 'hear', 'founder', 'trusted', 'why-producers-choose', 'members-say', 'giveaways', 'we-got-one', 'download', 'steps', 'price', 'updates', 'questions', 'close', 'contact', 'footer'].map((id) => { const e = document.getElementById(id); return e ? e.getBoundingClientRect().top + scrollY : null; }));
         assert(order.every((y) => y !== null), 'every section id is on the page');
         for (const href of await page.locator('a[href^="#"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')))])) assert(href === '#' || await page.locator(href).count() === 1, href + ' lands');
         // the trusted strip keeps his heading, his 33 names in order and the unreleased line; never YSN Fab
@@ -104,7 +106,7 @@ const server = http.createServer((req, res) => {
     // without scripts the checkout and the contact fallback still work
     const context = await browser.newContext({viewport: {width: 390, height: 844}, javaScriptEnabled: false}), page = await context.newPage();
     await page.goto(base, {waitUntil: 'load'});
-    assert.deepEqual(await page.locator('a[data-checkout]').evaluateAll(as => as.map(a => a.href)), [LIVE, LIVE]);
+    assert.deepEqual(await page.locator('a[data-checkout]').evaluateAll(as => as.map(a => a.href)), [LIVE, LIVE, LIVE]);
     assert.equal(await page.locator('form[data-contact-mailto]').getAttribute('action'), 'mailto:hi@elaye.store');
     console.log('PASS no-js'); await context.close();
   } finally {

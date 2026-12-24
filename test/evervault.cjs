@@ -31,7 +31,7 @@ const server = http.createServer((req, res) => {
       // 5 Dec merge: PAGE.md section 4 (his yes, 2 Dec 17:31) folds "everything. day one." (#inside, #stats, #features) into #flow, so the block is gone and the nav lands on #flow
       assert.equal(await page.locator('#inside, #stats, #features').count(), 0, 'the L3 block is folded into #flow');
       assert.equal(await page.locator('#flow').count(), 1);
-      assert.equal(await page.locator('nav.nav a[href="#flow"]').count(), 1, 'what\'s inside lands on #flow');
+      assert.equal(await page.locator('nav.nav a[href="#everything"]').count(), 1, 'what\'s inside lands on #everything (24 Dec)');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, 'no sideways scroll at ' + width);
       assert.deepEqual(errors, []);
       console.log(`PASS L3 folded ${width}`); await context.close();

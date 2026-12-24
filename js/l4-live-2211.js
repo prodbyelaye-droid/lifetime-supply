@@ -1479,4 +1479,6 @@
   readCount(); setTimeout(readCount, 1500); setTimeout(readCount, 5000);
   setInterval(function () { var c = mount.querySelector('[data-ltw-clock]'); if (c) c.textContent = clock(); }, 30000);
   mount.classList.add('is-ready');
+  /* 24 Dec · the everything screen opens a page of this window (js/s1224-everything.js) */
+  document.addEventListener('ltw:go', function (e) { if (e.detail) go(String(e.detail)); });
 })();
