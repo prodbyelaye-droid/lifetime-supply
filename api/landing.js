@@ -2,11 +2,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {getOffer, CHECKOUT_599, PRICE_LINE} = require('../lib/offer');
 const downloads = require('../js/desktop-downloads');
+const {applyLaunch} = require('../lib/launch-offer');
 const template = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
 
 function render(now, checkout699) {
   // Copy check 4 Nov (row 2, Elaye 18:56): the hero says "in one app" only once the desktop downloads are published.
-  const gatedTemplate = downloads.applyToTemplate(template)
+  const gatedTemplate = applyLaunch(downloads.applyToTemplate(template), now)
     .replace('<span data-app-line>in one place</span>', downloads.enabled ? '<span data-app-line>in one app</span>' : '<span data-app-line>in one place</span>');
   // The assembly contains the verified, rendered live offer. Only run the
   // historical Oct 11 transition on templates that still contain its token.
